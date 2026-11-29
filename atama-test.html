@@ -2192,6 +2192,40 @@ body.in-course #sum-btns-mid { justify-content: flex-start !important; }
 .kr-go { display: flex; justify-content: center; margin-top: 4px; }
 /* 今日の脳トレの終わりの帯（できました 4／4）が出ている間は、下に余白をとって中身が隠れないように */
 body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 150px !important; }
+/* ===== v1.84 レベルに意味を添える（数量と日常の場面）・前回からの変化・次の目標（2026-11-29） ===== */
+.lvc { width: min(100%, 780px); margin: 8px auto 0; background: #FFFFFF; border-radius: 20px; padding: 16px 20px; box-shadow: 0 6px 18px rgba(31,42,40,.07); display: grid; grid-template-columns: minmax(0, 1fr) 250px; column-gap: 20px; row-gap: 8px; align-items: center; text-align: left; animation: shRise .5s .3s ease-out both; }
+.lvc-hd { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.lvc-pow { font-size: 18px; font-weight: 800; padding: 3px 14px; border-radius: 999px; align-self: center; }
+.lvc-lv { font-size: 26px; font-weight: 800; color: #1F2A28; }
+.lvc-head { font-size: 21px; font-weight: 700; color: #1F2A28; }
+.lvc-chg { margin-left: auto; font-size: 18px; font-weight: 800; padding: 3px 14px; border-radius: 999px; background: #F1EEE6; color: #3F4A47; align-self: center; }
+.lvc-chg.up { background: #E3F2EE; color: #0B6B55; }
+.lvc-main { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.lvc-can { font-size: 21px; line-height: 1.55; color: #1F2A28; }
+.lvc-can small, .lvc-next small { display: inline-block; font-size: 15px; font-weight: 800; color: #5A6360; background: #F1EEE6; border-radius: 8px; padding: 1px 8px; margin-right: 8px; vertical-align: 3px; }
+.lvc-next { font-size: 18px; color: #3F4A47; line-height: 1.5; }
+.lvc-st { display: flex; align-items: flex-end; gap: 4px; height: 86px; padding-top: 18px; position: relative; }
+.lvc-st span { flex: 1; border-radius: 6px 6px 3px 3px; background: #EEEAE0; position: relative; display: flex; align-items: flex-end; justify-content: center; font-size: 12px; font-weight: 800; color: #8B857A; padding-bottom: 2px; }
+.lvc-st span.on { background: var(--lvc-c, #11866D); color: #FFFFFF; }
+.lvc-st span.cur { box-shadow: 0 0 0 3px #F2B84B; }
+.lvc-st span.pv::before { content: '前回'; position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 12px; color: #A2521A; white-space: nowrap; }
+/* ふりかえり・7つの力・力だめしの「できること」の1行 */
+.rv-can, .br-can, .chk-can { font-size: 17px; color: #3F4A47; line-height: 1.45; }
+.rv-row { flex-wrap: wrap; }
+.rv-row .rv-can { flex-basis: 100%; grid-column: 1 / -1; padding-left: 62px; }
+.chk-row { flex-wrap: wrap; }
+.chk-row .chk-can { flex-basis: 100%; grid-column: 1 / -1; margin-top: -2px; }
+.br-row { flex-wrap: wrap; }
+.br-row .br-can { flex-basis: 100%; padding: 0 0 6px 4px; font-size: 16px; }
+.chk-sum { display: flex; flex-direction: column; gap: 8px; }
+.chk-sum p { margin: 0; font-size: 18px; line-height: 1.55; color: #1F2A28; }
+.chk-sum p b { font-weight: 800; font-size: 18px !important; color: #0B4F42; margin-right: 6px; }
+.chk-sum p span { font-size: 16px !important; }
+.chk-row .chk-can { font-size: 14px; line-height: 1.3; margin-top: -6px; }
+.chk-row { row-gap: 0 !important; }
+#chk-body .chk-hd { margin-bottom: 4px !important; }
+.chk-rows { gap: 4px !important; }
+.bt .bt-can { font-size: 14px; line-height: 1.35; color: #3F4A47; text-align: center; padding: 0 6px; }
 </style>
 </head>
 <body>
@@ -2528,7 +2562,7 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v1.83（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v1.84（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -2650,7 +2684,7 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
       </div>
       <div class="gcard" onclick="startCards()">
         <span class="gimg gi-cards" aria-hidden="true"></span>
-        <div class="tx"><b>絵合わせ</b><span>同じ絵柄を探す・3組から8組へ<em class="abil">記憶する力</em></span></div>
+        <div class="tx"><b>絵合わせ</b><span>同じ絵を探す・3組から8組まで<em class="abil">記憶する力</em></span></div>
         <span class="goa" style="background:#E3EEF8; color:#2A6496;"><svg width="22" height="22" viewBox="0 0 24 24"><use href="#ic-arrow-go"></use></svg></span>
       </div>
       <div class="gcard" onclick="startNums()">
@@ -2736,7 +2770,7 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
       </div>
       <span class="badge" id="cards-progress"></span>
     </div>
-    <div class="guide" id="cards-msg">同じ絵柄の札を2枚めくってください。</div>
+    <div class="guide" id="cards-msg">同じ絵のカードを2枚めくってください。</div>
     <div class="cardgrid" id="cardgrid"></div>
     <div class="subnote" id="cards-note"></div>
     <div style="margin-top:auto; display:flex; justify-content:center;">
@@ -3233,7 +3267,7 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
             <label>呼び名（カタカナなど・本名でなくてよい）</label>
             <input id="staff-name" type="text" maxlength="10" placeholder="ハナ" autocomplete="off">
           </div>
-          <div style="font-size:20px; color:#555555; line-height:1.6;">番号と呼び名を入れて「決定」を押すと、ご本人専用のQRコードが表示されます。呼び名なしでも進めます。</div>
+          <div style="font-size:20px; color:#555555; line-height:1.6;">番号と呼び名を入力して「決定」を押すと、ご本人専用のQRコードが表示されます。呼び名なしでも進めます。</div>
           <div id="staff-pass-wrap" style="display:none;">
             <div class="staff-field">
               <label>お店のパスコード（この端末では初回だけ）</label>
@@ -3832,7 +3866,7 @@ var ACT = {
   yomu: { n: '文章読み取り', fn: 'startYomu', chip: '#E6EEF9', ink: '#2F5E9E', ic: 'ic-book', desc: '声に出さずに読んで中身を答える' },
   handan: { n: 'とっさの判断', fn: 'startHandan', chip: '#E3F2F0', ink: '#0B4F42', ic: 'ic-target', desc: '緑の丸は押す・赤い×は押さない' },
   kioku: { n: '順番記憶', fn: 'startKioku', chip: '#DFF2FA', ink: '#1E7A9C', ic: 'ic-spark', desc: '光った順に押す' },
-  cards: { n: '絵合わせ', fn: 'startCards', chip: '#E3EEF8', ink: '#2A6496', ic: 'ic-cards', desc: '同じ絵柄を探す' },
+  cards: { n: '絵合わせ', fn: 'startCards', chip: '#E3EEF8', ink: '#2A6496', ic: 'ic-cards', desc: '同じ絵を探す' },
   tile: { n: '数字探し', fn: 'startNums', chip: '#FBE7EF', ink: '#C22E63', ic: 'ic-tile', desc: '数字を順に押す' },
   otsuri: { n: 'お釣り暗算', fn: 'startOtsuri', chip: '#F5EDD6', ink: '#9A7B2D', ic: 'ic-coin', desc: '買い物のお釣りを当てる' },
   kotowaza: { n: 'ことわざクイズ', fn: 'startKotowaza', chip: '#F6E7EB', ink: '#963E52', ic: 'ic-maki', desc: '続きを当てる' },
@@ -4024,7 +4058,7 @@ function startHandan() { gsMark('handan'); menuStartedGame = 'handan'; show('scr
 function hdIntro() {
   hd = null;
   document.getElementById('hd-body').innerHTML =
-    '<div class="nt-lead">緑の丸が出たらすぐに押す。<br>赤い×のときは、押さない。</div>' +
+    '<div class="nt-lead">緑の丸が表示されたら、すぐに押します。<br>赤い×のときは押さずに待ちます。</div>' +
     '<div class="hd-demo"><span class="hd-dot g"></span><span>押す</span><span class="hd-dot r"></span><span>押さない</span></div>' +
     '<div class="nt-sub">全部で20回・約40秒</div>' +
     '<div class="btn btn-primary" style="margin:0;padding:16px 60px;font-size:27px;" onclick="hdStart()">始める</div>';
@@ -4631,7 +4665,7 @@ function nextCardRound() {
   remainingPairs = pairs;
   openCards = []; lock = false;
   document.getElementById('cards-progress').textContent = (cardRound + 1) + '回目（全3回）';
-  setMsg('cards-msg', '同じ絵柄の札を2枚めくってください。', false);
+  setMsg('cards-msg', '同じ絵のカードを2枚めくってください。', false);
   document.getElementById('cards-note').innerHTML = '';
 
   var faces = shuffle(FACES.slice()).slice(0, pairs);
@@ -4657,7 +4691,7 @@ function flipCard(el, face) {
   if (lock || el.classList.contains('open') || el.classList.contains('done')) return;
   el.classList.add('open');
   el.innerHTML = faceHtml(face);
-  document.getElementById('cards-note').innerHTML = '今めくった札: <b>' + face.label + '</b>';
+  document.getElementById('cards-note').innerHTML = '今めくったカード：<b>' + face.label + '</b>';
   openCards.push(el);
   if (openCards.length < 2) return;
 
@@ -5723,7 +5757,7 @@ function renderKiokuGrid() {
     el.className = 'kioku-tile';
     el.id = 'kio-tile-' + i;
     el.style.background = t.bg;
-    el.innerHTML = '<span class="lit-tag">光っています</span><span class="num" id="kio-num-' + i + '"></span>' +
+    el.innerHTML = '<span class="lit-tag"></span><span class="num" id="kio-num-' + i + '"></span>' +
       '<span class="gimg kio-img gi-k' + i + '" aria-hidden="true"></span>' +
       '<span class="nm">' + t.name + '</span>';
     el.onclick = function () { tapKiokuTile(i); };
@@ -5936,7 +5970,7 @@ var KURASHI = [{"id": "k01", "title": "留守番電話（歯医者さん）", "L
 var MEISAKU = [{"ready": 10, "id": "melos", "title": "走れメロス", "author": "太宰治", "source": "青空文庫（底本：「太宰治全集3」ちくま文庫）", "voice": "Charon", "eps": [{"scene": "静まりかえった市", "syn": "", "text": "メロスは激怒した。必ず、かの邪智暴虐の王を除かなければならぬと決意した。メロスには政治がわからぬ。メロスは、村の牧人である。笛を吹き、羊と遊んで暮して来た。けれども邪悪に対しては、人一倍に敏感であった。きょう未明メロスは村を出発し、野を越え山越え、十里はなれた此のシラクスの市にやって来た。メロスには父も、母も無い。女房も無い。十六の、内気な妹と二人暮しだ。この妹は、村の或る律気な一牧人を、近々、花婿として迎える事になっていた。結婚式も間近かなのである。メロスは、それゆえ、花嫁の衣裳やら祝宴の御馳走やらを買いに、はるばる市にやって来たのだ。先ず、その品々を買い集め、それから都の大路をぶらぶら歩いた。メロスには竹馬の友があった。セリヌンティウスである。今は此のシラクスの市で、石工をしている。その友を、これから訪ねてみるつもりなのだ。久しく逢わなかったのだから、訪ねて行くのが楽しみである。歩いているうちにメロスは、まちの様子を怪しく思った。ひっそりしている。もう既に日も落ちて、まちの暗いのは当りまえだが、けれども、なんだか、夜のせいばかりでは無く、市全体が、やけに寂しい。のんきなメロスも、だんだん不安になって来た。路で逢った若い衆をつかまえて、何かあったのか、二年まえに此の市に来たときは、夜でも皆が歌をうたって、まちは賑やかであった筈だが、と質問した。若い衆は、首を振って答えなかった。しばらく歩いて老爺に逢い、こんどはもっと、語勢を強くして質問した。老爺は答えなかった。メロスは両手で老爺のからだをゆすぶって質問を重ねた。老爺は、あたりをはばかる低声で、わずか答えた。\n「王様は、人を殺します。」\n「なぜ殺すのだ。」\n「悪心を抱いている、というのですが、誰もそんな、悪心を持っては居りませぬ。」\n「たくさんの人を殺したのか。」\n「はい、はじめは王様の妹婿さまを。それから、御自身のお世嗣を。それから、妹さまを。それから、妹さまの御子さまを。それから、皇后さまを。それから、賢臣のアレキス様を。」\n「おどろいた。国王は乱心か。」\n「いいえ、乱心ではございませぬ。人を、信ずる事が出来ぬ、というのです。このごろは、臣下の心をも、お疑いになり、少しく派手な暮しをしている者には、人質ひとりずつ差し出すことを命じて居ります。御命令を拒めば十字架にかけられて、殺されます。きょうは、六人殺されました。」", "q": [{"q": "メロスが市に来た目的は？", "c": ["妹の結婚式の買い物", "友に会うため", "王に会うため"]}, {"q": "市の人たちが静かだったのは？", "c": ["王が人を殺しているから", "お祭りの前だから", "夜で眠っているから"]}]}, {"scene": "王との対面", "syn": "妹の結婚式の買い物に来たメロスは、王が人を信じられず、次々に人を殺していると聞きました。", "text": "　聞いて、メロスは激怒した。「呆れた王だ。生かして置けぬ。」\n　メロスは、単純な男であった。買い物を、背負ったままで、のそのそ王城にはいって行った。たちまち彼は、巡邏の警吏に捕縛された。調べられて、メロスの懐中からは短剣が出て来たので、騒ぎが大きくなってしまった。メロスは、王の前に引き出された。\n「この短刀で何をするつもりであったか。言え！」暴君ディオニスは静かに、けれども威厳を以て問いつめた。その王の顔は蒼白で、眉間の皺は、刻み込まれたように深かった。\n「市を暴君の手から救うのだ。」とメロスは悪びれずに答えた。\n「おまえがか？」王は、憫笑した。「仕方の無いやつじゃ。おまえには、わしの孤独がわからぬ。」\n「言うな！」とメロスは、いきり立って反駁した。「人の心を疑うのは、最も恥ずべき悪徳だ。王は、民の忠誠をさえ疑って居られる。」\n「疑うのが、正当の心構えなのだと、わしに教えてくれたのは、おまえたちだ。人の心は、あてにならない。人間は、もともと私慾のかたまりさ。信じては、ならぬ。」暴君は落着いて呟き、ほっと溜息をついた。「わしだって、平和を望んでいるのだが。」\n「なんの為の平和だ。自分の地位を守る為か。」こんどはメロスが嘲笑した。「罪の無い人を殺して、何が平和だ。」\n「だまれ、下賤の者。」王は、さっと顔を挙げて報いた。「口では、どんな清らかな事でも言える。わしには、人の腹綿の奥底が見え透いてならぬ。おまえだって、いまに、磔になってから、泣いて詫びたって聞かぬぞ。」\n「ああ、王は悧巧だ。自惚れているがよい。私は、ちゃんと死ぬる覚悟で居るのに。命乞いなど決してしない。ただ、――」と言いかけて、メロスは足もとに視線を落し瞬時ためらい、「ただ、私に情をかけたいつもりなら、処刑までに三日間の日限を与えて下さい。たった一人の妹に、亭主を持たせてやりたいのです。三日のうちに、私は村で結婚式を挙げさせ、必ず、ここへ帰って来ます。」\n「ばかな。」と暴君は、嗄れた声で低く笑った。「とんでもない嘘を言うわい。逃がした小鳥が帰って来るというのか。」\n「そうです。帰って来るのです。」メロスは必死で言い張った。「私は約束を守ります。私を、三日間だけ許して下さい。妹が、私の帰りを待っているのだ。そんなに私を信じられないならば、よろしい、この市にセリヌンティウスという石工がいます。私の無二の友人だ。あれを、人質としてここに置いて行こう。私が逃げてしまって、三日目の日暮まで、ここに帰って来なかったら、あの友人を絞め殺して下さい。たのむ、そうして下さい。」", "q": [{"q": "王が人を殺すわけは？（王の言い分）", "c": ["人を信じられないから", "お金が欲しいから", "戦に備えるため"]}, {"q": "メロスが人質にと申し出たのは？", "c": ["友のセリヌンティウス", "妹", "村の羊飼い"]}]}, {"scene": "友を人質に、村へ", "syn": "メロスは王に「三日だけ待ってほしい。友のセリヌンティウスを人質に置いていく」と願い出ました。", "text": "　それを聞いて王は、残虐な気持で、そっと北叟笑んだ。生意気なことを言うわい。どうせ帰って来ないにきまっている。この嘘つきに騙された振りして、放してやるのも面白い。そうして身代りの男を、三日目に殺してやるのも気味がいい。人は、これだから信じられぬと、わしは悲しい顔して、その身代りの男を磔刑に処してやるのだ。世の中の、正直者とかいう奴輩にうんと見せつけてやりたいものさ。\n「願いを、聞いた。その身代りを呼ぶがよい。三日目には日没までに帰って来い。おくれたら、その身代りを、きっと殺すぞ。ちょっとおくれて来るがいい。おまえの罪は、永遠にゆるしてやろうぞ。」\n「なに、何をおっしゃる。」\n「はは。いのちが大事だったら、おくれて来い。おまえの心は、わかっているぞ。」\n　メロスは口惜しく、地団駄踏んだ。ものも言いたくなくなった。\n　竹馬の友、セリヌンティウスは、深夜、王城に召された。暴君ディオニスの面前で、佳き友と佳き友は、二年ぶりで相逢うた。メロスは、友に一切の事情を語った。セリヌンティウスは無言で首肯き、メロスをひしと抱きしめた。友と友の間は、それでよかった。セリヌンティウスは、縄打たれた。メロスは、すぐに出発した。初夏、満天の星である。\n　メロスはその夜、一睡もせず十里の路を急ぎに急いで、村へ到着したのは、翌る日の午前、陽は既に高く昇って、村人たちは野に出て仕事をはじめていた。メロスの十六の妹も、きょうは兄の代りに羊群の番をしていた。よろめいて歩いて来る兄の、疲労困憊の姿を見つけて驚いた。そうして、うるさく兄に質問を浴びせた。\n「なんでも無い。」メロスは無理に笑おうと努めた。「市に用事を残して来た。またすぐ市に行かなければならぬ。あす、おまえの結婚式を挙げる。早いほうがよかろう。」\n　妹は頬をあからめた。\n「うれしいか。綺麗な衣裳も買って来た。さあ、これから行って、村の人たちに知らせて来い。結婚式は、あすだと。」\n　メロスは、また、よろよろと歩き出し、家へ帰って神々の祭壇を飾り、祝宴の席を調え、間もなく床に倒れ伏し、呼吸もせぬくらいの深い眠りに落ちてしまった。", "q": [{"q": "王がメロスの願いを聞いたわけは？", "c": ["どうせ帰って来ないと思ったから", "メロスを気に入ったから", "友に頼まれたから"]}, {"q": "村に着いたメロスが、妹に告げたことは？", "c": ["あす結婚式を挙げる", "市に引っ越す", "しばらく旅に出る"]}]}, {"scene": "妹の結婚式", "syn": "友を人質に残し、メロスは一晩かけて村へ帰りました。妹に「あす結婚式を挙げる」と告げました。", "text": "　眼が覚めたのは夜だった。メロスは起きてすぐ、花婿の家を訪れた。そうして、少し事情があるから、結婚式を明日にしてくれ、と頼んだ。婿の牧人は驚き、それはいけない、こちらには未だ何の仕度も出来ていない、葡萄の季節まで待ってくれ、と答えた。メロスは、待つことは出来ぬ、どうか明日にしてくれ給え、と更に押してたのんだ。婿の牧人も頑強であった。なかなか承諾してくれない。夜明けまで議論をつづけて、やっと、どうにか婿をなだめ、すかして、説き伏せた。結婚式は、真昼に行われた。新郎新婦の、神々への宣誓が済んだころ、黒雲が空を覆い、ぽつりぽつり雨が降り出し、やがて車軸を流すような大雨となった。祝宴に列席していた村人たちは、何か不吉なものを感じたが、それでも、めいめい気持を引きたて、狭い家の中で、むんむん蒸し暑いのも怺え、陽気に歌をうたい、手を拍った。メロスも、満面に喜色を湛え、しばらくは、王とのあの約束をさえ忘れていた。祝宴は、夜に入っていよいよ乱れ華やかになり、人々は、外の豪雨を全く気にしなくなった。メロスは、一生このままここにいたい、と思った。この佳い人たちと生涯暮して行きたいと願ったが、いまは、自分のからだで、自分のものでは無い。ままならぬ事である。メロスは、わが身に鞭打ち、ついに出発を決意した。あすの日没までには、まだ十分の時が在る。ちょっと一眠りして、それからすぐに出発しよう、と考えた。その頃には、雨も小降りになっていよう。少しでも永くこの家に愚図愚図とどまっていたかった。メロスほどの男にも、やはり未練の情というものは在る。今宵呆然、歓喜に酔っているらしい花嫁に近寄り、\n「おめでとう。私は疲れてしまったから、ちょっとご免こうむって眠りたい。眼が覚めたら、すぐに市に出かける。大切な用事があるのだ。私がいなくても、もうおまえには優しい亭主があるのだから、決して寂しい事は無い。おまえの兄の、一ばんきらいなものは、人を疑う事と、それから、嘘をつく事だ。おまえも、それは、知っているね。亭主との間に、どんな秘密でも作ってはならぬ。おまえに言いたいのは、それだけだ。おまえの兄は、たぶん偉い男なのだから、おまえもその誇りを持っていろ。」", "q": [{"q": "花婿がはじめ結婚式を延ばしたがった理由は？", "c": ["まだ何の仕度もできていないから", "雨が降るから", "親が反対しているから"]}, {"q": "結婚式の最中、天気はどうなった？", "c": ["大雨になった", "雪が降った", "よく晴れた"]}]}, {"scene": "旅立ちと濁流", "syn": "結婚式は大雨の中で祝われました。メロスは名残を惜しみながら、出発を決めました。", "text": "　花嫁は、夢見心地で首肯いた。メロスは、それから花婿の肩をたたいて、\n「仕度の無いのはお互さまさ。私の家にも、宝といっては、妹と羊だけだ。他には、何も無い。全部あげよう。もう一つ、メロスの弟になったことを誇ってくれ。」\n　花婿は揉み手して、てれていた。メロスは笑って村人たちにも会釈して、宴席から立ち去り、羊小屋にもぐり込んで、死んだように深く眠った。\n　眼が覚めたのは翌る日の薄明の頃である。メロスは跳ね起き、南無三、寝過したか、いや、まだまだ大丈夫、これからすぐに出発すれば、約束の刻限までには十分間に合う。きょうは是非とも、あの王に、人の信実の存するところを見せてやろう。そうして笑って磔の台に上ってやる。メロスは、悠々と身仕度をはじめた。雨も、いくぶん小降りになっている様子である。身仕度は出来た。さて、メロスは、ぶるんと両腕を大きく振って、雨中、矢の如く走り出た。\n　私は、今宵、殺される。殺される為に走るのだ。身代りの友を救う為に走るのだ。王の奸佞邪智を打ち破る為に走るのだ。走らなければならぬ。そうして、私は殺される。若い時から名誉を守れ。さらば、ふるさと。若いメロスは、つらかった。幾度か、立ちどまりそうになった。えい、えいと大声挙げて自身を叱りながら走った。村を出て、野を横切り、森をくぐり抜け、隣村に着いた頃には、雨も止み、日は高く昇って、そろそろ暑くなって来た。メロスは額の汗をこぶしで払い、ここまで来れば大丈夫、もはや故郷への未練は無い。妹たちは、きっと佳い夫婦になるだろう。私には、いま、なんの気がかりも無い筈だ。まっすぐに王城に行き着けば、それでよいのだ。そんなに急ぐ必要も無い。ゆっくり歩こう、と持ちまえの呑気さを取り返し、好きな小歌をいい声で歌い出した。ぶらぶら歩いて二里行き三里行き、そろそろ全里程の半ばに到達した頃、降って湧いた災難、メロスの足は、はたと、とまった。見よ、前方の川を。きのうの豪雨で山の水源地は氾濫し、濁流滔々と下流に集り、猛勢一挙に橋を破壊し、どうどうと響きをあげる激流が、木葉微塵に橋桁を跳ね飛ばしていた。彼は茫然と、立ちすくんだ。あちこちと眺めまわし、また、声を限りに呼びたててみたが、繋舟は残らず浪に浚われて影なく、渡守りの姿も見えない。流れはいよいよ、ふくれ上り、海のようになっている。メロスは川岸にうずくまり、男泣きに泣きながらゼウスに手を挙げて哀願した。「ああ、鎮めたまえ、荒れ狂う流れを！　時は刻々に過ぎて行きます。太陽も既に真昼時です。あれが沈んでしまわぬうちに、王城に行き着くことが出来なかったら、あの佳い友達が、私のために死ぬのです。」", "q": [{"q": "メロスが目を覚ましたのは？", "c": ["翌日の薄明のころ", "真昼", "前の晩"]}, {"q": "途中でメロスの足が止まったのは？", "c": ["川があふれて橋が流されていたから", "道に迷ったから", "足をけがしたから"]}]}, {"scene": "山賊、そして力尽きる", "syn": "出発したメロスの前で、大雨で増えた川が橋を流していました。", "text": "　濁流は、メロスの叫びをせせら笑う如く、ますます激しく躍り狂う。浪は浪を呑み、捲き、煽り立て、そうして時は、刻一刻と消えて行く。今はメロスも覚悟した。泳ぎ切るより他に無い。ああ、神々も照覧あれ！　濁流にも負けぬ愛と誠の偉大な力を、いまこそ発揮して見せる。メロスは、ざんぶと流れに飛び込み、百匹の大蛇のようにのた打ち荒れ狂う浪を相手に、必死の闘争を開始した。満身の力を腕にこめて、押し寄せ渦巻き引きずる流れを、なんのこれしきと掻きわけ掻きわけ、めくらめっぽう獅子奮迅の人の子の姿には、神も哀れと思ったか、ついに憐愍を垂れてくれた。押し流されつつも、見事、対岸の樹木の幹に、すがりつく事が出来たのである。ありがたい。メロスは馬のように大きな胴震いを一つして、すぐにまた先きを急いだ。一刻といえども、むだには出来ない。陽は既に西に傾きかけている。ぜいぜい荒い呼吸をしながら峠をのぼり、のぼり切って、ほっとした時、突然、目の前に一隊の山賊が躍り出た。\n「待て。」\n「何をするのだ。私は陽の沈まぬうちに王城へ行かなければならぬ。放せ。」\n「どっこい放さぬ。持ちもの全部を置いて行け。」\n「私にはいのちの他には何も無い。その、たった一つの命も、これから王にくれてやるのだ。」\n「その、いのちが欲しいのだ。」\n「さては、王の命令で、ここで私を待ち伏せしていたのだな。」\n　山賊たちは、ものも言わず一斉に棍棒を振り挙げた。メロスはひょいと、からだを折り曲げ、飛鳥の如く身近かの一人に襲いかかり、その棍棒を奪い取って、\n「気の毒だが正義のためだ！」と猛然一撃、たちまち、三人を殴り倒し、残る者のひるむ隙に、さっさと走って峠を下った。一気に峠を駈け降りたが、流石に疲労し、折から午後の灼熱の太陽がまともに、かっと照って来て、メロスは幾度となく眩暈を感じ、これではならぬ、と気を取り直しては、よろよろ二、三歩あるいて、ついに、がくりと膝を折った。立ち上る事が出来ぬのだ。天を仰いで、くやし泣きに泣き出した。ああ、あ、濁流を泳ぎ切り、山賊を三人も撃ち倒し韋駄天、ここまで突破して来たメロスよ。真の勇者、メロスよ。今、ここで、疲れ切って動けなくなるとは情無い。愛する友は、おまえを信じたばかりに、やがて殺されなければならぬ。おまえは、稀代の不信の人間、まさしく王の思う壺だぞ、と自分を叱ってみるのだが、全身萎えて、もはや芋虫ほどにも前進かなわぬ。路傍の草原にごろりと寝ころがった。", "q": [{"q": "峠でメロスの前に現れたのは？", "c": ["山賊", "王の兵士", "友の弟子"]}, {"q": "峠を下りたあと、メロスはどうなった？", "c": ["疲れて倒れた", "馬に乗った", "道を引き返した"]}]}, {"scene": "「もう、どうでもいい」", "syn": "川を泳ぎ切り、山賊を倒したメロスは、ついに力尽きて草原に倒れました。", "text": "身体疲労すれば、精神も共にやられる。もう、どうでもいいという、勇者に不似合いな不貞腐れた根性が、心の隅に巣喰った。私は、これほど努力したのだ。約束を破る心は、みじんも無かった。神も照覧、私は精一ぱいに努めて来たのだ。動けなくなるまで走って来たのだ。私は不信の徒では無い。ああ、できる事なら私の胸を截ち割って、真紅の心臓をお目に掛けたい。愛と信実の血液だけで動いているこの心臓を見せてやりたい。けれども私は、この大事な時に、精も根も尽きたのだ。私は、よくよく不幸な男だ。私は、きっと笑われる。私の一家も笑われる。私は友を欺いた。中途で倒れるのは、はじめから何もしないのと同じ事だ。ああ、もう、どうでもいい。これが、私の定った運命なのかも知れない。セリヌンティウスよ、ゆるしてくれ。君は、いつでも私を信じた。私も君を、欺かなかった。私たちは、本当に佳い友と友であったのだ。いちどだって、暗い疑惑の雲を、お互い胸に宿したことは無かった。いまだって、君は私を無心に待っているだろう。ああ、待っているだろう。ありがとう、セリヌンティウス。よくも私を信じてくれた。それを思えば、たまらない。友と友の間の信実は、この世で一ばん誇るべき宝なのだからな。セリヌンティウス、私は走ったのだ。君を欺くつもりは、みじんも無かった。信じてくれ！　私は急ぎに急いでここまで来たのだ。濁流を突破した。山賊の囲みからも、するりと抜けて一気に峠を駈け降りて来たのだ。私だから、出来たのだよ。ああ、この上、私に望み給うな。放って置いてくれ。どうでも、いいのだ。私は負けたのだ。だらしが無い。笑ってくれ。王は私に、ちょっとおくれて来い、と耳打ちした。おくれたら、身代りを殺して、私を助けてくれると約束した。私は王の卑劣を憎んだ。けれども、今になってみると、私は王の言うままになっている。私は、おくれて行くだろう。王は、ひとり合点して私を笑い、そうして事も無く私を放免するだろう。そうなったら、私は、死ぬよりつらい。私は、永遠に裏切者だ。地上で最も、不名誉の人種だ。セリヌンティウスよ、私も死ぬぞ。君と一緒に死なせてくれ。君だけは私を信じてくれるにちがい無い。いや、それも私の、ひとりよがりか？　ああ、もういっそ、悪徳者として生き伸びてやろうか。村には私の家が在る。羊も居る。妹夫婦は、まさか私を村から追い出すような事はしないだろう。正義だの、信実だの、愛だの、考えてみれば、くだらない。人を殺して自分が生きる。それが人間世界の定法ではなかったか。ああ、何もかも、ばかばかしい。私は、醜い裏切り者だ。どうとも、勝手にするがよい。やんぬる哉。――四肢を投げ出して、うとうと、まどろんでしまった。", "q": [{"q": "倒れたメロスが、ふと思ったことは？", "c": ["もう、どうでもいい", "すぐに走ろう", "村へ帰ろう"]}, {"q": "メロスが思い出した王の言葉は？", "c": ["ちょっと遅れて来い", "必ず間に合え", "友を連れて来い"]}]}, {"scene": "走れ！メロス", "syn": "倒れたメロスの心に、「もう、どうでもいい」という弱い気持ちが巣くいました。", "text": "　ふと耳に、潺々、水の流れる音が聞えた。そっと頭をもたげ、息を呑んで耳をすました。すぐ足もとで、水が流れているらしい。よろよろ起き上って、見ると、岩の裂目から滾々と、何か小さく囁きながら清水が湧き出ているのである。その泉に吸い込まれるようにメロスは身をかがめた。水を両手で掬って、一くち飲んだ。ほうと長い溜息が出て、夢から覚めたような気がした。歩ける。行こう。肉体の疲労恢復と共に、わずかながら希望が生れた。義務遂行の希望である。わが身を殺して、名誉を守る希望である。斜陽は赤い光を、樹々の葉に投じ、葉も枝も燃えるばかりに輝いている。日没までには、まだ間がある。私を、待っている人があるのだ。少しも疑わず、静かに期待してくれている人があるのだ。私は、信じられている。私の命なぞは、問題ではない。死んでお詫び、などと気のいい事は言って居られぬ。私は、信頼に報いなければならぬ。いまはただその一事だ。走れ！　メロス。", "q": [{"q": "メロスを立ち上がらせたものは？", "c": ["岩のすき間から湧く水", "友の声", "村人の励まし"]}, {"q": "湧き水を飲んだあと、メロスの心に生まれたのは？", "c": ["待っている人に応えようという希望", "村へ帰りたい気持ち", "王への怒り"]}]}, {"scene": "日没へ", "syn": "湧き水を飲んで立ち上がったメロスは、再び走り出しました。", "text": "　私は信頼されている。私は信頼されている。先刻の、あの悪魔の囁きは、あれは夢だ。悪い夢だ。忘れてしまえ。五臓が疲れているときは、ふいとあんな悪い夢を見るものだ。メロス、おまえの恥ではない。やはり、おまえは真の勇者だ。再び立って走れるようになったではないか。ありがたい！　私は、正義の士として死ぬ事が出来るぞ。ああ、陽が沈む。ずんずん沈む。待ってくれ、ゼウスよ。私は生れた時から正直な男であった。正直な男のままにして死なせて下さい。\n　路行く人を押しのけ、跳ねとばし、メロスは黒い風のように走った。野原で酒宴の、その宴席のまっただ中を駈け抜け、酒宴の人たちを仰天させ、犬を蹴とばし、小川を飛び越え、少しずつ沈んでゆく太陽の、十倍も早く走った。一団の旅人と颯っとすれちがった瞬間、不吉な会話を小耳にはさんだ。「いまごろは、あの男も、磔にかかっているよ。」ああ、その男、その男のために私は、いまこんなに走っているのだ。その男を死なせてはならない。急げ、メロス。おくれてはならぬ。愛と誠の力を、いまこそ知らせてやるがよい。風態なんかは、どうでもいい。メロスは、いまは、ほとんど全裸体であった。呼吸も出来ず、二度、三度、口から血が噴き出た。見える。はるか向うに小さく、シラクスの市の塔楼が見える。塔楼は、夕陽を受けてきらきら光っている。\n「ああ、メロス様。」うめくような声が、風と共に聞えた。\n「誰だ。」メロスは走りながら尋ねた。\n「フィロストラトスでございます。貴方のお友達セリヌンティウス様の弟子でございます。」その若い石工も、メロスの後について走りながら叫んだ。「もう、駄目でございます。むだでございます。走るのは、やめて下さい。もう、あの方をお助けになることは出来ません。」\n「いや、まだ陽は沈まぬ。」\n「ちょうど今、あの方が死刑になるところです。ああ、あなたは遅かった。おうらみ申します。ほんの少し、もうちょっとでも、早かったなら！」\n「いや、まだ陽は沈まぬ。」メロスは胸の張り裂ける思いで、赤く大きい夕陽ばかりを見つめていた。走るより他は無い。\n「やめて下さい。走るのは、やめて下さい。いまはご自分のお命が大事です。あの方は、あなたを信じて居りました。刑場に引き出されても、平気でいました。王様が、さんざんあの方をからかっても、メロスは来ます、とだけ答え、強い信念を持ちつづけている様子でございました。」\n「それだから、走るのだ。信じられているから走るのだ。間に合う、間に合わぬは問題でないのだ。人の命も問題でないのだ。私は、なんだか、もっと恐ろしく大きいものの為に走っているのだ。ついて来い！　フィロストラトス。」\n「ああ、あなたは気が狂ったか。それでは、うんと走るがいい。ひょっとしたら、間に合わぬものでもない。走るがいい。」", "q": [{"q": "メロスに「もう走るのはやめて」と言ったのは？", "c": ["友の弟子", "妹", "王"]}, {"q": "それでもメロスが走ったわけは？", "c": ["信じられているから", "王をこらしめたいから", "ほうびがほしいから"]}]}, {"scene": "刑場へ", "syn": "友の弟子に「もう間に合わない」と止められても、メロスは走り続けました。", "text": "　言うにや及ぶ。まだ陽は沈まぬ。最後の死力を尽して、メロスは走った。メロスの頭は、からっぽだ。何一つ考えていない。ただ、わけのわからぬ大きな力にひきずられて走った。陽は、ゆらゆら地平線に没し、まさに最後の一片の残光も、消えようとした時、メロスは疾風の如く刑場に突入した。間に合った。\n「待て。その人を殺してはならぬ。メロスが帰って来た。約束のとおり、いま、帰って来た。」と大声で刑場の群衆にむかって叫んだつもりであったが、喉がつぶれて嗄れた声が幽かに出たばかり、群衆は、ひとりとして彼の到着に気がつかない。すでに磔の柱が高々と立てられ、縄を打たれたセリヌンティウスは、徐々に釣り上げられてゆく。メロスはそれを目撃して最後の勇、先刻、濁流を泳いだように群衆を掻きわけ、掻きわけ、\n「私だ、刑吏！　殺されるのは、私だ。メロスだ。彼を人質にした私は、ここにいる！」と、かすれた声で精一ぱいに叫びながら、ついに磔台に昇り、釣り上げられてゆく友の両足に、齧りついた。群衆は、どよめいた。あっぱれ。ゆるせ、と口々にわめいた。セリヌンティウスの縄は、ほどかれたのである。\n「セリヌンティウス。」メロスは眼に涙を浮べて言った。「私を殴れ。ちから一ぱいに頬を殴れ。私は、途中で一度、悪い夢を見た。君が若し私を殴ってくれなかったら、私は君と抱擁する資格さえ無いのだ。殴れ。」\n　セリヌンティウスは、すべてを察した様子で首肯き、刑場一ぱいに鳴り響くほど音高くメロスの右頬を殴った。殴ってから優しく微笑み、\n「メロス、私を殴れ。同じくらい音高く私の頬を殴れ。私はこの三日の間、たった一度だけ、ちらと君を疑った。生れて、はじめて君を疑った。君が私を殴ってくれなければ、私は君と抱擁できない。」\n　メロスは腕に唸りをつけてセリヌンティウスの頬を殴った。\n「ありがとう、友よ。」二人同時に言い、ひしと抱き合い、それから嬉し泣きにおいおい声を放って泣いた。\n　群衆の中からも、歔欷の声が聞えた。暴君ディオニスは、群衆の背後から二人の様を、まじまじと見つめていたが、やがて静かに二人に近づき、顔をあからめて、こう言った。\n「おまえらの望みは叶ったぞ。おまえらは、わしの心に勝ったのだ。信実とは、決して空虚な妄想ではなかった。どうか、わしをも仲間に入れてくれまいか。どうか、わしの願いを聞き入れて、おまえらの仲間の一人にしてほしい。」\n　どっと群衆の間に、歓声が起った。\n「万歳、王様万歳。」\n　ひとりの少女が、緋のマントをメロスに捧げた。メロスは、まごついた。佳き友は、気をきかせて教えてやった。\n「メロス、君は、まっぱだかじゃないか。早くそのマントを着るがいい。この可愛い娘さんは、メロスの裸体を、皆に見られるのが、たまらなく口惜しいのだ。」\n　勇者は、ひどく赤面した。\n（古伝説と、シルレルの詩から。）", "q": [{"q": "刑場で、メロスと友がしたことは？", "c": ["お互いの頬を殴った", "すぐに逃げた", "王に謝った"]}, {"q": "最後に王は、何と言った？", "c": ["仲間に入れてほしい", "二人とも罰する", "国を出て行け"]}]}]}];
 /* ===== v1.32 聞き取り：長さ×速さの段(19ma §7)。速さ＝1分あたりのかなの数、耳ならしは「ひとこと」に吸収 ===== */
 var KK_DIR = 'kiki_audio/';
-var KK_LEN_NAME = ['ひとこと', '短い文', 'ふつうの長さ', '長い話'];
+var KK_LEN_NAME = ['ひとこと', '5秒ほどの短い文', '15秒ほどのお知らせ', '20秒ほどの話'];
 var KK_SPD_NAME = ['ゆっくり', 'ふつう', '速い', 'とても速い']; // 1分あたり かな300・360・430・500
 /* 段(1〜10)：L=長さ S=速さ pre=問いを先に見せる(1)／聞いてから問う(0) */
 /* v1.34: 短い文から・全段「聞いてから答える」。re=聞き直しの回数・all=長い話でも全問正解が要る */
@@ -6013,7 +6047,7 @@ function kkStairsHtml(best, mark, fresh) {
     h += '<text x="' + (x + bw / 2) + '" y="' + (base - 10) + '" text-anchor="middle" font-size="18" font-weight="700" fill="' + (on ? '#FFFFFF' : '#6B665C') + '">' + i + '</text>';
     if (i === mark) h += '<circle cx="' + (x + bw / 2) + '" cy="' + (top - 16) + '" r="11" fill="#C2410C"></circle><text x="' + (x + bw / 2) + '" y="' + (top - 32) + '" text-anchor="middle" font-size="15" font-weight="700" fill="#C2410C">ここから</text>';
   }
-  [[1, 3, '短い文'], [4, 6, 'ふつうの長さ'], [7, 10, '長い話']].forEach(function (g) {
+  [[1, 3, '5秒ほどの文'], [4, 6, '15秒ほどのお知らせ'], [7, 10, '20秒ほどの話']].forEach(function (g) {
     var a = x0 + (g[0] - 1) * (bw + gap), b = x0 + g[1] * (bw + gap) - gap;
     h += '<line x1="' + a + '" y1="' + (base + 8) + '" x2="' + b + '" y2="' + (base + 8) + '" stroke="#E3DFD2" stroke-width="2"></line>' +
       '<text x="' + ((a + b) / 2) + '" y="' + (base + 30) + '" text-anchor="middle" font-size="17" fill="#555555">' + g[2] + '</text>';
@@ -19238,13 +19272,13 @@ function staffPassNeeded() {
 function staffMakeQr() {
   var name = (document.getElementById('staff-name').value || '').trim().slice(0, 10);
   var msg = document.getElementById('staff-msg');
-  if (!staffNo) { msg.textContent = '会員番号を入れてください。'; return; }
+  if (!staffNo) { msg.textContent = '会員番号を入力してください。'; return; }
   var passEl = document.getElementById('staff-pass');
   var pass = storeGet('kokosuma_staff_pass') || (passEl ? passEl.value.trim() : '');
   if (!pass) {
     var wrap = document.getElementById('staff-pass-wrap');
     if (wrap) wrap.style.display = 'block';
-    msg.textContent = 'お店のパスコードを入れてください（この端末では初回だけ）。';
+    msg.textContent = 'お店のパスコードを入力してください（この端末では初回だけ）。';
     return;
   }
   msg.textContent = '登録しています…';
@@ -19697,9 +19731,9 @@ nextCardRound = function () {
     els.forEach(function (x) { x[0].classList.add('open'); x[0].innerHTML = faceHtml(x[1]); });
     setTimeout(function () {
       els.forEach(function (x) { x[0].classList.remove('open'); x[0].innerHTML = backHtml(); });
-      lock = false; setMsg('cards-msg', '同じ絵柄の札を2枚めくってください。', false);
+      lock = false; setMsg('cards-msg', '同じ絵のカードを2枚めくってください。', false);
     }, c.pv * 1000);
-  } else setMsg('cards-msg', '同じ絵柄の札を2枚めくってください。', false);
+  } else setMsg('cards-msg', '同じ絵のカードを2枚めくってください。', false);
 };
 cardRoundClear = function () {
   record.cardsRounds++;
@@ -20274,7 +20308,7 @@ DEMO.yomu = function () {
 /* ===== v1.44 力だめし（7つの力を約4分で・はじめ→いま）＝19ya §16-4の3 ===== */
 var CHK_ORDER = ['handan', 'yomu', 'oboeru', 'mitsukeru', 'kazu', 'kotoba', 'kiku'];
 var CHK_INFO = {
-  handan: { t: '緑の丸が出たらすぐ押します。赤い×は押しません。', n: '10回' },
+  handan: { t: '緑の丸が表示されたら、すぐに押します。赤い×のときは押さずに待ちます。', n: '10回' },
   yomu: { t: '文章を普段の速さで読みます。読み終えたら押して、1問答えます。', n: '1つの文章' },
   oboeru: { t: '4つの札が順に光ります。同じ順に押します。1回間違えたら終了です。', n: '3個から' },
   mitsukeru: { t: '1から16まで順に押します。', n: '1回' },
@@ -20284,7 +20318,7 @@ var CHK_INFO = {
 };
 var CHK_SAMPLE = {
   handan: '<div class="chk-smp"><span class="hd-dot g"></span><span>押す</span><span class="hd-dot r"></span><span>押さない</span></div>',
-  oboeru: '<div class="chk-smp"><span class="chk-mini" style="background:#F8D7DA;"></span><span class="chk-mini lit" style="background:#D6EAF8;"></span><span class="chk-mini" style="background:#FCF3CF;"></span><span class="chk-mini" style="background:#D5F5E3;"></span><span>光った札を同じ順に</span></div>',
+  oboeru: '<div class="chk-smp"><span class="chk-mini" style="background:#F8D7DA;"></span><span class="chk-mini lit" style="background:#D6EAF8;"></span><span class="chk-mini" style="background:#FCF3CF;"></span><span class="chk-mini" style="background:#D5F5E3;"></span><span>光った絵を同じ順に</span></div>',
   mitsukeru: '<div class="chk-smp"><b class="chk-num">1</b><span>→</span><b class="chk-num">2</b><span>→</span><b class="chk-num">3</b><span>…</span><b class="chk-num">16</b></div>'
 };
 var chk = null;
@@ -20769,7 +20803,7 @@ DRL_RUN.lr = function () {
 /* ---- 目で追う ---- */
 DRL_RUN.ou = function () {
   drl.adapt = false; var N = 16, times = [], px = 0.5, py = 0.5, t0 = 0;
-  drlArea(0, '<div class="drl-field" id="drl-f"><span class="drl-dotn" id="drl-t"></span></div><div class="chk-msg" id="drl-msg">出たらすぐ押します　0／' + N + '</div>');
+  drlArea(0, '<div class="drl-field" id="drl-f"><span class="drl-dotn" id="drl-t"></span></div><div class="chk-msg" id="drl-msg">表示されたら、すぐに押します　0／' + N + '</div>');
   var f = document.getElementById('drl-f'), t = document.getElementById('drl-t');
   function next() {
     if (times.length >= N) {
@@ -20780,7 +20814,7 @@ DRL_RUN.ou = function () {
     var x, y, tries = 0; do { x = 0.06 + Math.random() * 0.88; y = 0.1 + Math.random() * 0.8; tries++; } while (tries < 50 && Math.hypot(x - px, (y - py) * 0.5) < 0.35);
     px = x; py = y; t.style.left = (x * 100) + '%'; t.style.top = (y * 100) + '%'; t.textContent = times.length + 1; t.className = 'drl-dotn on'; t0 = performance.now();
   }
-  t.onpointerdown = function (e) { e.preventDefault(); if (!/on/.test(t.className)) return; times.push(performance.now() - t0); t.className = 'drl-dotn'; document.getElementById('drl-msg').textContent = '出たらすぐ押します　' + times.length + '／' + N; drlLater(next, 150); };
+  t.onpointerdown = function (e) { e.preventDefault(); if (!/on/.test(t.className)) return; times.push(performance.now() - t0); t.className = 'drl-dotn'; document.getElementById('drl-msg').textContent = '表示されたら、すぐに押します　' + times.length + '／' + N; drlLater(next, 150); };
   drlLater(next, 400);
 };
 
@@ -22611,6 +22645,149 @@ function shSync() {
   var _cs = courseSheet, _ch = courseSheetHide;
   window.courseSheet = courseSheet = function () { var v = _cs.apply(this, arguments); document.body.classList.add('sheet-on'); return v; };
   window.courseSheetHide = courseSheetHide = function () { var v = _ch.apply(this, arguments); document.body.classList.remove('sheet-on'); return v; };
+})();
+</script>
+<script>
+/* ===== v1.84 レベルに意味を添える（19ys §7-5）＝数量と日常の場面・前回からの変化・次の目標 ===== */
+(function () {
+  function rng(a, i) { return a[Math.max(1, Math.min(10, i))]; }
+  var KK = [null,
+    ['5秒ほどの短い文・ゆっくり', 'レジや受付での短い呼びかけを、ゆっくりの声で聞き取れます'],
+    ['5秒ほどの短い文・ふつうの速さ', '病院の呼び出しやバスの車内放送を、ふつうの速さで聞き取れます'],
+    ['5秒ほどの短い文・速い', '短い案内を、速い声でも聞き取れます'],
+    ['15秒ほどのお知らせ・ふつうの速さ', '駅のアナウンスや天気予報（3〜4文）から、大事な点を2つ聞き取れます'],
+    ['15秒ほどのお知らせ・速い', '店内放送や防災の放送を、速い声でも聞き取れます'],
+    ['15秒ほどのお知らせ・とても速い', '3〜4文のお知らせを、早口でも1回で聞き取れます'],
+    ['20秒ほどの話・ふつうの速さ', '留守番電話や宅配の不在連絡（4〜6文）から、日時や持ち物を聞き取れます'],
+    ['20秒ほどの話・速い', '電話の自動音声や料理の手順を、速い声で聞き取れます'],
+    ['20秒ほどの話・とても速い', '20秒ほどの話を早口で聞いても、要点を聞き取れます'],
+    ['20秒ほどの話・とても速い（全問正解）', '早口の長い話でも、聞きもらさずに全部聞き取れます']];
+  var HDT = [0, 1.4, 1.2, 1.05, 0.95, 0.85, 0.95, 0.85, 0.75, 0.8, 0.68];
+  function hd(l) { var t = HDT[l]; if (l <= 5) return ['丸と×・' + t + '秒', '緑の丸と赤い×を見分けて、' + t + '秒以内に押せます'];
+    if (l <= 8) return ['黄色の三角もまじる・' + t + '秒', '黄色の三角がまじっても、' + t + '秒以内に見分けて押せます'];
+    return ['青い丸も押す・' + t + '秒', '緑と青の丸だけを選んで、' + t + '秒以内に押せます']; }
+  function tile(l) { var c = TILE_LV[l]; if (!c) return null;
+    if (c.rev) return ['25から1へ逆の順', '25マスの数字を、25から1まで逆の順に探して押せます'];
+    if (c.alt) return ['数字とひらがなを交互・' + (c.n / 2) + 'まで', '数字とひらがなを交互に（1→あ→2→い…）、' + (c.n / 2) + 'まで探して押せます'];
+    return ['1〜' + c.n + 'を探す（' + c.slots + 'マス）', c.slots + 'マスに散らばった1〜' + c.n + 'を、順に探して押せます']; }
+  function cards(l) { var c = CARD_LV[l]; if (!c) return null;
+    return [c.p + '組・間違い' + c.m + '回まで' + (c.pv ? '・初めに' + c.pv + '秒見る' : ''), (c.p * 2) + '枚のカードから、同じ絵の' + c.p + '組をそろえられます' + (c.pv ? '（初めに' + c.pv + '秒だけ全部見て覚えます）' : '')]; }
+  var OT = [null,
+    ['きりのよいお釣り', '100円・200円の買い物で、500円玉のお釣りが分かります'],
+    ['端数のあるお釣り', '130円や250円の買い物で、500円玉・千円札のお釣りが分かります'],
+    ['398円などの値段', '398円・498円のような値段でも、お釣りが分かります'],
+    ['2品の合計からお釣り', '2つの品の合計を出して、お釣りが分かります'],
+    ['端数を足して払う', '730円を千円札と30円で払うような、端数を足した払い方のお釣りが分かります'],
+    ['3品の合計からお釣り', '3つの品の合計を出して、千円札のお釣りが分かります'],
+    ['2品＋端数を足して払う', '2つの品の合計に端数を足して払ったときの、お釣りが分かります'],
+    ['2,000円を超える買い物', '2,000円を超える買い物で、五千円札のお釣りが分かります'],
+    ['1割引きのお釣り', '1割引きの値段を計算して、お釣りが分かります'],
+    ['3品＋端数を足して払う', '3つの品の合計に端数を足して払う、いちばん難しいお釣りが分かります']];
+  function yomu(l) { var c = YMF_CPM[l]; if (!c) return null; var L = l <= 3 ? 1 : (l <= 6 ? 2 : 3);
+    var len = ['', '60〜90字の文章', '80〜100字の文章', '100〜160字の文章'][L], sc = ['', '回覧板やお店の貼り紙', '市からのお知らせやチラシ', '自治会の総会や銀行からのお知らせ'][L];
+    return ['1分に' + c + '字・' + len, sc + 'を1分に' + c + '字の速さで読んで、内容を答えられます']; }
+  var JKT = [0, 6, 6, 6, 4.5, 3.5, 3, 2.6, 2.2, 1.9, 1.6];
+  function jk(l) { var t = JKT[l]; if (!t) return null;
+    var w = l === 1 ? '「勝って」だけ' : (l === 2 ? '「勝って」「あいこ」' : '3つの指示');
+    return [w + '・' + t + '秒' + (l >= 9 ? '・指示の色なし' : (l >= 6 ? '・ボタンの並びが変わる' : '')), '相手の手と指示を見て、' + t + '秒以内に合う手を選べます' + (l >= 6 ? '（ボタンの並びが毎回変わっても）' : '')]; }
+  function kioku(n) { return [n + '個の順番', '光った順番を、' + n + '個まで覚えて押せます']; }
+  window.LVI = { kiki: function (l) { return rng(KK, l); }, handan: hd, tile: tile, cards: cards, otsuri: function (l) { return rng(OT, l); }, yomu: yomu, janken: jk, kioku: kioku };
+  /* 力ごと：日常のどんな場面で使う力か */
+  window.POW_SCENE = { kiku: '駅や店内の放送、留守番電話、病院の呼び出しなどを、耳で聞いて分かる力です。', yomu: '回覧板やお知らせ、手紙などを読んで、内容をつかむ力です。', oboeru: '電話番号や物を置いた場所など、少しの間覚えておく力です。',
+    mitsukeru: 'たくさんの中から目当てのものを探す力です（お店の棚、時刻表の行など）。', kazu: '買い物の合計やお釣りを、頭の中で計算する力です。', kotoba: '人や物の名前、ことわざや昔のことを思い出す力です。', handan: '信号や合図を見て、すぐに動くか待つかを決める力です。' };
+  /* 力のレベル（力だめし・7つの力）→ その力の代表の種目でできること */
+  window.powCan = function (d, lv) {
+    lv = Math.max(1, Math.min(10, Math.round(lv || 0))); if (!lv) return '';
+    var x = null;
+    if (d === 'kiku') x = LVI.kiki(lv); else if (d === 'handan') x = LVI.handan(lv); else if (d === 'mitsukeru') x = LVI.tile(lv);
+    else if (d === 'kazu') x = LVI.otsuri(lv); else if (d === 'yomu') x = LVI.yomu(lv); else if (d === 'oboeru') x = LVI.kioku(lv + 2);
+    else if (d === 'kotoba') x = [null, lv <= 3 ? 'よく知っている言葉を、選択肢から思い出せます' : (lv <= 6 ? 'ことわざや地元のことを、選択肢から思い出せます' : (lv <= 9 ? 'ことわざの続きや意味を、すばやく思い出せます' : 'ことわざや地元のことを、迷わず思い出せます'))];
+    return x ? x[1] : '';
+  };
+  window.powHead = function (d, lv) {
+    lv = Math.max(1, Math.min(10, Math.round(lv || 0)));
+    var x = d === 'kiku' ? LVI.kiki(lv) : d === 'handan' ? LVI.handan(lv) : d === 'mitsukeru' ? LVI.tile(lv) : d === 'kazu' ? LVI.otsuri(lv) : d === 'yomu' ? LVI.yomu(lv) : d === 'oboeru' ? LVI.kioku(lv + 2) : null;
+    return x ? x[0] : '';
+  };
+  function lvOf(g, r, real) {
+    if (g === 'kioku') return real && real.v ? Math.round(real.v) : null;
+    if (r && r.dan) return Math.round(r.dan);
+    if (g === 'yomu' && real && real.v) { var i = YMF_CPM.indexOf(Math.round(real.v)); return i > 0 ? i : null; }
+    return real && real.v && real.v <= 10 ? Math.round(real.v) : null;
+  }
+  function prevLv(g, p) { if (p === null || p === undefined || isNaN(p)) return null; if (g === 'yomu' && p > 10) { var i = YMF_CPM.indexOf(Math.round(p)); return i > 0 ? i : null; } return Math.round(p); }
+  function stairs(g, lv, pv, col) {
+    var base = g === 'kioku' ? 2 : 0, h = '';
+    for (var i = 1; i <= 10; i++) { var v = i + base; h += '<span class="' + (v <= lv ? 'on' : '') + (v === lv ? ' cur' : '') + (pv && v === pv && pv !== lv ? ' pv' : '') + '" style="height:' + (18 + i * 6) + 'px">' + v + '</span>'; }
+    return '<div class="lvc-st" style="--lvc-c:' + (col || '#11866D') + '">' + h + '</div>';
+  }
+  window.lvCardHtml = function (g, lv, pv, today) {
+    var f = LVI[g]; if (!f || !lv) return ''; var x = f(lv); if (!x) return '';
+    var d = brainOf(g), b = null; BRAIN.forEach(function (y) { if (y.d === d) b = y; });
+    var top = g === 'kioku' ? 12 : 10, nx = lv < top ? f(lv + 1) : null, unit = g === 'kioku' ? lv + '個' : 'レベル' + lv;
+    var chg = pv === null || pv === undefined ? ['初めての記録', ''] : (lv > pv ? ['前回より' + (lv - pv) + 'つ上がりました', 'up'] : (lv === pv ? ['前回と同じ', ''] : ['今日は前回より少し下でした', '']));
+    return '<div class="lvc"><div class="lvc-hd">' + (b ? '<span class="lvc-pow" style="background:' + b.chip + ';color:' + b.ink + ';">' + ntPower(b) + '</span>' : '') +
+      '<span class="lvc-lv">' + unit + '</span><span class="lvc-head">' + ntEsc(x[0]) + '</span><span class="lvc-chg ' + chg[1] + '">' + chg[0] + '</span></div>' +
+      '<div class="lvc-main"><div class="lvc-can"><small>できること</small>' + ntEsc(x[1]) + '</div>' + (today ? '<div class="lvc-next"><small>今回</small>' + ntEsc(today) + '</div>' : '') +
+      (nx ? '<div class="lvc-next"><small>次の目標</small>' + (g === 'kioku' ? (lv + 1) + '個' : 'レベル' + (lv + 1)) + '　' + ntEsc(nx[0]) + '</div>' : '<div class="lvc-next"><small>次の目標</small>いちばん上の段です。この調子を続けましょう</div>') + '</div>' +
+      stairs(g, lv, pv, b ? b.ink : null) + '</div>';
+  };
+  /* ① 種目の結果：3つの札の下に「できること」のカード */
+  var _sr = window.shResHtml;
+  if (_sr) window.shResHtml = function (x, withHd) {
+    var h = _sr.apply(this, arguments);
+    try { var lv = lvOf(x.game, x.r, x.real), pv = prevLv(x.game, x.prev); if (pv !== null && x.game !== 'kioku' && (pv < 1 || pv > 10)) pv = null; h += window.lvCardHtml(x.game, lv, pv, ''); } catch (e) {}
+    return h;
+  };
+  /* ② ふりかえり：力ごとの行の下に「できること」 */
+  var _cr = courseReview;
+  window.courseReview = courseReview = function () {
+    var v = _cr.apply(this, arguments);
+    try { var rows = document.querySelectorAll('#scr-review .rv-row'); (course.res || []).forEach(function (x, i) { var el = rows[i]; if (!el || el.querySelector('.rv-can')) return;
+      var lv = x.g === 'kioku' ? Math.round(x.v || 0) : (x.g === 'yomu' && x.v > 10 ? YMF_CPM.indexOf(Math.round(x.v)) : Math.round(x.v || 0));
+      var f = LVI[x.g], t = f && lv > 0 ? f(lv) : null; if (t) el.insertAdjacentHTML('beforeend', '<div class="rv-can">' + ntEsc(t[1]) + '</div>'); }); } catch (e) {}
+    return v;
+  };
+  /* ③ 7つの力：力ごとに「できること」（レベルがあるとき）か「どんな場面で使う力か」 */
+  var _sb = showBrain;
+  window.showBrain = showBrain = function () {
+    var v = _sb.apply(this, arguments);
+    try { var tiles = document.querySelectorAll('#br-body .bt:not(.rec)'); BRAIN.forEach(function (b, i) { var el = tiles[i]; if (!el || el.querySelector('.bt-can')) return; var r = skillRow(b.d), t = r && r.dan ? powHead(b.d, r.dan) : ''; if (t) el.insertAdjacentHTML('beforeend', '<span class="bt-can">' + ntEsc(t) + '</span>'); }); } catch (e) {}
+    return v;
+  };
+  /* ④ 力だめしの結果：力ごとの「できること」と、全体のまとめ（得意な力・これから伸ばす力） */
+  var _ce = chkEnd;
+  window.chkEnd = chkEnd = function () {
+    var res = chk && chk.res ? chk.res : null, v = _ce.apply(this, arguments);
+    try {
+      if (!res) return v;
+      var rows = document.querySelectorAll('#chk-body .chk-row');
+      CHK_ORDER.forEach(function (d, i) { var el = rows[i]; if (el && !el.querySelector('.chk-can')) el.insertAdjacentHTML('beforeend', '<div class="chk-can">' + ntEsc(powCan(d, res[d])) + '</div>'); });
+      var arr = CHK_ORDER.map(function (d) { return { d: d, v: res[d] || 0 }; }).sort(function (a, b) { return b.v - a.v; });
+      var hi = arr.filter(function (x) { return x.v >= arr[0].v - 1 && x.v >= 4; }).slice(0, 2), lo = arr.slice().reverse().filter(function (x) { return hi.indexOf(x) < 0; }).slice(0, 1);
+      var nm = function (x) { return ntPower(ntB(x.d)); };
+      var side = document.querySelector('#chk-body .chk-side');
+      if (side && !side.querySelector('.chk-sum')) side.insertAdjacentHTML('afterbegin', '<div class="panel chk-big chk-sum"><div class="ex-lbl">今回のまとめ</div>' +
+        (hi.length ? '<p><b>得意な力</b>　' + hi.map(nm).join('・') + '</p>' : '') + (lo.length ? '<p><b>これから伸ばす力</b>　' + nm(lo[0]) + '<br><span style="color:#3F4A47;font-size:16px;">' + ntEsc(POW_SCENE[lo[0].d]) + '</span></p>' : '') + '</div>');
+    } catch (e) {}
+    return v;
+  };
+  /* ⑤ 準備運動の名前と説明（24c・説明と画面の言葉をそろえる） */
+  var D = {
+    nb: { d: '短いお知らせを聞いて、数字を聞き取ります。', lines: ['窓口や電話のような、短いお知らせが流れます。', '話の中の数字（番号・時刻・金額など）を、4つの中から選びます。レベルが上がると、話が長く、速くなります。'] },
+    tasu: { n: '合計を出す', d: '値段が1つずつ表示されます。合計がいくらになるかを考えます。' },
+    kazu: { n: '数字を一瞬で覚える', lines: ['数字が一瞬だけ表示されて、消えます。', '同じ数字を、下の数字ボタンで押します。電話番号を一度で覚えるつもりで挑戦しましょう。'], m2: '2回続けて正解で、けたが増えたり速くなったりします' },
+    masu: { n: '光った場所を覚える', lines: ['いくつかのマスが一度に光って、消えます。', '光ったマスを全部押します。押す順番は問いません。'], m2: '2回続けて正解で、マスや光る数が増えます' },
+    lr: { n: '左右の絵を一瞬で見る', d: '左右に絵が一瞬だけ表示されます。どの組み合わせだったかを選びます。', lines: ['真ん中を見ていてください。左と右に絵が一瞬だけ表示されます。', '左と右に表示された絵の組み合わせを、3つの中から選びます。'], m2: '2回続けて正解で、表示が速く、外側になります' },
+    basho: { d: '絵が少しの間表示されます。言われた絵があった場所を押します。', lines: ['カードが表になって、少しの間絵が表示されます。', 'カードが裏返ったあと、言われた絵があったカードを押します。'], m2: '2回続けて正解で、カードが増えたり、表示の時間が短くなったりします' },
+    ou: { n: '数字を目で追う', d: '数字が1つずつ、別の場所に表示されます。表示されたら、すぐに押します。', lines: ['数字が1つずつ、画面のどこかに表示されます。', '表示されたら、すぐに押します。押すと、次の数字が別の場所に表示されます。'], m2: '押すまでの時間でレベルが決まります' },
+    hiro: { n: '周りの数字を見る', lines: ['真ん中の＋を見ていてください。周りのどこかに数字が一瞬だけ表示されます。', '表示された数字を、下の数字ボタンで押します。レベルが上がると、外側に、速く表示されます。'] },
+    fl: { n: '言葉を一瞬で読む', lines: ['真ん中に言葉が一瞬だけ表示されます。', '何と書いてあったかを、3つの中から選びます。レベルが上がると、言葉が長く、表示が速くなります。'] },
+    sagasu: { n: '言葉の入った行を探す', lines: ['短い文が何行か並びます。上に表示された言葉が入っている行を、1つ探して押します。', '時間の帯がなくなる前に押します。レベルが上がると、行が増えて帯が短くなります。'] },
+    kashira: { n: '頭の文字から思い出す', lines: ['「なかま」と「初めの文字」が表示されます（たとえば、くだもので「み」から始まるもの）。', '当てはまる言葉を、時間の帯がなくなる前に4つの中から選びます。'], m2: '2問続けて正解で、帯が短くなります' },
+    rt: { n: '丸が表示されたら押す', d: '丸が表示されたら、すぐに押します。表示される前には押さないでください。', lines: ['画面を見ていてください。緑の丸が表示されたら、すぐに押します。', '丸が表示される前に押したときは、その回をやり直します。'], m2: '押すまでの時間でレベルが決まります' }
+  };
+  try { DRL.forEach(function (x) { var o = D[x.id]; if (!o) return; if (o.n) x.n = o.n; if (o.d) x.d = o.d; if (o.lines) x.lines = o.lines; if (o.m2 && x.meta) x.meta[1] = o.m2; }); } catch (e) {}
 })();
 </script>
 <div style="position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:9999;background:#FFE7A8;color:#6B4A00;font:700 13px/1.6 sans-serif;padding:2px 12px;border-radius:999px;pointer-events:none;">試験版・記録は保存しません</div>
