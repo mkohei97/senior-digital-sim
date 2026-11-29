@@ -2125,6 +2125,16 @@ body.in-course #sum-btns-mid { justify-content: flex-start !important; }
 /* ③ホームの紅葉の札は2行／④練習を選ぶ：種目が1つでもカードを縦いっぱいに伸ばさない */
 .sh-tree-line { white-space: pre-line; }
 #scr-pick .cat-menu .gcard { flex: 0 0 auto !important; min-height: 120px; }
+
+/* ===== v1.80 お手本の「押す」＝押す場所の真ん中に指のマーク（指先が押す所）＋押したときの波紋（2026-11-29） ===== */
+.dm-tap { position: absolute !important; left: 50% !important; top: 50% !important; right: auto !important; bottom: auto !important; width: 0 !important; height: 0 !important;
+  border: 0 !important; background: none !important; border-radius: 0 !important; animation: none !important; z-index: 5; pointer-events: none; overflow: visible; }
+.dm-tap::before { content: ''; position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%; background: rgba(17,134,109,.30); border: 3px solid #11866D; box-sizing: border-box; animation: dmRipple 1.2s ease-out infinite; }
+.dm-tap::after { content: ''; position: absolute; left: -31px; top: -3px; width: 66px; height: 82px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 60'%3E%3Cg fill='%231F2A28' stroke='%231F2A28' stroke-width='5' stroke-linejoin='round'%3E%3Crect x='17' y='2' width='11' height='34' rx='5.5'/%3E%3Crect x='27' y='18' width='10' height='22' rx='5'/%3E%3Crect x='36' y='21' width='9' height='20' rx='4.5'/%3E%3Crect x='6' y='27' width='15' height='10' rx='5' transform='rotate%2835 13 32%29'/%3E%3Crect x='12' y='30' width='33' height='27' rx='11'/%3E%3C/g%3E%3Cg fill='%23FFFFFF'%3E%3Crect x='17' y='2' width='11' height='34' rx='5.5'/%3E%3Crect x='27' y='18' width='10' height='22' rx='5'/%3E%3Crect x='36' y='21' width='9' height='20' rx='4.5'/%3E%3Crect x='6' y='27' width='15' height='10' rx='5' transform='rotate%2835 13 32%29'/%3E%3Crect x='12' y='30' width='33' height='27' rx='11'/%3E%3C/g%3E%3Cg fill='none' stroke='%231F2A28' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M27 30v6M36 32v6'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); transform-origin: 31px 3px; animation: dmPress 1.2s ease-in-out infinite; }
+/* 文字のある札・ボタンでは、文字が隠れないよう右下寄りを押す */
+.dm-ch .dm-tap, .dm-cell .dm-tap, .dm-card .dm-tap, .dm-btn .dm-tap { left: 74% !important; top: 60% !important; }
+@keyframes dmPress { 0% { transform: translate(14px, 22px); opacity: 0; } 25% { transform: translate(0, 0); opacity: 1; } 40% { transform: translate(0, 0) scale(.9); } 55% { transform: translate(0, 0) scale(1); } 85% { transform: translate(0, 0); opacity: 1; } 100% { transform: translate(6px, 10px); opacity: 0; } }
+@keyframes dmRipple { 0%, 30% { transform: scale(.3); opacity: 0; } 40% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
 </style>
 </head>
 <body>
@@ -2461,7 +2471,7 @@ body.in-course #sum-btns-mid { justify-content: flex-start !important; }
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v1.79（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v1.80（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -19993,7 +20003,7 @@ var DEMO = {
   },
   handan: function () {
     function s(k, tap) { return '<div class="dm-stage">' + (k ? '<span class="hd-dot big on ' + k + '" style="width:120px;height:120px;"></span>' : '') + (tap ? dmTap() : '') + '</div>'; }
-    return [[s(''), '真ん中に表示されます'], [s('g'), '緑の丸', 700], [s('g', 1), 'すぐに押す', 900], [s(''), '', 500], [s('r'), '赤い×', 900], [s('r'), '押さずに待つ', 1200]];
+    return [[s(''), '真ん中に表示されます'], [s('g'), '緑の丸', 700], [s('g', 1), '緑の丸を、すぐに押します', 1500], [s(''), '', 500], [s('r'), '赤い×', 900], [s('r'), '赤い×は、押さずに待ちます', 1500]];
   },
   yomu: function () {
     var tx = '回覧板でお知らせします。今月の地域の清掃は、第二日曜日の朝八時からです。';
