@@ -2305,6 +2305,15 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
 .lvd-r { grid-template-columns: 168px minmax(0, 1fr) !important; }
 .lvd-k { font-size: 18px !important; white-space: nowrap; color: #3F4946 !important; }
 .lvd-r.now .lvd-k { color: #0B6B55 !important; }
+/* ===== v1.90 力ごとの1枚：力の名前をカードの見出しの帯に上げる（松田さん「一番上流の力の名前が色分けだけで、ほかの情報と同じ面にあってごちゃつく」2026-11-29） ===== */
+.lvd > .lvd-hd:first-child, .cr-c > .lvd-hd:first-child { row-gap: 10px; }
+.lvd > .lvd-hd:first-child .lvd-pow { flex: 0 0 calc(100% + 52px); margin: -20px -26px 6px; border-radius: 22px 22px 0 0; padding: 14px 26px; font-size: 25px; letter-spacing: .04em; }
+.cr-c > .lvd-hd:first-child .lvd-pow { flex: 0 0 calc(100% + 44px); margin: -16px -22px 6px; border-radius: 20px 20px 0 0; padding: 14px 22px; font-size: 25px; letter-spacing: .04em; }
+.lvd > .lvd-hd:first-child .lvd-lv, .cr-c > .lvd-hd:first-child .lvd-lv { font-size: 28px; }
+.lvd > .lvd-hd:first-child .lvd-h, .cr-c > .lvd-hd:first-child .lvd-h { font-size: 21px; font-weight: 600; color: #3F4946; }
+.lvd-game { flex: 0 0 100%; display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; color: #3F4946; }
+.lvd-game .gimg { width: 36px; height: 36px; flex: 0 0 36px; }
+.lvd-r p { text-wrap: pretty; }
 </style>
 </head>
 <body>
@@ -2641,7 +2650,7 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v1.89（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v1.90（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -23266,6 +23275,20 @@ function shSync() {
   var K = { 'さくら': '桜', 'つき': '月', 'やま': '山', 'さかな': '魚', 'かさ': '傘', 'いえ': '家', 'ゆのみ': '湯のみ' };
   try { FACES.forEach(function (f) { if (K[f.label]) f.label = K[f.label]; }); } catch (e) {}
   try { KIOKU_TILES.forEach(function (t) { if (K[t.name]) t.name = K[t.name]; }); } catch (e) {}
+})();
+</script>
+<script>
+/* ===== v1.90 種目の結果の1枚も、力の名前を一番上の帯に。種目名はその下（2026-11-29） ===== */
+(function () {
+  function fix(h) {
+    if (typeof h !== 'string') return h;
+    var m = h.match(/<div class="lvd-hdg">([\s\S]*?)<\/div>/); if (!m) return h;
+    h = h.replace(m[0], '');
+    var game = '<span class="lvd-game">' + m[1].replace('今の種目：', '種目：') + '</span>';
+    if (/<span class="lvd-pow"[^>]*>[\s\S]*?<\/span>/.test(h)) return h.replace(/(<span class="lvd-pow"[^>]*>[\s\S]*?<\/span>)/, '$1' + game);
+    return h.replace('<div class="lvd-hd">', '<div class="lvd-hd">' + game);
+  }
+  ['shResHtml', 'lvDetailHtml'].forEach(function (n) { var f = window[n]; if (typeof f === 'function') window[n] = function () { return fix(f.apply(this, arguments)); }; });
 })();
 </script>
 <div style="position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:9999;background:#FFE7A8;color:#6B4A00;font:700 13px/1.6 sans-serif;padding:2px 12px;border-radius:999px;pointer-events:none;">試験版・記録は保存しません</div>
