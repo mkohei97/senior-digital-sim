@@ -2168,6 +2168,30 @@ body.in-course #sum-btns-mid { justify-content: flex-start !important; }
 .kk-vol { margin-top: 6px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .kk-vol-a { font-size: 20px; color: #0B4F42; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 6px 10px; }
 .kk-vol-h { font-size: 20px; color: #3F4A47; text-align: center; line-height: 1.5; max-width: 720px; }
+
+/* ===== v1.83 音読聞き取りの答え合わせ（2026-11-29） ===== */
+.kr { width: 100%; max-width: 1080px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (orientation: landscape) and (min-width: 1000px) { .kr { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 24px; } .kr-go { grid-column: 1 / -1; } }
+.kr-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.kr-h { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.kr-h b { font-size: 24px; color: #1F2A28; }
+.kr-h span { font-size: 18px; color: #5A6360; }
+.kr .kk-text { max-width: none !important; font-size: 22px !important; line-height: 1.9 !important; }
+.kr .kk-text mark { background: #FCE9A8; color: #1F2A28; font-weight: 700; border-radius: 4px; padding: 0 2px; }
+.kr-q { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; background: #FFFFFF; border-radius: 18px; padding: 14px 18px; box-shadow: 0 4px 14px rgba(31,42,40,.06); border: 2px solid transparent; }
+.kr-q.ok { border-color: #CFE7DF; } .kr-q.ng { border-color: #F3D7C2; }
+.kr-no { font-size: 18px; font-weight: 800; color: #0B4F42; background: #E3F2F0; border-radius: 10px; padding: 4px 10px; white-space: nowrap; }
+.kr-qt { font-size: 21px; font-weight: 700; color: #1F2A28; line-height: 1.45; }
+.kr-a { margin-top: 4px; font-size: 20px; color: #1F2A28; line-height: 1.45; }
+.kr-a small { display: inline-block; font-size: 16px; font-weight: 700; color: #5A6360; background: #F1EEE6; border-radius: 8px; padding: 1px 8px; margin-right: 8px; vertical-align: 2px; }
+.kr-you { margin-top: 2px; font-size: 18px; color: #A2521A; }
+.kr-mk { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 16px; font-weight: 800; min-width: 64px; }
+.kr-mk i { font-style: normal; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+.kr-q.ok .kr-mk { color: #0B6B55; } .kr-q.ok .kr-mk i { background: #11866D; color: #FFFFFF; }
+.kr-q.ng .kr-mk { color: #A2521A; } .kr-q.ng .kr-mk i { background: #F6E3D3; color: #A2521A; }
+.kr-go { display: flex; justify-content: center; margin-top: 4px; }
+/* 今日の脳トレの終わりの帯（できました 4／4）が出ている間は、下に余白をとって中身が隠れないように */
+body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 150px !important; }
 </style>
 </head>
 <body>
@@ -2504,7 +2528,7 @@ body.in-course #sum-btns-mid { justify-content: flex-start !important; }
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v1.82（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v1.83（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -22551,6 +22575,42 @@ function shSync() {
     var w = document.getElementById('kk-vol'); if (w) w.innerHTML = '<div class="kk-vol-h">もう一度流しています。</div>';
     try { kkPlayItem(); } catch (e) {}
   };
+})();
+</script>
+<script>
+/* ===== v1.83 音読聞き取りの答え合わせ＝「今回読み上げた内容」と、問いごとの答え・選んだ答え ===== */
+(function () {
+  var _a = kkAnswer;
+  window.kkAnswer = kkAnswer = function (i, el) { try { var ch = document.getElementById('kiki-choices'); if (ch && !ch.getAttribute('data-done')) { var q = kkItem().q[kk.qi]; q.picked = q.c[i]; } } catch (e) {} return _a.apply(this, arguments); };
+  var _p = kkPushAns;
+  window.kkPushAns = kkPushAns = function (k, el) { try { var ch = document.getElementById('kiki-choices'); if (ch && !ch.getAttribute('data-done')) kkItem().push[kk.qi].picked = k; } catch (e) {} return _p.apply(this, arguments); };
+  function keyName(k) { return k === '*' ? '＊（米印）' : k + '番'; }
+  window.kkReveal = kkReveal = function () {
+    var it = kkItem(), items = it.kind === 'push' ? it.push : it.q;
+    var hints = items.map(function (x) { return x.hint; });
+    var body = it.kind === 'conv'
+      ? it.conv.map(function (c) { return '<div class="kk-line"><b>' + kkEsc(c[0]) + '</b>' + kkMark(c[1], hints) + '</div>'; }).join('')
+      : '<div class="kk-line">' + kkMark(it.text, hints) + '</div>';
+    var qs = items.map(function (x, i) {
+      var qt = it.kind === 'push' ? '「' + x.task + '」とき、何番を押しますか' : x.q;
+      var ans = it.kind === 'push' ? keyName(x.key) : x.c[0];
+      var you = x.last ? '' : (x.picked !== undefined ? '<div class="kr-you">選んだ答え：' + kkEsc(it.kind === 'push' ? keyName(x.picked) : x.picked) + '</div>' : '');
+      return '<div class="kr-q ' + (x.last ? 'ok' : 'ng') + '"><span class="kr-no">問' + (i + 1) + '</span>' +
+        '<div><div class="kr-qt">' + kkEsc(qt) + '</div><div class="kr-a"><small>答え</small>' + kkEsc(ans) + '</div>' + you + '</div>' +
+        '<div class="kr-mk"><i>' + (x.last ? '○' : '×') + '</i>' + (x.last ? '正解' : '不正解') + '</div></div>';
+    }).join('');
+    kikiBadge('');
+    var last = (kk.n + 1 >= KK_PER_SESSION);
+    document.getElementById('kiki-body').innerHTML =
+      '<div class="kk-scene">' + kkEsc(it.title) + '</div>' +
+      '<div class="kr"><div class="kr-col"><div class="kr-h"><b>今回読み上げた内容</b><span>黄色のところが答えの部分です</span></div><div class="kk-text">' + body + '</div></div>' +
+      '<div class="kr-col"><div class="kr-h"><b>問題と答え</b></div>' + qs + '</div>' +
+      '<div class="kr-go"><div class="btn btn-primary" style="margin:0;padding:15px 52px;font-size:26px;" onclick="kkNext()">' + (last ? '結果を見る' : '次の問題へ') + '</div></div></div>';
+  };
+  /* 終わりの帯が出ている間は余白 */
+  var _cs = courseSheet, _ch = courseSheetHide;
+  window.courseSheet = courseSheet = function () { var v = _cs.apply(this, arguments); document.body.classList.add('sheet-on'); return v; };
+  window.courseSheetHide = courseSheetHide = function () { var v = _ch.apply(this, arguments); document.body.classList.remove('sheet-on'); return v; };
 })();
 </script>
 <div style="position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:9999;background:#FFE7A8;color:#6B4A00;font:700 13px/1.6 sans-serif;padding:2px 12px;border-radius:999px;pointer-events:none;">試験版・記録は保存しません</div>
