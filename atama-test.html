@@ -2277,6 +2277,17 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
 .cr-bar span.pv { box-shadow: inset 0 0 0 2px #8B857A; }
 .cr-foot { text-align: center; font-size: 18px; color: #3F4A47; }
 .cr-go { display: flex; justify-content: center; }
+/* ===== v1.86 ふりかえり・私の記録・7つの力も「レーダーチャート→力ごとの状態」に（2026-11-29） ===== */
+.pw-wrap { width: min(100%, 980px); margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.pw-c .pw-go { align-self: flex-end; margin-top: -4px; }
+.pw-c.none { opacity: .85; }
+.pw-c.none .lvd-lv { color: #8B857A; }
+.pw-go .sh-pbtn, .pw-go .btn { margin: 0 !important; }
+#rv-body .pw-wrap { padding-bottom: 20px; }
+#scr-review .rv-lamps, #scr-review .rv-up, #scr-review .rv-list { display: none !important; }
+.pw-sec { font-size: 22px; font-weight: 800; color: #1F2A28; margin: 8px 4px -4px; }
+.pw-sec small { font-size: 17px; font-weight: 400; color: #5A6360; margin-left: 10px; }
+.manabi-pw { width: 100%; }
 </style>
 </head>
 <body>
@@ -2613,7 +2624,7 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v1.85（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v1.86（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -22959,6 +22970,100 @@ function shSync() {
         '<div class="cr-h2">力ごとの状態</div><div class="cr-cards">' + cards + '</div>' +
         '<div class="cr-foot">比べるのは、以前の自分。次の力だめしは、ひと月後がおすすめです。' + (base ? '' : 'この結果から、種目の初めのレベルを決めます。') + (sessM() ? '' : '（会員証で始めると、記録が残ります）') + '</div>' +
         '<div class="cr-go"><div class="btn btn-primary" style="margin:0;padding:15px 60px;font-size:24px;" onclick="chk=null;showNt()">今日の脳トレへ</div></div></div>';
+      window.scrollTo(0, 0);
+    } catch (e) {}
+    return v;
+  };
+})();
+</script>
+<script>
+/* ===== v1.86 ふりかえり・私の記録・7つの力＝レーダーチャートで全体→力ごとの状態（スクロール） ===== */
+(function () {
+  window.powRadar = function (now, past, nowLab, pastLab) {
+    var W = 420, n = BRAIN.length, cx = W / 2, cy = W / 2, R = W * 0.32;
+    function pt(i, v) { var a = -Math.PI / 2 + 2 * Math.PI * i / n, r = R * v / 10; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+    function poly(vs) { return vs.map(function (v, i) { var p = pt(i, v); return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
+    var s = '';
+    [2, 4, 6, 8, 10].forEach(function (lv) { s += '<polygon points="' + poly(BRAIN.map(function () { return lv; })) + '" fill="none" stroke="#E3DFD2"></polygon>'; });
+    BRAIN.forEach(function (b, i) { var p = pt(i, 10); s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="#E3DFD2"></line>'; });
+    if (past && past.some(function (v) { return v > 0; })) s += '<polygon points="' + poly(past) + '" fill="#8B857A" fill-opacity=".10" stroke="#8B857A" stroke-dasharray="5 4" stroke-width="2"></polygon>';
+    s += '<polygon points="' + poly(now) + '" fill="#11866D" fill-opacity=".22" stroke="#11866D" stroke-width="3"></polygon>';
+    BRAIN.forEach(function (b, i) { var p = pt(i, now[i]); if (now[i]) s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="6" fill="' + b.ink + '"></circle>';
+      var q = pt(i, 12.6), an = Math.abs(q[0] - cx) < 20 ? 'middle' : (q[0] > cx ? 'start' : 'end');
+      s += '<text x="' + q[0].toFixed(1) + '" y="' + (q[1] + 7).toFixed(1) + '" text-anchor="' + an + '" font-size="19" font-weight="700" fill="#333A38">' + ntPower(b) + '</text>' +
+           '<text x="' + q[0].toFixed(1) + '" y="' + (q[1] + 30).toFixed(1) + '" text-anchor="' + an + '" font-size="18" font-weight="800" fill="' + (now[i] ? b.ink : '#8B857A') + '">' + (now[i] ? 'レベル' + now[i] : 'まだ') + '</text>'; });
+    var leg = '<div class="cr-leg"><span><i style="background:#11866D;opacity:.6"></i>' + (nowLab || '今') + '</span>' + (past && past.some(function (v) { return v > 0; }) ? '<span><i style="background:#8B857A;opacity:.4"></i>' + (pastLab || '始めたとき') + '</span>' : '') + '</div>';
+    return '<div><svg viewBox="-90 -20 ' + (W + 180) + ' ' + (W + 60) + '" role="img" aria-label="7つの力の全体の形">' + s + '</svg>' + leg + '</div>';
+  };
+  /* 力ごとのカード（7つの力・私の記録）。p＝比べる前の値、pl＝その呼び名（始めたとき など） */
+  window.powCardHtml = function (d, v, p, pl, go) {
+    var b = ntB(d), btn = go ? '<div class="pw-go"><button type="button" class="sh-pbtn" onclick="ntPick(\'' + d + '\')">この力の種目を選ぶ</button></div>' : '';
+    if (!v) return '<div class="cr-c pw-c none"><div class="lvd-hd"><span class="lvd-pow" style="background:' + b.chip + ';color:' + b.ink + ';">' + ntPower(b) + '</span><span class="lvd-lv">まだ記録がありません</span></div>' +
+      '<div class="lvd-rows"><div class="lvd-r"><span class="lvd-k">ふだんの場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[d]) + '</p></div></div>' + btn + '</div>';
+    var head = powHead(d, v), nx = v < 10 ? powCan(d, v + 1) : '', nh = v < 10 ? powHead(d, v + 1) : '';
+    var bar = ''; for (var i = 1; i <= 10; i++) bar += '<span class="' + (i <= v ? 'on' : '') + (p && i === p && p !== v ? ' pv' : '') + '"></span>';
+    var chg = p ? (v > p ? [pl + 'より' + (v - p) + 'つ上がりました', 'up'] : (v === p ? [pl + 'と同じ', ''] : [pl + 'より少し下', ''])) : null;
+    var past = p ? (v > p ? pl + 'はレベル' + p + (powHead(d, p) ? '（' + powHead(d, p) + '）' : '') + 'でした。' + (v - p) + '段上がっています。' : (v === p ? pl + 'もレベル' + p + 'でした。' : pl + 'はレベル' + p + 'でした。')) : '';
+    return '<div class="cr-c pw-c"><div class="lvd-hd"><span class="lvd-pow" style="background:' + b.chip + ';color:' + b.ink + ';">' + ntPower(b) + '</span><span class="lvd-lv">レベル' + v + '</span>' + (head ? '<span class="lvd-h">' + ntEsc(head) + '</span>' : '') + (chg ? '<span class="lvd-chg ' + chg[1] + '">' + chg[0] + '</span>' : '') + '</div>' +
+      '<div class="cr-bar" style="--c:' + b.ink + '">' + bar + '</div>' +
+      '<div class="lvd-rows"><div class="lvd-r now"><span class="lvd-k">今の力</span><p>' + ntEsc(powCan(d, v)) + '</p></div>' +
+      (past ? '<div class="lvd-r"><span class="lvd-k">これまで</span><p>' + ntEsc(past) + '</p></div>' : '') +
+      (nx ? '<div class="lvd-r"><span class="lvd-k">次の目標</span><p><b>レベル' + (v + 1) + '</b>' + (nh ? '　' + ntEsc(nh) : '') + '<small>' + ntEsc(nx) + '</small></p></div>' : '<div class="lvd-r"><span class="lvd-k">次の目標</span><p>いちばん上の段です。この力を保てるよう、続けていきましょう。</p></div>') +
+      '<div class="lvd-r"><span class="lvd-k">ふだんの場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[d]) + '</p></div></div>' + btn + '</div>';
+  };
+  function sumHtml(now, past, pl) {
+    var arr = BRAIN.map(function (b, i) { return { d: b.d, v: now[i] }; }).filter(function (x) { return x.v; }).sort(function (a, c) { return c.v - a.v; });
+    if (!arr.length) return '<div class="cr-sum"><h3>全体の形</h3><p>種目をすると、力ごとのレベルがここに表示されます。</p></div>';
+    var hi = arr.filter(function (x) { return x.v >= arr[0].v - 1 && x.v >= 4; }).slice(0, 2), none = BRAIN.filter(function (b, i) { return !now[i]; });
+    var lo = arr.slice().reverse().filter(function (x) { return hi.indexOf(x) < 0; }).slice(0, 1);
+    var up = past ? BRAIN.map(function (b, i) { return { d: b.d, u: past[i] ? now[i] - past[i] : 0 }; }).filter(function (x) { return x.u > 0; }).sort(function (a, c) { return c.u - a.u; }) : [];
+    return '<div class="cr-sum"><h3>今の全体の形</h3>' +
+      (hi.length ? '<p><b>得意な力</b>　' + hi.map(function (x) { return ntPower(ntB(x.d)); }).join('・') + '</p>' : '') +
+      (up.length ? '<p><b>' + pl + 'から伸びた力</b>　' + up.slice(0, 2).map(function (x) { return ntPower(ntB(x.d)) + '（＋' + x.u + '）'; }).join('・') + '</p>' : '') +
+      (lo.length ? '<p><b>これから伸ばす力</b>　' + ntPower(ntB(lo[0].d)) + '<br><span style="font-size:17px;color:#3F4A47;">' + ntEsc(POW_SCENE[lo[0].d]) + '</span></p>' : '') +
+      (none.length ? '<p><b>まだ記録のない力</b>　' + none.map(function (b) { return ntPower(b); }).join('・') + '</p>' : '') + '</div>';
+  }
+  function skillNow() { return BRAIN.map(function (b) { var r = skillRow(b.d); return r && r.dan ? Math.round(r.dan) : 0; }); }
+  function skillFirst() { return BRAIN.map(function (b) { var r = skillRow(b.d); return r && r.first ? Math.round(r.first) : 0; }); }
+
+  /* ① 7つの力 */
+  window.showBrain = showBrain = function () {
+    var now = skillNow(), first = skillFirst();
+    var cards = BRAIN.map(function (b, i) { return powCardHtml(b.d, now[i], first[i] || null, '始めたとき', true); }).join('');
+    document.getElementById('br-body').innerHTML = '<div class="pw-wrap"><div class="bt-hd"><p>7つの力の今の状態</p><span>レベルは1〜10。一番良かった回が残り、下がりません</span></div>' +
+      '<div class="cr-top">' + powRadar(now, first, '今', '始めたとき') + sumHtml(now, first, '始めたとき') + '</div>' +
+      '<div class="pw-sec">力ごとの状態<small>押すと、その力の種目を選べます</small></div><div class="cr-cards">' + cards + '</div></div>';
+    show('scr-brain'); window.scrollTo(0, 0);
+  };
+  /* ② 私の記録（種目ごとの記録のタブの上）＝同じ形 */
+  window.brainDanHtml = brainDanHtml = function () {
+    if (!sessM()) return '';
+    var now = skillNow(), first = skillFirst();
+    return '<div class="pw-wrap manabi-pw"><div class="cr-top">' + powRadar(now, first, '今', '始めたとき') + sumHtml(now, first, '始めたとき') + '</div>' +
+      '<div class="pw-sec">力ごとの状態</div><div class="cr-cards">' + BRAIN.map(function (b, i) { return powCardHtml(b.d, now[i], first[i] || null, '始めたとき', false); }).join('') + '</div></div>';
+  };
+  /* ③ ふりかえり（今日の脳トレの終わり）＝全体の形（今日の前→今日）→今日した種目ごとの1枚 */
+  function lvOfRes(x) {
+    if (x.g === 'kioku') return x.v ? Math.round(x.v) : null;
+    if (x.g === 'yomu' && x.v > 10) { var i = YMF_CPM.indexOf(Math.round(x.v)); return i > 0 ? i : null; }
+    return x.v && x.v <= 10 ? Math.round(x.v) : null;
+  }
+  function pvOfRes(x) { var p = x.prev; if (p === null || p === undefined || isNaN(p)) return null; if (x.g === 'yomu' && p > 10) { var i = YMF_CPM.indexOf(Math.round(p)); return i > 0 ? i : null; } return Math.round(p); }
+  var _cr = courseReview;
+  window.courseReview = courseReview = function () {
+    var v = _cr.apply(this, arguments);
+    try {
+      var body = document.getElementById('rv-body'); if (!body) return v;
+      var hd = body.querySelector('.rv-hd'), btns = body.querySelector('.rv-btns');
+      var now = skillNow(), before = BRAIN.map(function (b) { return (course.before || {})[b.d] || 0; });
+      (course.res || []).forEach(function (x) { var i = BRAIN.map(function (b) { return b.d; }).indexOf(x.d); var lv = lvOfRes(x); if (i >= 0 && lv && x.g !== 'kioku' && lv > now[i]) now[i] = lv; });
+      var seen = {}, cards = (course.res || []).filter(function (x) { if (seen[x.g]) return false; seen[x.g] = 1; return true; }).map(function (x) {
+        var lv = lvOfRes(x); var h = lv && window.LVI && LVI[x.g] ? lvDetailHtml(x.g, lv, pvOfRes(x), true) : '';
+        return h || ('<div class="lvd"><div class="lvd-hdg"><span class="gimg gi-' + x.g + '" aria-hidden="true"></span>今の種目：' + ntEsc((ACT[x.g] || {}).n || '') + '</div><div class="lvd-rows"><div class="lvd-r now"><span class="lvd-k">今回</span><p>' + ntEsc(x.txt || 'できました') + '</p></div></div></div>');
+      }).join('');
+      var wrap = '<div class="pw-wrap"><div class="cr-top">' + powRadar(now, before, '今日', '今日の前') + sumHtml(now, before, '今日の前') + '</div>' +
+        (cards ? '<div class="pw-sec">今日した種目</div>' + cards : '<div class="nt-sub">まだ記録はありません</div>') + '</div>';
+      body.innerHTML = (hd ? hd.outerHTML : '') + wrap + (btns ? btns.outerHTML : '');
       window.scrollTo(0, 0);
     } catch (e) {}
     return v;
