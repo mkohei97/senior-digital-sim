@@ -31,6 +31,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="ここスマ">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
   :root {
     /* ①ブランド（不変） */
@@ -79,7 +80,7 @@
   /* 漂う花びら（背景） */
   .petals { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
   .petals svg { position: absolute; }
-  .screen { display: none; width: 100%; max-width: 768px; flex-direction: column; align-items: stretch; position: relative; z-index: 1; min-height: 100vh; }
+  .screen { display: none; width: 100%; max-width: 768px; flex-direction: column; align-items: stretch; position: relative; z-index: 1; min-height: 100dvh; }
   .screen.active { display: flex; }
   .pad { width: 100%; padding: 26px 26px 30px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
 
@@ -1589,8 +1590,8 @@ body.sh-on-home #sh-homebar { display: flex; }
 /* 下線の文字ボタンをやめる */
 .gv-link, .gd-skip { display: inline-flex !important; align-items: center; height: 52px; padding: 0 22px; border-radius: 999px; border: 1px solid #C9C3B3; background: #FFFFFF; color: #1F2A28 !important; text-decoration: none !important; font-size: 20px !important; cursor: pointer; }
 /* 高さ：上の帯88pxのぶんを引く */
-.screen { min-height: calc(100vh - 88px) !important; }
-#scr-home { height: calc(100vh - 88px); }
+.screen { min-height: calc(100dvh - 88px) !important; }
+#scr-home { height: calc(100dvh - 88px); }
 #scr-home .pad { height: 100%; padding-bottom: 104px !important; }
 #sh-home { min-height: 0; padding-bottom: 0; }
 .sh-grid { min-height: 0; }
@@ -1619,7 +1620,7 @@ body.sh-guest .sh-mem-only { display: none !important; }
 /* ===== 第2段①：種目の説明＝左に大きな絵、右に大きな「やり方」 ===== */
 #scr-explain { max-width: 1180px !important; }
 #scr-explain .pad { padding: 28px 40px 128px !important; max-width: 1180px; box-sizing: border-box; }
-#ex-body { display: grid; grid-template-columns: 340px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 22px 32px; min-height: calc(100vh - 88px - 104px - 60px); }
+#ex-body { display: grid; grid-template-columns: 340px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 22px 32px; min-height: calc(100dvh - 88px - 104px - 60px); }
 #ex-body .ex-hd { grid-column: 1; grid-row: 1 / span 2; flex-direction: column !important; justify-content: center; align-items: center; gap: 20px !important; background: #FFFFFF; border: 1px solid #E3DFD2; border-radius: 24px; padding: 28px; }
 #ex-body .ex-hd .gimg { width: 230px; height: 230px; }
 #ex-body .ex-hd .icchip { width: 150px !important; height: 150px !important; }
@@ -1641,8 +1642,8 @@ body.sh-guest .sh-mem-only { display: none !important; }
 #scr-quiz, #scr-cards, #scr-nums, #scr-kotoba, #scr-otsuri, #scr-kami, #scr-kioku, #scr-kiki, #scr-janken, #scr-handan, #scr-yomu, #scr-sagi, #scr-line, #scr-odai { max-width: 1060px !important; }
 .screen .q-choice { font-size: 30px !important; min-height: 80px; padding: 16px 26px !important; }
 /* 正方形の盤は、画面の高さに収まる幅まで */
-#scr-nums .numgrid { width: min(100%, calc(100vh - 290px)) !important; margin-left: auto; margin-right: auto; }
-#scr-cards .cardgrid { width: min(100%, calc((100vh - 280px) * 1.25)) !important; margin-left: auto; margin-right: auto; }
+#scr-nums .numgrid { width: min(100%, calc(100dvh - 290px)) !important; margin-left: auto; margin-right: auto; }
+#scr-cards .cardgrid { width: min(100%, calc((100dvh - 280px) * 1.25)) !important; margin-left: auto; margin-right: auto; }
 /* ===== 第2段②：終わったときの手ごたえ ===== */
 @keyframes shPop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
 @keyframes shRise { from { transform: translateY(18px); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -1734,7 +1735,7 @@ body.sh-guest .sh-mem-only { display: none !important; }
 .bt-cap { font-size: 18px; font-weight: 700; color: #A4541E; }
 .bt.rec .sh-pbtn { margin-top: 8px; height: 56px; padding: 0 28px; font-size: 22px; }
 #scr-brain .pad > div:last-child { position: fixed; left: 0; right: 0; bottom: 0; height: 104px; background: #FFFFFF; border-top: 1px solid #E3DFD2; display: flex !important; align-items: center; justify-content: flex-start !important; padding: 0 40px; box-sizing: border-box; z-index: 30; }
-#scr-brain .pad { height: calc(100vh - 88px); box-sizing: border-box; min-height: 0 !important; }
+#scr-brain .pad { height: calc(100dvh - 88px); box-sizing: border-box; min-height: 0 !important; }
 #scr-brain .bt-grid { gap: 14px; }
 #scr-brain .bt { padding: 10px 10px 12px; }
 #scr-brain .bt .gimg { width: 62px; height: 62px; margin-bottom: 0; }
@@ -1792,7 +1793,7 @@ body.sh-guest .sh-mem-only { display: none !important; }
 #scr-qr .pad { width: 100%; box-sizing: border-box; padding-left: 40px !important; padding-right: 40px !important; margin: 0 auto; }
 #scr-qr .pad > div:last-child:has(.btn) { display: none !important; }
 #renshu-qr .lead-body { gap: 28px; }
-#scr-qr .pad { height: calc(100vh - 88px); display: flex; flex-direction: column; }
+#scr-qr .pad { height: calc(100dvh - 88px); display: flex; flex-direction: column; }
 #renshu-menu { flex: 1; min-height: 0; }
 #renshu-list { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .rs-grid { flex: 1; } .rs-sec .rs-t { flex: 1; }
@@ -2062,6 +2063,32 @@ body.club-on #scr-cat-asobi .pad { padding-top: 10px !important; }
   body.club-on #club-pick-note { margin-top: 8px; padding: 10px 20px; font-size: 22px; }
 }
 
+
+/* ===== v1.77 iPadでの見切れ・重なりの直し（2026-11-29） ===== */
+/* 上の帯：右の札（レベル・会員）が切れないよう、左右の列を中身の幅より狭くしない */
+#sh-top { grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr) !important; }
+/* 今日の脳トレの帯の下に中身が隠れないよう、下に余白 */
+body.in-course .screen.active .pad { padding-bottom: 132px !important; }
+[id$="-next"] { scroll-margin-bottom: 132px; }
+
+/* ===== v1.78 iPad第10世代（横1180・縦820）を基準に（2026-11-29） ===== */
+/* ①下の白い帯にボタンがあるとき、「今日の脳トレ」の帯はボタンと重ならない所へ上がる（場所はJSで決める） */
+body.in-course.bar-up .screen.active .pad { padding-bottom: 210px !important; }
+/* ②「ここまでの記録」：今日の脳トレの途中は、2つのボタンを右に寄せる（左は帯の場所） */
+body.in-course #sum-btns-mid { justify-content: flex-start !important; }
+/* ③やり方の画面：縦に持ったときは1列（絵が上・やり方が下）にして、文の途中で折り返さない */
+@media (orientation: portrait) {
+  #ex-body { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto auto auto !important; }
+  #ex-body .ex-hd { grid-column: 1 !important; grid-row: 1 !important; flex-direction: row !important; padding: 20px 28px !important; }
+  #ex-body .ex-hd .gimg { width: 150px !important; height: 150px !important; }
+  #ex-body .ex-box { grid-column: 1 !important; grid-row: 2 !important; }
+  #ex-body .ex-foot { grid-column: 1 !important; grid-row: 3 !important; }
+  #ex-body .ex-tx { font-size: 28px !important; }
+}
+/* ④文の折り返し：v1.76の keep-all は、文がまるごと1語あつかいになり「。」だけ次の行に落ちることがあったのでやめる。
+   禁則（行頭に「。」を置かない）だけ強くし、対応する画面では文節で折り返す */
+#ex-body .ex-tx, #hd-body .nt-lead { word-break: normal !important; overflow-wrap: normal !important; line-break: strict !important; }
+@supports (word-break: auto-phrase) { #ex-body .ex-tx, #hd-body .nt-lead { word-break: auto-phrase !important; } }
 </style>
 </head>
 <body>
@@ -2398,7 +2425,7 @@ body.club-on #scr-cat-asobi .pad { padding-top: 10px !important; }
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v1.76（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v1.78（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -22223,6 +22250,57 @@ function shSync() {
   if (CLUB.on && (curScreen === 'scr-home' || !curScreen)) setTimeout(function () { show('scr-home'); }, 300);
 })();
 
+</script>
+<script>
+/* ===== v1.77 iPadでの見切れの直し：長い種目名は字を少し小さくして枠に収める／答えのあと「次の問題へ」まで見せる ===== */
+(function () {
+  /* 同じ並びの名前は、いちばん小さくなった大きさにそろえる */
+  function fit(sel, boxSel, min) {
+    var els = [].slice.call(document.querySelectorAll(sel)), low = 999;
+    els.forEach(function (e) {
+      e.style.removeProperty('font-size'); e.style.setProperty('white-space', 'nowrap', 'important');
+      var box = e.closest(boxSel) || e.parentElement, cs = getComputedStyle(box), w = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2;
+      var s = parseFloat(getComputedStyle(e).fontSize), n = 0;
+      while (e.getBoundingClientRect().width > w && s > min && n < 30) { s -= 1; e.style.setProperty('font-size', s + 'px', 'important'); n++; }
+      if (n) low = Math.min(low, s);
+    });
+    if (low < 999) els.forEach(function (e) { e.style.setProperty('font-size', low + 'px', 'important'); });
+  }
+  function fitAll() { fit('#course-card .cs-g', '.cs-step', 16); }
+  if (typeof renderCourseCard === 'function') { var _r = renderCourseCard; renderCourseCard = function () { var v = _r.apply(this, arguments); try { fitAll(); } catch (e) {} return v; }; }
+  window.addEventListener('resize', function () { try { fitAll(); } catch (e) {} });
+  try {
+    var mo = new MutationObserver(function (ms) { ms.forEach(function (m) { var t = m.target; if (t.style.display && t.style.display !== 'none') setTimeout(function () { try { t.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }, 150); }); });
+    document.querySelectorAll('[id$="-next"]').forEach(function (el) { mo.observe(el, { attributes: true, attributeFilter: ['style'] }); });
+  } catch (e) {}
+})();
+</script>
+<script>
+/* ===== v1.78 「今日の脳トレ」の帯が、下の白い帯のボタンに重なるときだけ上へよける（どの大きさの画面でも） ===== */
+(function () {
+  var FOOT = '#sh-homebar, #scr-explain .ex-btns, #sum-btns-end, #sum-btns-mid, .rv-btns, #scr-brain .pad > div:last-child';
+  function hit(a, b) { return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom; }
+  function dodge() {
+    var bar = document.getElementById('course-bar'); if (!bar) return;
+    bar.style.removeProperty('bottom'); document.body.classList.remove('bar-up');
+    if (bar.style.display === 'none' || getComputedStyle(bar).display === 'none') return;
+    var br = bar.getBoundingClientRect(), up = 0;
+    document.querySelectorAll(FOOT).forEach(function (f) {
+      if (getComputedStyle(f).position !== 'fixed' || f.offsetParent === null && getComputedStyle(f).display === 'none') return;
+      var fr = f.getBoundingClientRect(); if (fr.height < 2 || fr.bottom < innerHeight - 4) return;
+      var clash = [].some.call(f.querySelectorAll('.btn, button, [onclick]'), function (b) { var r = b.getBoundingClientRect(); return r.width > 2 && hit(r, br); });
+      if (clash) up = Math.max(up, Math.round(innerHeight - fr.top) + 12);
+    });
+    if (up) { bar.style.setProperty('bottom', up + 'px', 'important'); document.body.classList.add('bar-up'); }
+  }
+  function later() { requestAnimationFrame(function () { requestAnimationFrame(dodge); }); setTimeout(dodge, 350); }
+  window.__barDodge = dodge;
+  if (typeof courseBarSync === 'function') { var _c = courseBarSync; courseBarSync = function () { var v = _c.apply(this, arguments); later(); return v; }; }
+  if (typeof show === 'function') { var _s = show; show = function () { var v = _s.apply(this, arguments); later(); return v; }; }
+  if (typeof applySummaryMode === 'function') { var _a = applySummaryMode; applySummaryMode = function () { var v = _a.apply(this, arguments); later(); return v; }; }
+  window.addEventListener('resize', later);
+  window.addEventListener('orientationchange', function () { setTimeout(dodge, 500); });
+})();
 </script>
 <div style="position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:9999;background:#FFE7A8;color:#6B4A00;font:700 13px/1.6 sans-serif;padding:2px 12px;border-radius:999px;pointer-events:none;">試験版・記録は保存しません</div>
 </body>
