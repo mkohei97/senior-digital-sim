@@ -2300,6 +2300,7 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
 #ksh-choices .q-choice.correct { border: 3px solid var(--action) !important; background: #E9F5F1 !important; }
 #ksh-choices .q-choice.dim { opacity: .45; }
 .gi-kashira { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='8' width='52' height='40' rx='12' fill='%23E3F2E6' stroke='%232E7D4F' stroke-width='3'/%3E%3Cpath d='M22 48 L20 58 L32 48' fill='%23E3F2E6' stroke='%232E7D4F' stroke-width='3' stroke-linejoin='round'/%3E%3Ctext x='32' y='37' text-anchor='middle' font-size='24' font-weight='800' fill='%232E7D4F' font-family='sans-serif'%3E%E3%81%BF%3C/text%3E%3C/svg%3E") !important; background-size: 80% !important; background-repeat: no-repeat !important; background-position: center !important; }
+/* ===== v1.88 表現ルールの点検（2026-11-29） ===== */
 </style>
 </head>
 <body>
@@ -2636,7 +2637,7 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v1.87（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v1.88（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -2763,7 +2764,7 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
       </div>
       <div class="gcard" onclick="startNums()">
         <span class="gimg gi-tile" aria-hidden="true"></span>
-        <div class="tx"><b>数字探し</b><span>数字を順に押す・最後は数字とかなを交互に<em class="abil">注意する力</em></span></div>
+        <div class="tx"><b>数字探し</b><span>数字を順に押す・最後は数字とひらがなを順に<em class="abil">注意する力</em></span></div>
         <span class="goa" style="background:#FBE7EF; color:#C22E63;"><svg width="22" height="22" viewBox="0 0 24 24"><use href="#ic-arrow-go"></use></svg></span>
       </div>
       <div class="gcard" onclick="startOtsuri()">
@@ -3087,7 +3088,7 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
     <div class="otsuri-choices" id="ots-choices"></div>
     <div class="msg" id="ots-msg"></div>
     <div class="trivia otsuri-shiki" id="ots-shiki">
-      <div class="cap">たしかめ算</div>
+      <div class="cap">確かめ算</div>
       <div class="tx" id="ots-shiki-tx"></div>
     </div>
     <div style="margin-top:auto; display:flex; flex-direction:column; gap:12px; align-items:center;">
@@ -4260,7 +4261,7 @@ function ymAfter() {
   var it = ymItem(), chars = ymChars(it.text), cpm = Math.round(chars / ym.secs * 60), all = ym.okThis === it.q.length;
   var fair = cpm <= 1500, line;
   if (all && fair) { if (cpm > ym.best) ym.best = cpm; line = 'この文章は <b>1分に' + cpm + '字</b> の速さで読めました'; }
-  else if (all) line = 'とても速く読めました。次は、ふつうの速さで読んでみましょう';
+  else if (all) line = 'とても速く読めました。次は、普通の速さで読んでみましょう';
   else line = '読みながら、数字や日にちに気をつけてみましょう';
   var last = ym.n + 1 >= ym.list.length;
   document.getElementById('ym-body').innerHTML =
@@ -4604,26 +4605,26 @@ function drawTree(count, svg, mini) {
 
 // ------- ふるさとクイズ -------
 var QUIZ = [
-  { region: '藤井寺・羽曳野', q: '藤井寺市の名前のもとになったお寺「葛井寺」。なんと読むでしょう?', c: ['ふじいでら', 'くずいでら', 'かつらいでら'], a: 0, t: '西国三十三所の第五番札所。国宝の千手観音さまで有名です。' },
-  { region: '藤井寺・羽曳野', q: '古市古墳群が世界遺産に登録されたのは、いつでしょう?', c: ['2019年（令和元年）', '1999年（平成11年）', '2009年（平成21年）'], a: 0, t: '「百舌鳥・古市古墳群」として大阪府初の世界遺産になりました。' },
-  { region: '藤井寺・羽曳野', q: '羽曳野市の特産のくだものは、どちらでしょう?', c: ['いちじく', 'みかん', 'さくらんぼ'], a: 0, t: 'いちじくとぶどうが特産。市の「いちじくMap」もあるほどです。' },
-  { region: '藤井寺・羽曳野', q: 'かつて藤井寺球場を本拠地にしていたプロ野球チームは?', c: ['近鉄バファローズ', '阪急ブレーブス', '阪神タイガース'], a: 0, t: '藤井寺球場は2005年に閉鎖。1997年に大阪ドームへ移るまで、多くのファンで賑わいました。' },
-  { region: '藤井寺・羽曳野', q: '羽曳野市に古墳が残る「白鳥伝説」の主人公は、だれでしょう?', c: ['ヤマトタケル', '聖徳太子', 'オオクニヌシ'], a: 0, t: '白鳥になって羽を曳くように飛んだ姿が「羽曳野」の地名の由来と伝わります。' },
-  { region: '藤井寺・羽曳野', q: '全国で2番目に大きい古墳「応神天皇陵古墳」があるのは?', c: ['羽曳野市', '堺市', '藤井寺市'], a: 0, t: '誉田（こんだ）にあります。1番大きい仁徳天皇陵古墳は堺市です。' },
-  { region: '藤井寺・羽曳野', q: '羽曳野市の駒ヶ谷地区で、ぶどうから作られている飲みものは?', c: ['ワイン', '日本酒', 'ビール'], a: 0, t: '羽曳野は「ぶどうとワインの街」。河内ワインで知られています。' },
-  { region: '藤井寺・羽曳野', q: '「道明寺粉」から作る、関西でおなじみの和菓子は?', c: ['さくらもち', 'かしわもち', 'くずもち'], a: 0, t: '道明寺粉の名前は藤井寺市の道明寺に由来すると言われています。' },
-  { region: '大阪', q: '1970年の大阪万博のシンボル「太陽の塔」を作ったのは?', c: ['岡本太郎', '手塚治虫', '棟方志功'], a: 0, t: '「芸術は爆発だ!」の岡本太郎さん。今も万博記念公園に立っています。' },
-  { region: '大阪', q: '通天閣にいる、足の裏をなでると願いが叶うという神様は?', c: ['ビリケンさん', 'えべっさん', 'おたふくさん'], a: 0, t: 'アメリカ生まれの幸運の神様。大阪に来て100年以上になります。' },
-  { region: '大阪', q: '大阪城を最初に築いたのは、だれでしょう?', c: ['豊臣秀吉', '徳川家康', '織田信長'], a: 0, t: '天下統一の拠点として築きました。今の天守閣は昭和6年の再建です。' },
-  { region: '大阪', q: '江戸時代、大阪はなんと呼ばれていたでしょう?', c: ['天下の台所', '天下の玄関', '天下の米蔵'], a: 0, t: '全国の米や物産が集まる商業の中心地だったことに由来します。' },
-  { region: '関西', q: '奈良の大仏さまがあるお寺は、どちらでしょう?', c: ['東大寺', '法隆寺', '興福寺'], a: 0, t: '高さ約15メートル。奈良時代に聖武天皇の願いで作られました。' },
-  { region: '関西', q: '金閣寺があるのは、どちらの都市でしょう?', c: ['京都', '神戸', '奈良'], a: 0, t: '正式には鹿苑寺。足利義満が建てたことで知られます。' },
-  { region: '関西', q: '甲子園球場があるのは、なに県でしょう?', c: ['兵庫県', '大阪府', '京都府'], a: 0, t: '兵庫県西宮市にあります。大正13年（1924年）生まれの歴史ある球場です。' },
-  { region: '関西', q: '日本一大きい湖・琵琶湖があるのは、なに県でしょう?', c: ['滋賀県', '奈良県', '三重県'], a: 0, t: '滋賀県の面積の約6分の1が琵琶湖です。' },
-  { region: '日本', q: '日本一高い山は、どちらでしょう?', c: ['富士山', '立山', '御嶽山'], a: 0, t: '高さ3776メートル。2013年に世界文化遺産になりました。' },
-  { region: '日本', q: '東京タワーと東京スカイツリー、高いのはどれでしょう?', c: ['スカイツリー', '東京タワー', '同じ高さ'], a: 0, t: 'スカイツリーは634メートル、東京タワーは333メートルです。' },
-  { region: '日本', q: '新幹線が日本で最初に走った区間は、どちらでしょう?', c: ['東京〜新大阪', '東京〜博多', '東京〜名古屋'], a: 0, t: '昭和39年（1964年）、東京オリンピックの年に開業しました。' },
-  { region: '日本', q: '日本でいちばん面積が大きい都道府県は、どちらでしょう?', c: ['北海道', '岩手県', '福島県'], a: 0, t: '北海道は日本の面積の約2割をしめています。' }
+  { region: '藤井寺・羽曳野', q: '藤井寺市の名前のもとになったお寺「葛井寺」。なんと読むでしょう？', c: ['ふじいでら', 'くずいでら', 'かつらいでら'], a: 0, t: '西国三十三所の第五番札所。国宝の千手観音さまで有名です。' },
+  { region: '藤井寺・羽曳野', q: '古市古墳群が世界遺産に登録されたのは、いつでしょう？', c: ['2019年（令和元年）', '1999年（平成11年）', '2009年（平成21年）'], a: 0, t: '「百舌鳥・古市古墳群」として大阪府初の世界遺産になりました。' },
+  { region: '藤井寺・羽曳野', q: '羽曳野市の特産のくだものは、どちらでしょう？', c: ['いちじく', 'みかん', 'さくらんぼ'], a: 0, t: 'いちじくとぶどうが特産。市の「いちじくMap」もあるほどです。' },
+  { region: '藤井寺・羽曳野', q: 'かつて藤井寺球場を本拠地にしていたプロ野球チームは？', c: ['近鉄バファローズ', '阪急ブレーブス', '阪神タイガース'], a: 0, t: '藤井寺球場は2005年に閉鎖。1997年に大阪ドームへ移るまで、多くのファンで賑わいました。' },
+  { region: '藤井寺・羽曳野', q: '羽曳野市に古墳が残る「白鳥伝説」の主人公は、だれでしょう？', c: ['ヤマトタケル', '聖徳太子', 'オオクニヌシ'], a: 0, t: '白鳥になって羽を曳くように飛んだ姿が「羽曳野」の地名の由来と伝わります。' },
+  { region: '藤井寺・羽曳野', q: '全国で2番目に大きい古墳「応神天皇陵古墳」があるのは？', c: ['羽曳野市', '堺市', '藤井寺市'], a: 0, t: '誉田（こんだ）にあります。1番大きい仁徳天皇陵古墳は堺市です。' },
+  { region: '藤井寺・羽曳野', q: '羽曳野市の駒ヶ谷地区で、ぶどうから作られている飲みものは？', c: ['ワイン', '日本酒', 'ビール'], a: 0, t: '羽曳野は「ぶどうとワインの街」。河内ワインで知られています。' },
+  { region: '藤井寺・羽曳野', q: '「道明寺粉」から作る、関西でおなじみの和菓子は？', c: ['さくらもち', 'かしわもち', 'くずもち'], a: 0, t: '道明寺粉の名前は藤井寺市の道明寺に由来すると言われています。' },
+  { region: '大阪', q: '1970年の大阪万博のシンボル「太陽の塔」を作ったのは？', c: ['岡本太郎', '手塚治虫', '棟方志功'], a: 0, t: '「芸術は爆発だ!」の岡本太郎さん。今も万博記念公園に立っています。' },
+  { region: '大阪', q: '通天閣にいる、足の裏をなでると願いが叶うという神様は？', c: ['ビリケンさん', 'えべっさん', 'おたふくさん'], a: 0, t: 'アメリカ生まれの幸運の神様。大阪に来て100年以上になります。' },
+  { region: '大阪', q: '大阪城を最初に築いたのは、だれでしょう？', c: ['豊臣秀吉', '徳川家康', '織田信長'], a: 0, t: '天下統一の拠点として築きました。今の天守閣は昭和6年の再建です。' },
+  { region: '大阪', q: '江戸時代、大阪はなんと呼ばれていたでしょう？', c: ['天下の台所', '天下の玄関', '天下の米蔵'], a: 0, t: '全国の米や物産が集まる商業の中心地だったことに由来します。' },
+  { region: '関西', q: '奈良の大仏さまがあるお寺は、どちらでしょう？', c: ['東大寺', '法隆寺', '興福寺'], a: 0, t: '高さ約15メートル。奈良時代に聖武天皇の願いで作られました。' },
+  { region: '関西', q: '金閣寺があるのは、どちらの都市でしょう？', c: ['京都', '神戸', '奈良'], a: 0, t: '正式には鹿苑寺。足利義満が建てたことで知られます。' },
+  { region: '関西', q: '甲子園球場があるのは、なに県でしょう？', c: ['兵庫県', '大阪府', '京都府'], a: 0, t: '兵庫県西宮市にあります。大正13年（1924年）生まれの歴史ある球場です。' },
+  { region: '関西', q: '日本一大きい湖・琵琶湖があるのは、なに県でしょう？', c: ['滋賀県', '奈良県', '三重県'], a: 0, t: '滋賀県の面積の約6分の1が琵琶湖です。' },
+  { region: '日本', q: '日本一高い山は、どちらでしょう？', c: ['富士山', '立山', '御嶽山'], a: 0, t: '高さ3776メートル。2013年に世界文化遺産になりました。' },
+  { region: '日本', q: '東京タワーと東京スカイツリー、高いのはどれでしょう？', c: ['スカイツリー', '東京タワー', '同じ高さ'], a: 0, t: 'スカイツリーは634メートル、東京タワーは333メートルです。' },
+  { region: '日本', q: '新幹線が日本で最初に走った区間は、どちらでしょう？', c: ['東京〜新大阪', '東京〜博多', '東京〜名古屋'], a: 0, t: '昭和39年（1964年）、東京オリンピックの年に開業しました。' },
+  { region: '日本', q: '日本でいちばん面積が大きい都道府県は、どちらでしょう？', c: ['北海道', '岩手県', '福島県'], a: 0, t: '北海道は日本の面積の約2割をしめています。' }
 ];
 var quizSet = [], quizIndex = 0;
 
@@ -4831,7 +4832,7 @@ function nextNumRound() {
     for (var n = 1; n <= count; n++) numSeq.push(String(n));
   }
   document.getElementById('nums-progress').textContent = (numRound + 1) + '回目(全' + NUM_COUNTS.length + '回)';
-  setMsg('nums-msg', alt ? '1→あ→2→い の順に数字とかなを交互に押してください。' : '1から順に数字を押してください。', false);
+  setMsg('nums-msg', alt ? '数字とひらがなを、1→あ→2→い…の順に押してください。' : '1から順に数字を押してください。', false);
 
   var slots = count <= 6 ? 9 : 16; // 6までは3×3の中に散らす / 10以上は4×4
   var cells = numSeq.slice().concat(new Array(slots - count).fill(null));
@@ -4877,12 +4878,12 @@ function tapNum(el, lb) {
 
 function numRoundClear() {
   if (numRound < NUM_COUNTS.length - 1) {
-    setMsg('nums-msg', numRound + 1 === NUM_ALT_ROUND ? 'できました。最後は、数字とかなを交互に押します。' : 'できました。次は少し増えます。', false);
+    setMsg('nums-msg', numRound + 1 === NUM_ALT_ROUND ? 'できました。最後は、数字とひらがなを1→あ→2→い…の順に押します。' : 'できました。次は少し増えます。', false);
     numRound++;
     setTimeout(nextNumRound, 1800);
   } else {
     var tq = qualityByMiss(record.numsMiss, 4);
-    setMsg('nums-msg', (tq >= 2 ? '一度も間違えずに ' : '') + '交互の回まで全部できました。お見事です。', false);
+    setMsg('nums-msg', (tq >= 2 ? '一度も間違えずに ' : '') + '数字とひらがなの回まで全部できました。お見事です。', false);
     gameCompleted('tile', tq);
     setTimeout(showSummary, 1800);
   }
@@ -5115,7 +5116,7 @@ function kotoReverse(q) {
     if (qSame && same.some(function (k) { return o.q.indexOf(k) === 0; })) return false;
     return true;
   }).slice()).slice(0, 2);
-  return { rev: true, q: '「' + q.t.replace(/、という(たとえ|意味|教え)(です|で使われます)。?$/, '') + '」\nこの意味のことわざは、どれでしょう?',
+  return { rev: true, q: '「' + q.t.replace(/、という(たとえ|意味|教え)(です|で使われます)。?$/, '') + '」\nこの意味のことわざは、どれでしょう？',
     c: [kotoFull(q)].concat(others.map(kotoFull)), a: 0, t: '「' + kotoFull(q) + '」。' + q.t };
 }
 
@@ -5200,7 +5201,7 @@ var SAGI = [
     c: ['教えずに電話を切る', '数字だけなので教える', '半分だけ教える'], a: 0,
     t: 'ワンタイムパスワードは、お金を動かすための大事な鍵です。銀行員や警察官が電話で聞くことは、絶対にありません。' },
   { from: '予約したお店', body: '明日のご予約の確認です。ご来店をお待ちしております。(心当たりのある予約)',
-    c: ['慌てなくて大丈夫。ふつうに読んでよい', '詐欺なので、すぐ消す', 'すぐ警察に通報する'], a: 0,
+    c: ['慌てなくて大丈夫。普通に読んでよい', '詐欺なので、すぐ消す', 'すぐ警察に通報する'], a: 0,
     t: 'すべてのメッセージが詐欺というわけではありません。見分けの合言葉は「急がせる・お金の話・リンク」。心当たりがあって、この3つがなければ慌てなくて大丈夫です。' },
   { from: '電話の相手（サポートを名乗る）', body: '「修理代は、コンビニで電子マネーのカードを買って、番号を教えてください」と言われた。',
     c: ['買わずに電話を切る', '言われたとおりに買って番号を伝える', '金額を相談してから買う'], a: 0,
@@ -5408,7 +5409,7 @@ var ODAI = [
     kotsu: '練習で予約しても大丈夫。開始前の取り消しは、何回でも自由です。' },
   { id: 'manner', name: 'マナーモードにする', desc: '音を消して、戻す', icon: 'ic-ear', chip: '#FBE9D6', ink: '#B96A2C',
     task: 'ご自分のスマホをマナーモード（音の鳴らない状態）にして、そのあと元に戻してみましょう。',
-    steps: [['スマホの横のスイッチやボタンで音を消す', '画面の上から出るメニューでもできます'], ['マナーモードの印が出たか、確かめる', ''], ['元に戻す', '']],
+    steps: [['スマホの横のスイッチやボタンで音を消す', '画面の上から出るメニューでもできます'], ['マナーモードの印が表示されたか確認', ''], ['元に戻す', '']],
     kotsu: '病院や電車で慌てないための練習です。機種で場所が違うので、迷ったらスタッフとご一緒に。' },
   { id: 'moji', name: '文字を大きくする', desc: '見やすさを変えてみる', icon: 'ic-pen', chip: '#E4F0FC', ink: '#0071E3',
     task: 'ご自分のスマホの設定で文字の大きさを1段大きくして、見え方を確かめてみましょう。',
@@ -5587,11 +5588,11 @@ function renderOtsuriQ() {
   document.getElementById('ots-pay').innerHTML = otsuriPayHtml(q);
   var qt;
   if (q.kind === 'two') {
-    qt = q.item + 'と' + q.item2 + 'を買います。' + q.payLabel + 'で払うと、お釣りはいくら?';
+    qt = q.item + 'と' + q.item2 + 'を買います。' + q.payLabel + 'で払うと、お釣りはいくら？';
   } else if (q.kind === 'exact') {
-    qt = q.price + '円の買い物。' + q.payLabel + 'を出すと、お釣りはいくら?';
+    qt = q.price + '円の買い物。' + q.payLabel + 'を出すと、お釣りはいくら？';
   } else {
-    qt = q.price + '円の買い物。' + q.payLabel + 'で払うと、お釣りはいくら?';
+    qt = q.price + '円の買い物。' + q.payLabel + 'で払うと、お釣りはいくら？';
   }
   document.getElementById('ots-q').textContent = qt;
   document.getElementById('ots-shiki').style.display = 'none';
@@ -6045,7 +6046,7 @@ var MEISAKU = [{"ready": 10, "id": "melos", "title": "走れメロス", "author"
 /* ===== v1.32 聞き取り：長さ×速さの段(19ma §7)。速さ＝1分あたりのかなの数、耳ならしは「ひとこと」に吸収 ===== */
 var KK_DIR = 'kiki_audio/';
 var KK_LEN_NAME = ['ひとこと', '5秒ほどの短い文', '15秒ほどのお知らせ', '20秒ほどの話'];
-var KK_SPD_NAME = ['ゆっくり', 'ふつう', '速い', 'とても速い']; // 1分あたり かな300・360・430・500
+var KK_SPD_NAME = ['ゆっくり', '普通', '速い', 'とても速い']; // 1分あたり かな300・360・430・500
 /* 段(1〜10)：L=長さ S=速さ pre=問いを先に見せる(1)／聞いてから問う(0) */
 /* v1.34: 短い文から・全段「聞いてから答える」。re=聞き直しの回数・all=長い話でも全問正解が要る */
 var KK_STEPS = [null,
@@ -6347,7 +6348,7 @@ function mkOpen(n) {
     '<div class="kiki-btnrow">' +
     '<div class="btn btn-primary" id="mk-pp" style="margin:0;padding:15px 44px;font-size:26px;" onclick="mkToggle()">再生</div>' +
     '<div class="btn-outline" onclick="mkQuiz()">問題に進む</div></div>' +
-    '<div class="mk-rates">速さ：' + [[0.9, 'ゆっくり'], [1, 'ふつう'], [1.15, '少し速く']].map(function (r) { return '<span class="mk-rate' + (r[0] === 1 ? ' on' : '') + '" onclick="mkRate(' + r[0] + ', this)">' + r[1] + '</span>'; }).join('') + '</div>';
+    '<div class="mk-rates">速さ：' + [[0.9, 'ゆっくり'], [1, '普通'], [1.15, '少し速く']].map(function (r) { return '<span class="mk-rate' + (r[0] === 1 ? ' on' : '') + '" onclick="mkRate(' + r[0] + ', this)">' + r[1] + '</span>'; }).join('') + '</div>';
 }
 function mkSrc() { return KK_DIR + 'meisaku/' + mk.w.id + '_' + ('0' + mk.n).slice(-2) + '.mp3'; }
 function mkTime() {
@@ -19427,7 +19428,7 @@ var RENSHU_MOJI = [
   { c: 'type', name: 'お手本を見て打つ', desc: '短い文をそのまま打つ。かかった時間で伸びが分かります', abil: '指・速さ', icon: 'ic-keys', chip: '#E7F3E8', go: 'var(--ok)',
     steps: [
       ['お手本の文をよく見る', '声に出して読むと、覚えやすいです'],
-      ['同じ文をそのまま打つ', 'あわてなくて大丈夫です'],
+      ['同じ文をそのまま打つ', '慌てなくて大丈夫です'],
       ['打ち終わったら「できた」を押す', 'かかった時間が表示されます']
     ], kotsu: '速さより、正しく打てることが大切です。' }
 ];
@@ -19736,9 +19737,9 @@ var NUM_KANA12 = ['あ', 'い', 'う', 'え', 'お', 'か', 'き', 'く', 'け',
 var TILE_LV = [null,
   { n: 9, slots: 9, t: '1から9まで' }, { n: 12, slots: 16, t: '1から12まで' }, { n: 16, slots: 16, t: '1から16まで' },
   { n: 20, slots: 25, t: '1から20まで' }, { n: 25, slots: 25, t: '1から25まで' },
-  { n: 12, slots: 16, alt: true, t: '数字とかなを交互に（6まで）' }, { n: 16, slots: 16, alt: true, t: '数字とかなを交互に（8まで）' },
-  { n: 20, slots: 25, alt: true, t: '数字とかなを交互に（10まで）' }, { n: 25, slots: 25, rev: true, t: '25から1へ、逆の順に' },
-  { n: 24, slots: 25, alt: true, t: '数字とかなを交互に（12まで）' }];
+  { n: 12, slots: 16, alt: true, t: '1→あ→2→い…の順に（6まで）' }, { n: 16, slots: 16, alt: true, t: '1→あ→2→い…の順に（8まで）' },
+  { n: 20, slots: 25, alt: true, t: '1→あ→2→い…の順に（10まで）' }, { n: 25, slots: 25, rev: true, t: '25から1へ、逆の順に' },
+  { n: 24, slots: 25, alt: true, t: '1→あ→2→い…の順に（12まで）' }];
 var TILE_ROUNDS = 3, tileR = 0;
 startNums = function () { lvBegin('tile'); tileR = 0; record._tileMiss0 = record.numsMiss; nextNumRound(); show('scr-nums'); };
 nextNumRound = function () {
@@ -19748,7 +19749,7 @@ nextNumRound = function () {
   else if (c.rev) { for (var r = c.n; r >= 1; r--) numSeq.push(String(r)); }
   else { for (var n = 1; n <= c.n; n++) numSeq.push(String(n)); }
   document.getElementById('nums-progress').textContent = 'レベル' + s.lv + '　' + (tileR + 1) + '／' + TILE_ROUNDS + '回';
-  setMsg('nums-msg', c.alt ? '1→あ→2→い の順に数字とかなを交互に押してください。' : (c.rev ? c.n + 'から順に小さい数へ押してください。' : '1から順に数字を押してください。'), false);
+  setMsg('nums-msg', c.alt ? '数字とひらがなを、1→あ→2→い…の順に押してください。' : (c.rev ? c.n + 'から順に小さい数へ押してください。' : '1から順に数字を押してください。'), false);
   var cells = numSeq.slice().concat(new Array(c.slots - c.n).fill(null)); shuffle(cells);
   var grid = document.getElementById('numgrid');
   grid.classList.toggle('wide', c.slots === 16); grid.classList.toggle('w5', c.slots === 25);
@@ -19830,9 +19831,9 @@ var HD_LV = [null, { w: 1400 }, { w: 1200 }, { w: 1050 }, { w: 950 }, { w: 850 }
   { w: 950, y: 1 }, { w: 850, y: 1 }, { w: 750, y: 1 }, { w: 800, y: 1, b: 1 }, { w: 680, y: 1, b: 1 }];
 var HD_BLOCK = 10, HD_BLOCKS = 3;
 function hdRule(c) {
-  if (c.b) return '緑か青の丸が出たら、すぐに丸を押します。それ以外は、押さずに待ちます。';
-  if (c.y) return '緑の丸が出たら、すぐに丸を押します。赤い×と黄色の三角は、押さずに待ちます。';
-  return '緑の丸が出たら、すぐに丸を押します。赤い×のときは、押さずに待ちます。';
+  if (c.b) return '緑か青の丸が表示されたら、すぐに丸を押します。それ以外は、押さずに待ちます。';
+  if (c.y) return '緑の丸が表示されたら、すぐに丸を押します。赤い×と黄色の三角は、押さずに待ちます。';
+  return '緑の丸が表示されたら、すぐに丸を押します。赤い×のときは、押さずに待ちます。';
 }
 function hdDemo(c) {
   return '<div class="hd-demo"><span class="hd-dot g"></span>' + (c.b ? '<span class="hd-dot bl"></span>' : '') + '<span>押す</span>' +
@@ -19974,8 +19975,8 @@ renderOtsuriQ = function () {
   buy.parentNode.classList.toggle('two', q.items.length > 1);
   document.getElementById('ots-pay').innerHTML = otsuriPayHtml({ pk: q.pk, pv: q.pv, pc: q.pc, extra: q.extra });
   var what = q.items.map(function (x) { return x[0]; }).join('と'), payTx = q.lb + (q.extra ? 'と' + q.extra + '円' : '');
-  var qt = q.plain ? names.join('、') + 'を買います。' + payTx + 'を出すと、お釣りはいくら?'
-    : (q.items.length > 1 ? what + 'を買います。' : otsCostQ(q) + '円の買い物。') + (q.disc ? '合計から1割引きです。' : '') + payTx + (q.extra ? 'を出すと' : 'で払うと') + '、お釣りはいくら?';
+  var qt = q.plain ? names.join('、') + 'を買います。' + payTx + 'を出すと、お釣りはいくら？'
+    : (q.items.length > 1 ? what + 'を買います。' : otsCostQ(q) + '円の買い物。') + (q.disc ? '合計から1割引きです。' : '') + payTx + (q.extra ? 'を出すと' : 'で払うと') + '、お釣りはいくら？';
   document.getElementById('ots-q').textContent = qt;
   document.getElementById('ots-shiki').style.display = 'none';
   document.getElementById('ots-msg').innerHTML = '';
@@ -20067,11 +20068,11 @@ function ntIco(g, a, cls) {
 }
 /* ===== v1.42 種目の説明（SOKUNOUの型）・お手本・3・2・1・短め約3分・ひと休み ===== */
 var EXPLAIN = {
-  tile: { lines: ['画面に散らばった数字を1から順に押します。', 'レベルが上がると、数が増えたり、数字とかなを交互に押したりします。'], meta: ['約1分・3回', '間違い1回までなら「できた」'], cd: true },
+  tile: { lines: ['画面に散らばった数字を1から順に押します。', 'レベルが上がると数字が増えます。最後は、数字とひらがなを1→あ→2→い…の順に押します。'], meta: ['約1分・3回', '間違い1回までなら「できた」'], cd: true },
   cards: { lines: ['札を2枚ずつめくって、同じ絵柄をそろえます。', '絵柄と場所を覚えておくと、早くそろいます。'], meta: ['約2分・3回', '間違いが決まった回数までなら「できた」'], cd: true },
   kioku: { lines: ['4つの絵が順番に光ります。', '光った順に同じように押します。できるたびに1つ増えます。'], meta: ['約1〜2分', '2回間違えたら終了'], cd: true },
-  otsuri: { lines: ['買い物の金額と、出したお金を見ます。', 'お釣りはいくらか、4つの中から選びます。'], meta: ['6問・約2分', '2問続けて正解でレベルが1つ上'], cd: false },
-  handan: { lines: ['緑の丸が出たら、すぐに丸を押します。', '赤い×のときは、押さずに待ちます。'], meta: ['10回×3組・約1分', '1組で間違い1回までなら「できた」'], cd: true },
+  otsuri: { lines: ['買い物の金額と、出したお金を見ます。', 'お釣りはいくらか、4つの中から選びます。'], meta: ['6問・約2分', '2問続けて正解でレベルが上がります'], cd: false },
+  handan: { lines: ['緑の丸が表示されたら、すぐに丸を押します。', '赤い×のときは、押さずに待ちます。'], meta: ['10回×3組・約1分', '1組で間違い1回までなら「できた」'], cd: true },
   yomu: { lines: ['文章を声に出さずに読みます。', '読み終えたら「読み終えた」を押し、中身について2問答えます。'], meta: ['3つの文章・約3分', '読んだ速さと、答えで記録します'], cd: false },
   kofun: { lines: ['大阪や藤井寺・羽曳野のことを3つの中から選びます。', '答えのあとにひとことの説明が表示されます。'], meta: ['5問・約2分'], cd: false },
   kotowaza: { lines: ['ことわざの【？】に入る言葉を選びます。', '後半は、意味からことわざを当てます。'], meta: ['5問・約2分'], cd: false },
@@ -20370,7 +20371,7 @@ function ymfEnd() {
 }
 /* 説明とお手本を「流れる文字」に合わせる */
 ACT.yomu.n = '文章読み取り'; ACT.yomu.desc = '流れる文字を目で追って読み、中身を答える';
-EXPLAIN.yomu = { lines: ['文章が一定の速さで現れます。', '色が付いたところを目で追って読み、読み終えたら中身について2問答えます。'], meta: ['3つの文章・約3分', '2問とも正解でレベルが1つ上（速くなります）'], cd: true };
+EXPLAIN.yomu = { lines: ['文章が一定の速さで現れます。', '色が付いたところを目で追って読み、読み終えたら中身について2問答えます。'], meta: ['3つの文章・約3分', '2問とも正解でレベルが上がり、速くなります'], cd: true };
 DEMO.yomu = function () {
   var c = ['回覧板で', 'お知らせします。', '今月の清掃は、', '第二日曜日の', '朝八時からです。'];
   function s(k) { return '<div class="dm-read">' + c.map(function (x, i) { return '<span style="' + (i < k ? 'color:#9AA39F' : (i === k ? 'background:linear-gradient(transparent 55%,rgba(26,155,127,.3) 55%);font-weight:700' : 'color:rgba(31,42,40,.2)')) + '">' + x + '</span>'; }).join('') + '</div>'; }
@@ -20563,10 +20564,10 @@ CHK_RUN.kiku = function () {
   var pool = shuffle(KURASHI.filter(function (x) { return x.L === 1 && x.kind === 'text'; })).slice(0, 2), sp = [1, 2], k = 0, hits = [false, false];
   function one() {
     var it = pool[k];
-    chkArea('<div class="chk-listen"><svg viewBox="0 0 24 24"><use href="#ic-ear"></use></svg><b>' + (k === 0 ? '1つ目　ふつうの速さ' : '2つ目　速く') + '</b><span id="chk-msg">よく聞いてください</span></div>');
+    chkArea('<div class="chk-listen"><svg viewBox="0 0 24 24"><use href="#ic-ear"></use></svg><b>' + (k === 0 ? '1つ目　普通の速さ' : '2つ目　速く') + '</b><span id="chk-msg">よく聞いてください</span></div>');
     kkPlay(KK_DIR + 'kurashi/' + it.id + '_v' + sp[k] + '.mp3', 1, function (err) {
       var q = it.q[0], order = shuffle([0, 1, 2]);
-      chkArea((err ? '<div class="chk-msg">音声を読み込めませんでした。わかる範囲で答えてください</div>' : '') + '<div class="kiki-q">' + ntEsc(q.q) + '</div><div class="kiki-choices" id="chk-ch">' + order.map(function (i) { return '<div class="q-choice" data-i="' + i + '">' + ntEsc(q.c[i]) + '</div>'; }).join('') + '</div>');
+      chkArea((err ? '<div class="chk-msg">音声を読み込めませんでした。分かる範囲で答えてください</div>' : '') + '<div class="kiki-q">' + ntEsc(q.q) + '</div><div class="kiki-choices" id="chk-ch">' + order.map(function (i) { return '<div class="q-choice" data-i="' + i + '">' + ntEsc(q.c[i]) + '</div>'; }).join('') + '</div>');
       Array.prototype.forEach.call(document.querySelectorAll('#chk-ch .q-choice'), function (el) {
         el.onclick = function () { hits[k] = el.getAttribute('data-i') === '0'; k++; if (k < 2) one(); else chkDone('kiku', hits[0] && hits[1] ? 6 : (hits[0] || hits[1] ? 4 : 2)); };
       });
@@ -20621,19 +20622,19 @@ function chkEnd() {
 /* ===== v1.45 準備運動（種目を分けた、1分ほどの練習）＝19ya §16-3 ===== */
 var DRL = [
   { id: 'sen', g: 'otsuri', n: '千円のお釣り', d: '千円札で払ったときのお釣りをすばやく出します。',
-    lines: ['値段が表示されます。千円札で払ったときの、お釣りを選びます。', '時間の帯がなくなる前に選びます。レベルが上がると、帯が短くなり、値段も細かくなります。'], meta: ['10問・約1分', '2問続けて正解でレベルが1つ上'], cd: true },
+    lines: ['値段が表示されます。千円札で払ったときの、お釣りを選びます。', '時間の帯がなくなる前に選びます。レベルが上がると、帯が短くなり、値段も細かくなります。'], meta: ['10問・約1分', '2問続けて正解でレベルが上がります'], cd: true },
   { id: 'tasu', g: 'otsuri', n: '次々足す', d: '値段が1つずつ表示されます。全部でいくらか、足していきます。',
-    lines: ['買い物かごに入れる値段が1つずつ表示されます。', '全部でいくらになったか、4つの中から選びます。'], meta: ['6問・約1分半', '2問続けて正解でレベルが1つ上'], cd: true },
+    lines: ['買い物かごに入れる値段が1つずつ表示されます。', '全部でいくらになったか、4つの中から選びます。'], meta: ['6問・約1分半', '2問続けて正解でレベルが上がります'], cd: true },
   { id: 'kazu', g: 'kioku', n: '一瞬の数字', d: '数字が一瞬だけ表示されます。同じ数字を押します。',
-    lines: ['数字が一瞬だけ出て、消えます。', '同じ数字を下の数字ボタンで押します。電話番号を一度で覚えるつもりで。'], meta: ['8回・約1分半', '2回続けて正解でけたが増えたり、速くなったりします'], cd: true },
+    lines: ['数字が一瞬だけ表示されて、消えます。', '同じ数字を下の数字ボタンで押します。電話番号を一度で覚えるつもりで。'], meta: ['8回・約1分半', '2回続けて正解でけたが増えたり、速くなったりします'], cd: true },
   { id: 'lr', g: 'cards', n: '左右に一瞬', d: '左右に絵が一瞬だけ表示されます。どの組み合わせだったか選びます。',
-    lines: ['真ん中を見ていてください。左と右に絵が一瞬だけ表示されます。', '左と右に何が出たか、3つの中から選びます。'], meta: ['10回・約1分', '2回続けて正解で速く・外側になります'], cd: true },
-  { id: 'ou', g: 'tile', n: '目で追う', d: '数字が1つずつ、別の場所に表示されます。出たらすぐ押します。',
-    lines: ['数字が1つずつ、画面のどこかに表示されます。', '出たらすぐに押します。押すと、次が別の場所に表示されます。'], meta: ['16回・約30秒', '押すまでの時間でレベルを出します'], cd: true },
+    lines: ['真ん中を見ていてください。左と右に絵が一瞬だけ表示されます。', '左と右に何が表示されたか、3つの中から選びます。'], meta: ['10回・約1分', '2回続けて正解で速く・外側になります'], cd: true },
+  { id: 'ou', g: 'tile', n: '目で追う', d: '数字が1つずつ、別の場所に表示されます。表示されたら、すぐに押します。',
+    lines: ['数字が1つずつ、画面のどこかに表示されます。', '表示されたら、すぐに押します。押すと、次が別の場所に表示されます。'], meta: ['16回・約30秒', '押すまでの時間でレベルを出します'], cd: true },
   { id: 'fl', g: 'yomu', n: '一瞬で読む', d: '言葉が一瞬だけ表示されます。何と書いてあったか選びます。',
-    lines: ['真ん中に言葉が一瞬だけ表示されます。', '何と書いてあったか、3つの中から選びます。レベルが上がると、長く・速くなります。'], meta: ['10回・約1分', '2回続けて正解でレベルが1つ上'], cd: true },
-  { id: 'rt', g: 'handan', n: '出たら押す', d: '丸が出たらすぐ押します。出る前に押さないように。',
-    lines: ['画面を見ていてください。緑の丸が出たらすぐに押します。', '丸が出る前に押したときは、その回をやり直します。'], meta: ['10回・約40秒', '押すまでの時間でレベルを出します'], cd: true }
+    lines: ['真ん中に言葉が一瞬だけ表示されます。', '何と書いてあったか、3つの中から選びます。レベルが上がると、長く・速くなります。'], meta: ['10回・約1分', '2回続けて正解でレベルが上がります'], cd: true },
+  { id: 'rt', g: 'handan', n: '表示されたら押す', d: '丸が表示されたら、すぐに押します。表示される前には押しません。',
+    lines: ['画面を見ていてください。緑の丸が表示されたらすぐに押します。', '丸が表示される前に押したときは、その回をやり直します。'], meta: ['10回・約40秒', '押すまでの時間でレベルを出します'], cd: true }
 ];
 function drlOf(id) { for (var i = 0; i < DRL.length; i++) if (DRL[i].id === id) return DRL[i]; return null; }
 /* 記録：会員は端末とサーバーに（game='d_'+id, metric='lvl'）。会員証なしは画面を開いているあいだだけ */
@@ -20857,7 +20858,7 @@ DRL_RUN.lr = function () {
       drlLater(function () {
         document.getElementById('drl-l').innerHTML = '<i class="drl-mask"></i>'; document.getElementById('drl-r').innerHTML = '<i class="drl-mask"></i>';
         drlLater(function () {
-          drlArea(N, '<div class="kiki-q">左と右に出たのは？</div><div class="drl-pairs" id="drl-ch">' + opts.map(function (o, i) {
+          drlArea(N, '<div class="kiki-q">左と右に表示されたのは？</div><div class="drl-pairs" id="drl-ch">' + opts.map(function (o, i) {
             return '<div class="q-choice drl-pair" data-i="' + i + '"><span>' + lrFace(o[0]) + '<i>左</i></span><span>' + lrFace(o[1]) + '<i>右</i></span></div>';
           }).join('') + '</div>');
           Array.prototype.forEach.call(document.querySelectorAll('#drl-ch .q-choice'), function (b) {
@@ -20941,7 +20942,7 @@ DRL_RUN.rt = function () {
     if (rts.length >= N) {
       var s = rts.slice().sort(function (a, b) { return a - b; }), med = (s[4] + s[5]) / 2 / 1000, lv = 1;
       [0.62, 0.55, 0.49, 0.45, 0.41, 0.38, 0.35, 0.32, 0.30].forEach(function (th) { if (med <= th) lv++; });
-      return drlEnd(lv, '丸が出てから押すまで 約' + drlSec(med * 1000));
+      return drlEnd(lv, '丸が表示されてから押すまで 約' + drlSec(med * 1000));
     }
     st = 'wait'; dot.className = 'hd-dot big';
     drlLater(function () { if (st !== 'wait') return; st = 'on'; dot.className = 'hd-dot big on g'; t0 = performance.now(); }, 1000 + Math.random() * 2000);
@@ -20949,7 +20950,7 @@ DRL_RUN.rt = function () {
   stg.onpointerdown = function (e) {
     e.preventDefault();
     if (st === 'on') { st = 'idle'; rts.push(performance.now() - t0); dot.className = 'hd-dot big'; msg.textContent = rts.length + '／' + N + '　' + drlSec(rts[rts.length - 1]); drlLater(arm, 600); }
-    else if (st === 'wait') { st = 'idle'; early++; drl.t.forEach(clearTimeout); drl.t = []; msg.textContent = 'まだです。丸が出てから押します'; drlLater(arm, 1200); }
+    else if (st === 'wait') { st = 'idle'; early++; drl.t.forEach(clearTimeout); drl.t = []; msg.textContent = 'まだです。丸が表示されてから押します'; drlLater(arm, 1200); }
   };
   drlLater(arm, 500);
 };
@@ -20998,10 +20999,10 @@ DRL.splice(DRL.findIndex(function (x) { return x.id === 'kazu'; }) + 1, 0,
     lines: ['いくつかのマスが一度に光って消えます。', '光ったマスを順番は気にせず、全部押します。'], meta: ['8回・約1分半', '2回続けて正解でマスや数が増えます'], cd: true });
 DRL.splice(DRL.findIndex(function (x) { return x.id === 'ou'; }) + 1, 0,
   { id: 'hiro', g: 'tile', n: '周りも見る', d: '真ん中を見たまま、周りに一瞬表示される数字を読みます。',
-    lines: ['真ん中の＋を見ていてください。周りのどこかに数字が一瞬だけ表示されます。', '出た数字を下の数字ボタンで押します。レベルが上がると、外側に・速くなります。'], meta: ['10回・約1分', '2回続けて正解でレベルが1つ上'], cd: true });
+    lines: ['真ん中の＋を見ていてください。周りのどこかに数字が一瞬だけ表示されます。', '表示された数字を下の数字ボタンで押します。レベルが上がると、外側に・速くなります。'], meta: ['10回・約1分', '2回続けて正解でレベルが上がります'], cd: true });
 DRL.splice(DRL.findIndex(function (x) { return x.id === 'fl'; }) + 1, 0,
   { id: 'sagasu', g: 'yomu', n: '探し読み', d: '並んだ行の中から、言われた言葉がある行を探します。',
-    lines: ['短い文が何行か並びます。上に出た言葉が入っている行を1つ探して押します。', '時間の帯がなくなる前に押します。レベルが上がると、行が増えて、帯が短くなります。'], meta: ['10問・約1分半', '2問続けて正解でレベルが1つ上'], cd: false });
+    lines: ['短い文が何行か並びます。上に出た言葉が入っている行を1つ探して押します。', '時間の帯がなくなる前に押します。レベルが上がると、行が増えて、帯が短くなります。'], meta: ['10問・約1分半', '2問続けて正解でレベルが上がります'], cd: false });
 
 /* ---- 光ったマス ---- */
 var MASU_LV = [null, [3, 3, 1500], [3, 4, 1500], [4, 4, 1500], [4, 5, 1500], [4, 6, 1500], [5, 6, 1500], [5, 7, 1500], [5, 8, 1500], [5, 8, 1000], [5, 9, 1000]];
@@ -21051,7 +21052,7 @@ DRL_RUN.hiro = function () {
       drlLater(function () { el.textContent = '■'; el.classList.add('mk');
         drlLater(function () {
           var keys = ''; for (var k = 1; k <= 9; k++) keys += '<div class="numbtn drl-k" data-k="' + k + '">' + k + '</div>';
-          drlArea(N, '<div class="kiki-q">まわりに出た数字は？</div><div class="drl-pad" id="drl-ch">' + keys + '</div>');
+          drlArea(N, '<div class="kiki-q">周りに表示された数字は？</div><div class="drl-pad" id="drl-ch">' + keys + '</div>');
           Array.prototype.forEach.call(document.querySelectorAll('#drl-ch .drl-k'), function (b) {
             b.onclick = function () {
               if (drl.lock) return; drl.lock = true; var ok = parseInt(b.getAttribute('data-k'), 10) === d; drl.k++;
@@ -21137,7 +21138,7 @@ drList = function () {
 /* ===== v1.48 準備運動を13に（数字を聞き取る・場所を覚える・頭の文字から） ===== */
 DRL.splice(0, 0,
   { id: 'nb', g: 'kiki', n: '数字を聞き取る', d: '短いお知らせを聞いて、数字だけを聞き取ります。',
-    lines: ['窓口や電話のような、短いお知らせが流れます。', '中に出てくる数字（番号・時刻・金額など）を4つの中から選びます。レベルが上がると、長く・速くなります。'], meta: ['8問・約2分', '2問続けて正解でレベルが1つ上'], cd: false });
+    lines: ['窓口や電話のような、短いお知らせが流れます。', '中に出てくる数字（番号・時刻・金額など）を4つの中から選びます。レベルが上がると、長く・速くなります。'], meta: ['8問・約2分', '2問続けて正解でレベルが上がります'], cd: false });
 DRL.splice(DRL.findIndex(function (x) { return x.id === 'lr'; }) + 1, 0,
   { id: 'basho', g: 'cards', n: '場所を覚える', d: '絵が少しの間見えます。言われた絵があった場所を押します。',
     lines: ['札が表になって、少しの間絵が見えます。', '札が裏返ったあと、言われた絵がどこにあったか、その札を押します。'], meta: ['8回・約1分半', '2回続けて正解で札が増えたり、見える時間が短くなったりします'], cd: true });
@@ -21162,7 +21163,7 @@ var NB = [
 ];
 /* レベル＝[長さ, 速さ（0ゆっくり〜3とても速い）, もう一度聞ける] */
 var NB_LV = [null, [1, 0, 1], [1, 1, 1], [2, 1, 1], [2, 2, 1], [3, 1, 1], [3, 2, 1], [2, 3, 0], [3, 2, 0], [3, 3, 1], [3, 3, 0]];
-var NB_LEN = ['', '短い', 'ふつう', '長い'], NB_SPD = ['ゆっくり', 'ふつう', '速い', 'とても速い'];
+var NB_LEN = ['', '短い', '普通', '長い'], NB_SPD = ['ゆっくり', '普通', '速い', 'とても速い'];
 DRL_RUN.nb = function () {
   drl.adapt = true; var N = 8, used = {};
   function q() {
@@ -21173,7 +21174,7 @@ DRL_RUN.nb = function () {
     var src = KK_DIR + 'kurashi/' + it.id + '_v' + L[1] + '.mp3';
     drlArea(N, '<div class="chk-listen"><svg viewBox="0 0 24 24"><use href="#ic-ear"></use></svg><b>' + NB_SPD[L[1]] + '</b><span class="chk-msg" id="drl-msg">よく聞いてください</span></div>');
     function ask(err) {
-      drlArea(N, (err ? '<div class="chk-msg">音声を読み込めませんでした。わかる範囲で答えてください</div>' : '') + '<div class="kiki-q">' + ntEsc(it.q) + '</div>' +
+      drlArea(N, (err ? '<div class="chk-msg">音声を読み込めませんでした。分かる範囲で答えてください</div>' : '') + '<div class="kiki-q">' + ntEsc(it.q) + '</div>' +
         '<div class="otsuri-choices drl-nbc" id="drl-ch">' + order.map(function (i) { return '<div class="q-choice" data-i="' + i + '">' + ntEsc(it.c[i]) + '</div>'; }).join('') + '</div>' +
         (L[2] && played < 2 ? '<div class="btn btn-white" style="margin:0;padding:10px 30px;font-size:21px;" id="drl-re">もう一度聞く</div>' : ''));
       var re = document.getElementById('drl-re');
@@ -21326,13 +21327,13 @@ CHK_RUN.kotoba = function () {
 /* 聞く：ふつう→速い→とても速い（3つめは少し長い話）。正解の数と速さで 2・4・7・10 */
 CHK_RUN.kiku = function () {
   var l1 = shuffle(KURASHI.filter(function (x) { return x.L === 1 && x.kind === 'text'; })), l2 = shuffle(KURASHI.filter(function (x) { return x.L === 2 && x.kind === 'text'; }));
-  var pool = [l1[0], l1[1], l2[0] || l1[2]], sp = [1, 2, 3], SPN = ['ふつうの速さ', '速い', 'とても速い'], k = 0, hits = 0, top = -1;
+  var pool = [l1[0], l1[1], l2[0] || l1[2]], sp = [1, 2, 3], SPN = ['普通の速さ', '速い', 'とても速い'], k = 0, hits = 0, top = -1;
   function one() {
     var it = pool[k];
     chkArea('<div class="chk-listen"><svg viewBox="0 0 24 24"><use href="#ic-ear"></use></svg><b>' + (k + 1) + 'つ目　' + SPN[k] + '</b><span id="chk-msg">よく聞いてください</span></div>');
     kkPlay(KK_DIR + 'kurashi/' + it.id + '_v' + sp[k] + '.mp3', 1, function (err) {
       var qq = it.q[0], order = shuffle([0, 1, 2]);
-      chkArea((err ? '<div class="chk-msg">音声を読み込めませんでした。わかる範囲で答えてください</div>' : '') + '<div class="kiki-q">' + ntEsc(qq.q) + '</div><div class="kiki-choices" id="chk-ch">' + order.map(function (i) { return '<div class="q-choice" data-i="' + i + '">' + ntEsc(qq.c[i]) + '</div>'; }).join('') + '</div>');
+      chkArea((err ? '<div class="chk-msg">音声を読み込めませんでした。分かる範囲で答えてください</div>' : '') + '<div class="kiki-q">' + ntEsc(qq.q) + '</div><div class="kiki-choices" id="chk-ch">' + order.map(function (i) { return '<div class="q-choice" data-i="' + i + '">' + ntEsc(qq.c[i]) + '</div>'; }).join('') + '</div>');
       Array.prototype.forEach.call(document.querySelectorAll('#chk-ch .q-choice'), function (el) {
         el.onclick = function () { if (el.getAttribute('data-i') === '0') { hits++; top = k; } k++; if (k < pool.length) one(); else chkDone('kiku', [2, 4, 7, 10][hits] - (hits && top < 2 && hits < 3 ? 1 : 0)); };
       });
@@ -21558,7 +21559,7 @@ function jkExit() { if (jk) { jk.done = true; jkClear(); } ntExitGame(); }
 ACT.janken = { n: '後出しじゃんけん', fn: 'startJanken', chip: '#E3F2F0', ink: '#0B4F42', ic: 'ic-janken', desc: '指示どおりに勝つ・負ける・あいこの手を出す' };
 (function () { var b = ntB('handan'); if (b && b.games.indexOf('janken') < 0) b.games.push('janken'); })();
 LV_GAMES.push('janken'); NT_REAL_LABEL.janken = '到達したレベル';
-EXPLAIN.janken = { lines: ['相手が手を出すと、「勝ってください」「負けてください」「あいこにしてください」のどれかが表示されます。', '指示どおりになる手を下の3つから選んで押します。'], meta: ['10回×3組・約2分', '1組で9回できたらレベルが1つ上'], cd: true };
+EXPLAIN.janken = { lines: ['相手が手を出すと、「勝ってください」「負けてください」「あいこにしてください」のどれかが表示されます。', '指示どおりになる手を下の3つから選んで押します。'], meta: ['10回×3組・約2分', '1組で9回できるとレベルが上がります'], cd: true };
 DEMO_GAMES.push('janken');
 DEMO.janken = function () {
   function s(cpu, ord, pick) {
@@ -21704,7 +21705,7 @@ function tpRender() {
     '<div class="tp-next">' + (a.done ? '東海道を歩ききりました。次の旅を準備しています' : tabiNextText(n)) + '</div><div class="tp-grid">';
   for (var i = 0; i < P.length; i++) {
     var got = i < n, it = list[i] || {};
-    h += '<div class="tb-c' + (got ? '' : (i === n ? ' nx' : '')) + '">' + tabiSeal(P[i][0], got ? tabiMd(it.d) : '', !got, ((i * 7) % 11) - 5) + '<span class="nm">' + (i === n ? 'つぎ' : (i + 1)) + '</span></div>';
+    h += '<div class="tb-c' + (got ? '' : (i === n ? ' nx' : '')) + '">' + tabiSeal(P[i][0], got ? tabiMd(it.d) : '', !got, ((i * 7) % 11) - 5) + '<span class="nm">' + (i === n ? '次' : (i + 1)) + '</span></div>';
   }
   el.innerHTML = h + '</div><div class="tp-note">教室の日に講師のQRコードを会員証で読み取ると、1つ進みます（1日1つ）</div>';
 }
@@ -21764,7 +21765,7 @@ function tabiCardHtml(k, n, list) {
   for (var j = 1; j <= CARD_N; j++) {
     var num = (k - 1) * CARD_N + j, got = num <= n, it = list[num - 1] || {};
     h += '<div class="cd-s' + (got ? ' got' : (num === n + 1 ? ' nx' : '')) + '">' +
-      tabiSeal(tabiSlotName(num), got ? tabiMd(it.d) : '', !got, ((num * 7) % 11) - 5) + '<span>' + (num === n + 1 ? 'つぎ' : num) + '</span></div>';
+      tabiSeal(tabiSlotName(num), got ? tabiMd(it.d) : '', !got, ((num * 7) % 11) - 5) + '<span>' + (num === n + 1 ? '次' : num) + '</span></div>';
   }
   return h;
 }
@@ -22519,7 +22520,7 @@ function shSync() {
 /* ===== v1.81 種目の説明文（やり方）を平明に＝24c（表示される・3行以内・読点は必要な所だけ）／お手本はゆっくり1回 ===== */
 (function () {
   function set(g, lines, meta) { if (EXPLAIN[g]) { EXPLAIN[g].lines = lines; if (meta) EXPLAIN[g].meta = meta; } }
-  set('tile', ['数字を1から順に探して押します。', 'レベルが上がると数字が増えます。最後は数字とひらがなを交互に押します。'], ['3回・約1分', '間違いが1回までなら「できた」']);
+  set('tile', ['数字を1から順に探して押します。', 'レベルが上がると数字が増えます。最後は、数字とひらがなを1→あ→2→い…の順に押します。'], ['3回・約1分', '間違いが1回までなら「できた」']);
   set('cards', ['裏返しのカードを2枚ずつめくって、同じ絵の組を探します。', '違う絵のときは裏に戻ります。どこに何があったかを覚えておくと、早くそろいます。'], ['3回・約2分', '決まった回数までの間違いなら「できた」']);
   set('kioku', ['4つの絵が1つずつ順番に光ります。', '光り終わったら、光った順に同じ絵を押します。正解すると、光る数が1つ増えます。'], ['約1〜2分', '2回間違えると終了']);
   set('otsuri', ['買い物の金額と、支払ったお金が表示されます。', 'お釣りがいくらになるかを考えて、4つの中から選びます。'], ['6問・約2分', '2問続けて正解でレベルが上がります']);
@@ -22727,22 +22728,22 @@ function shSync() {
   function rng(a, i) { return a[Math.max(1, Math.min(10, i))]; }
   var KK = [null,
     ['5秒ほどの短い文・ゆっくり', 'レジや受付での短い呼びかけを、ゆっくりの声で聞き取れます'],
-    ['5秒ほどの短い文・ふつうの速さ', '病院の呼び出しやバスの車内放送を、ふつうの速さで聞き取れます'],
+    ['5秒ほどの短い文・普通の速さ', '病院の呼び出しやバスの車内放送を、普通の速さで聞き取れます'],
     ['5秒ほどの短い文・速い', '短い案内を、速い声でも聞き取れます'],
-    ['15秒ほどのお知らせ・ふつうの速さ', '駅のアナウンスや天気予報（3〜4文）から、大事な点を2つ聞き取れます'],
+    ['15秒ほどのお知らせ・普通の速さ', '駅のアナウンスや天気予報（3〜4文）から、大事な点を2つ聞き取れます'],
     ['15秒ほどのお知らせ・速い', '店内放送や防災の放送を、速い声でも聞き取れます'],
     ['15秒ほどのお知らせ・とても速い', '3〜4文のお知らせを、早口でも1回で聞き取れます'],
-    ['20秒ほどの話・ふつうの速さ', '留守番電話や宅配の不在連絡（4〜6文）から、日時や持ち物を聞き取れます'],
+    ['20秒ほどの話・普通の速さ', '留守番電話や宅配の不在連絡（4〜6文）から、日時や持ち物を聞き取れます'],
     ['20秒ほどの話・速い', '電話の自動音声や料理の手順を、速い声で聞き取れます'],
     ['20秒ほどの話・とても速い', '20秒ほどの話を早口で聞いても、要点を聞き取れます'],
     ['20秒ほどの話・とても速い（全問正解）', '早口の長い話でも、聞きもらさずに全部聞き取れます']];
   var HDT = [0, 1.4, 1.2, 1.05, 0.95, 0.85, 0.95, 0.85, 0.75, 0.8, 0.68];
   function hd(l) { var t = HDT[l]; if (l <= 5) return ['丸と×・' + t + '秒', '緑の丸と赤い×を見分けて、' + t + '秒以内に押せます'];
-    if (l <= 8) return ['黄色の三角もまじる・' + t + '秒', '黄色の三角がまじっても、' + t + '秒以内に見分けて押せます'];
+    if (l <= 8) return ['黄色の三角も交じる・' + t + '秒', '黄色の三角が交じっても、' + t + '秒以内に見分けて押せます'];
     return ['青い丸も押す・' + t + '秒', '緑と青の丸だけを選んで、' + t + '秒以内に押せます']; }
   function tile(l) { var c = TILE_LV[l]; if (!c) return null;
     if (c.rev) return ['25から1へ逆の順', '25マスの数字を、25から1まで逆の順に探して押せます'];
-    if (c.alt) return ['数字とひらがなを交互・' + (c.n / 2) + 'まで', '数字とひらがなを交互に（1→あ→2→い…）、' + (c.n / 2) + 'まで探して押せます'];
+    if (c.alt) return ['数字とひらがなを交互・' + (c.n / 2) + 'まで', '数字とひらがなを1→あ→2→い…と順番に、' + (c.n / 2) + 'まで探して押せます'];
     return ['1〜' + c.n + 'を探す（' + c.slots + 'マス）', c.slots + 'マスに散らばった1〜' + c.n + 'を、順に探して押せます']; }
   function cards(l) { var c = CARD_LV[l]; if (!c) return null;
     return [c.p + '組・間違い' + c.m + '回まで' + (c.pv ? '・初めに' + c.pv + '秒見る' : ''), (c.p * 2) + '枚のカードから、同じ絵の' + c.p + '組をそろえられます' + (c.pv ? '（初めに' + c.pv + '秒だけ全部見て覚えます）' : '')]; }
@@ -22756,7 +22757,7 @@ function shSync() {
     ['2品＋端数を足して払う', '2つの品の合計に端数を足して払ったときの、お釣りが分かります'],
     ['2,000円を超える買い物', '2,000円を超える買い物で、五千円札のお釣りが分かります'],
     ['1割引きのお釣り', '1割引きの値段を計算して、お釣りが分かります'],
-    ['3品＋端数を足して払う', '3つの品の合計に端数を足して払う、いちばん難しいお釣りが分かります']];
+    ['3品＋端数を足して払う', '3つの品の合計に端数を足して払う、一番難しいお釣りが分かります']];
   function yomu(l) { var c = YMF_CPM[l]; if (!c) return null; var L = l <= 3 ? 1 : (l <= 6 ? 2 : 3);
     var len = ['', '60〜90字の文章', '80〜100字の文章', '100〜160字の文章'][L], sc = ['', '回覧板やお店の貼り紙', '市からのお知らせやチラシ', '自治会の総会や銀行からのお知らせ'][L];
     return ['1分に' + c + '字・' + len, sc + 'を1分に' + c + '字の速さで読んで、内容を答えられます']; }
@@ -22803,7 +22804,7 @@ function shSync() {
     return '<div class="lvc"><div class="lvc-hd">' + (b ? '<span class="lvc-pow" style="background:' + b.chip + ';color:' + b.ink + ';">' + ntPower(b) + '</span>' : '') +
       '<span class="lvc-lv">' + unit + '</span><span class="lvc-head">' + ntEsc(x[0]) + '</span><span class="lvc-chg ' + chg[1] + '">' + chg[0] + '</span></div>' +
       '<div class="lvc-main"><div class="lvc-can"><small>できること</small>' + ntEsc(x[1]) + '</div>' + (today ? '<div class="lvc-next"><small>今回</small>' + ntEsc(today) + '</div>' : '') +
-      (nx ? '<div class="lvc-next"><small>次の目標</small>' + (g === 'kioku' ? (lv + 1) + '個' : 'レベル' + (lv + 1)) + '　' + ntEsc(nx[0]) + '</div>' : '<div class="lvc-next"><small>次の目標</small>いちばん上の段です。この調子を続けましょう</div>') + '</div>' +
+      (nx ? '<div class="lvc-next"><small>次の目標</small>' + (g === 'kioku' ? (lv + 1) + '個' : 'レベル' + (lv + 1)) + '　' + ntEsc(nx[0]) + '</div>' : '<div class="lvc-next"><small>次の目標</small>一番上の段です。この調子を続けましょう</div>') + '</div>' +
       stairs(g, lv, pv, b ? b.ink : null) + '</div>';
   };
   /* ① 種目の結果：3つの札の下に「できること」のカード */
@@ -22898,8 +22899,8 @@ function shSync() {
       '<div class="lvd-rows">' +
       '<div class="lvd-r now"><span class="lvd-k">今の力</span><p>' + ntEsc(x[1]) + '</p></div>' +
       '<div class="lvd-r"><span class="lvd-k">これまで</span><p>' + ntEsc(past) + '</p></div>' +
-      '<div class="lvd-r"><span class="lvd-k">次の目標</span><p>' + (nx ? '<b>' + unit(g, nxv) + '</b>　' + ntEsc(nx[0]) + '<small>' + ntEsc(nx[1]).replace(/ます$/, 'ようになります').replace(/れようになります$/, 'れるようになります').replace(/せようになります$/, 'せるようになります').replace(/りようになります$/, 'るようになります').replace(/べようになります$/, 'べるようになります') + '</small>' : 'いちばん上の段です。この力を保てるよう、続けていきましょう。') + '</p></div>' +
-      (b && window.POW_SCENE ? '<div class="lvd-r"><span class="lvd-k">ふだんの場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[b.d]) + '</p></div>' : '') +
+      '<div class="lvd-r"><span class="lvd-k">次の目標</span><p>' + (nx ? '<b>' + unit(g, nxv) + '</b>　' + ntEsc(nx[0]) + '<small>' + ntEsc(nx[1]).replace(/ます$/, 'ようになります').replace(/れようになります$/, 'れるようになります').replace(/せようになります$/, 'せるようになります').replace(/りようになります$/, 'るようになります').replace(/べようになります$/, 'べるようになります') + '</small>' : '一番上の段です。この力を保てるよう、続けていきましょう。') + '</p></div>' +
+      (b && window.POW_SCENE ? '<div class="lvd-r"><span class="lvd-k">普段の場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[b.d]) + '</p></div>' : '') +
       '</div></div>';
   };
   /* 段の決まりがない種目（ふるさと・ことわざ・百人一首など）：正解の数と前回 */
@@ -22911,7 +22912,7 @@ function shSync() {
     var hd = withHd ? '<div class="lvd-hdg"><span class="gimg gi-' + g + '" aria-hidden="true"></span>今の種目：' + ntEsc((ACT[g] || {}).n || '') + '</div>' : '';
     return '<div class="lvd">' + hd + '<div class="lvd-hd">' + (b ? '<span class="lvd-pow" style="background:' + b.chip + ';color:' + b.ink + ';">' + ntPower(b) + '</span>' : '') + '</div>' +
       '<div class="lvd-rows"><div class="lvd-r now"><span class="lvd-k">今回</span><p>' + ntEsc(now) + '</p></div><div class="lvd-r"><span class="lvd-k">これまで</span><p>' + ntEsc(past) + '</p></div>' +
-      (b && window.POW_SCENE ? '<div class="lvd-r"><span class="lvd-k">ふだんの場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[b.d]) + '</p></div>' : '') + '</div></div>';
+      (b && window.POW_SCENE ? '<div class="lvd-r"><span class="lvd-k">普段の場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[b.d]) + '</p></div>' : '') + '</div></div>';
   }
   var _old = window.shResHtml;
   window.shResHtml = function (x, withHd) {
@@ -22954,7 +22955,7 @@ function shSync() {
       '<div class="cr-bar" style="--c:' + b.ink + '">' + bar + '</div>' +
       '<div class="lvd-rows"><div class="lvd-r now"><span class="lvd-k">今の力</span><p>' + ntEsc(can) + '</p></div>' +
       (nx ? '<div class="lvd-r"><span class="lvd-k">次の目標</span><p><b>レベル' + (v + 1) + '</b>' + (nh ? '　' + ntEsc(nh) : '') + '<small>' + ntEsc(nx) + '</small></p></div>' : '') +
-      '<div class="lvd-r"><span class="lvd-k">ふだんの場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[d]) + '</p></div></div></div>';
+      '<div class="lvd-r"><span class="lvd-k">普段の場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[d]) + '</p></div></div></div>';
   }
   var _ce = chkEnd;
   window.chkEnd = chkEnd = function () {
@@ -23011,7 +23012,7 @@ function shSync() {
   window.powCardHtml = function (d, v, p, pl, go) {
     var b = ntB(d), btn = go ? '<div class="pw-go"><button type="button" class="sh-pbtn" onclick="ntPick(\'' + d + '\')">この力の種目を選ぶ</button></div>' : '';
     if (!v) return '<div class="cr-c pw-c none"><div class="lvd-hd"><span class="lvd-pow" style="background:' + b.chip + ';color:' + b.ink + ';">' + ntPower(b) + '</span><span class="lvd-lv">まだ記録がありません</span></div>' +
-      '<div class="lvd-rows"><div class="lvd-r"><span class="lvd-k">ふだんの場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[d]) + '</p></div></div>' + btn + '</div>';
+      '<div class="lvd-rows"><div class="lvd-r"><span class="lvd-k">普段の場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[d]) + '</p></div></div>' + btn + '</div>';
     var head = powHead(d, v), nx = v < 10 ? powCan(d, v + 1) : '', nh = v < 10 ? powHead(d, v + 1) : '';
     var bar = ''; for (var i = 1; i <= 10; i++) bar += '<span class="' + (i <= v ? 'on' : '') + (p && i === p && p !== v ? ' pv' : '') + '"></span>';
     var chg = p ? (v > p ? [pl + 'より' + (v - p) + 'つ上がりました', 'up'] : (v === p ? [pl + 'と同じ', ''] : [pl + 'より少し下', ''])) : null;
@@ -23020,8 +23021,8 @@ function shSync() {
       '<div class="cr-bar" style="--c:' + b.ink + '">' + bar + '</div>' +
       '<div class="lvd-rows"><div class="lvd-r now"><span class="lvd-k">今の力</span><p>' + ntEsc(powCan(d, v)) + '</p></div>' +
       (past ? '<div class="lvd-r"><span class="lvd-k">これまで</span><p>' + ntEsc(past) + '</p></div>' : '') +
-      (nx ? '<div class="lvd-r"><span class="lvd-k">次の目標</span><p><b>レベル' + (v + 1) + '</b>' + (nh ? '　' + ntEsc(nh) : '') + '<small>' + ntEsc(nx) + '</small></p></div>' : '<div class="lvd-r"><span class="lvd-k">次の目標</span><p>いちばん上の段です。この力を保てるよう、続けていきましょう。</p></div>') +
-      '<div class="lvd-r"><span class="lvd-k">ふだんの場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[d]) + '</p></div></div>' + btn + '</div>';
+      (nx ? '<div class="lvd-r"><span class="lvd-k">次の目標</span><p><b>レベル' + (v + 1) + '</b>' + (nh ? '　' + ntEsc(nh) : '') + '<small>' + ntEsc(nx) + '</small></p></div>' : '<div class="lvd-r"><span class="lvd-k">次の目標</span><p>一番上の段です。この力を保てるよう、続けていきましょう。</p></div>') +
+      '<div class="lvd-r"><span class="lvd-k">普段の場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[d]) + '</p></div></div>' + btn + '</div>';
   };
   function sumHtml(now, past, pl) {
     var arr = BRAIN.map(function (b, i) { return { d: b.d, v: now[i] }; }).filter(function (x) { return x.v; }).sort(function (a, c) { return c.v - a.v; });
@@ -23111,9 +23112,9 @@ function shSync() {
     ['果物・野菜・動物の名前を、12秒以内に', '「果物で『み』から始まるものは？」と聞かれて、12秒以内に「みかん」を選べます'],
     ['果物・野菜・動物の名前を、10秒以内に', '果物・野菜・動物の名前を、10秒以内に思い出せます'],
     ['果物・野菜・動物の名前を、9秒以内に', '果物・野菜・動物の名前を、9秒以内に思い出せます'],
-    ['魚・花・乗り物の名前も加えて、8秒以内に', '「魚で『さ』から始まるものは？」のように、お題が6つに増えても8秒以内に思い出せます'],
+    ['魚・花・乗り物の名前も加えて、8秒以内に', '「魚で『さ』から始まるものは？」のようにお題が6つに増えても8秒以内に思い出せます'],
     ['6つのお題の名前を、7秒以内に', '果物・野菜・動物・魚・花・乗り物の名前を、7秒以内に思い出せます'],
-    ['地名・料理・道具の名前も加えて、6秒以内に', '「料理で『て』から始まるものは？」のように、すぐには浮かびにくいお題でも6秒以内に思い出せます'],
+    ['地名・料理・道具の名前も加えて、6秒以内に', '「料理で『て』から始まるものは？」のようにすぐには浮かびにくいお題でも6秒以内に思い出せます'],
     ['地名・料理・道具の名前も加えて、5秒以内に', '地名・料理・道具などの名前を、5秒以内に思い出せます'],
     ['地名・料理・道具の名前も加えて、4.5秒以内に', '地名・料理・道具などの名前を、4.5秒以内に思い出せます'],
     ['同じ文字で始まる言葉が並ぶ中から、4秒以内に', '答えを、全部同じ文字で始まる言葉の中から、4秒以内に選べます'],
@@ -23133,7 +23134,7 @@ function shSync() {
   BRAIN.forEach(function (b) { if (b.d === 'kotoba' && b.games.indexOf('kashira') < 0) b.games.unshift('kashira'); });
   if (LV_GAMES.indexOf('kashira') < 0) LV_GAMES.push('kashira');
   try { DRL = DRL.filter(function (x) { return x.id !== 'kashira'; }); } catch (e) {}
-  EXPLAIN.kashira = { lines: ['「果物で『み』から始まるものは？」のように、お題と最初の文字が表示されます。', '当てはまる言葉を、時間内に4つの中から選びます。'], meta: ['10問・約1分半', '2問続けて正解でレベルが1つ上'], cd: true };
+  EXPLAIN.kashira = { lines: ['「果物で『み』から始まるものは？」のようにお題と最初の文字が表示されます。', '当てはまる言葉を、時間内に4つの中から選びます。'], meta: ['10問・約1分半', '2問続けて正解でレベルが上がります'], cd: true };
   if (DEMO_GAMES.indexOf('kashira') < 0) DEMO_GAMES.push('kashira');
   DEMO.kashira = function () {
     var T = window.dmTap ? dmTap : function () { return '<span class="dm-tap"></span>'; };
@@ -23215,12 +23216,12 @@ function shSync() {
   if (!window.LVI) return;
   var HDT = [0, 1.4, 1.2, 1.05, 0.95, 0.85, 0.95, 0.85, 0.75, 0.8, 0.68];
   LVI.handan = function (l) { var t = HDT[l]; if (!t) return null;
-    if (l <= 5) return ['緑の丸が出たら押す・' + t + '秒以内', '緑の丸が表示されたら' + t + '秒以内に押し、赤い×のときは押さずに待てます'];
+    if (l <= 5) return ['緑の丸が表示されたら押す・' + t + '秒以内', '緑の丸が表示されたら' + t + '秒以内に押し、赤い×のときは押さずに待てます'];
     if (l <= 8) return ['黄色の三角も「待つ」に加わる・' + t + '秒以内', '赤い×と黄色の三角のときは待ち、緑の丸は' + t + '秒以内に押せます'];
     return ['青い丸も「押す」に加わる・' + t + '秒以内', '緑の丸と青い丸は' + t + '秒以内に押し、赤い×と黄色の三角のときは待てます']; };
   LVI.tile = function (l) { var c = TILE_LV[l]; if (!c) return null;
     if (c.rev) return ['25から1まで、逆の順に押す', '25個の数字を、25→24→23…と大きい順に探して押せます'];
-    if (c.alt) { var k = NUM_KANA12[c.n / 2 - 1]; return ['1→あ→2→い…の順に、' + (c.n / 2) + '・' + k + 'まで押す', '数字とひらがなを1→あ→2→い…と順番に、' + (c.n / 2) + '・' + k + 'まで探して押せます']; }
+    if (c.alt) { var k = NUM_KANA12[c.n / 2 - 1]; return ['数字とひらがなを交ぜて順に押す・' + (c.n / 2) + 'と「' + k + '」まで', '数字とひらがなを1→あ→2→い…と順番に、' + (c.n / 2) + 'と「' + k + '」まで探して押せます']; }
     return ['1から' + c.n + 'まで順に押す（' + c.slots + 'マス）', c.slots + 'マスに散らばった1から' + c.n + 'までの数字を、順に探して押せます']; };
   LVI.cards = function (l) { var c = CARD_LV[l]; if (!c) return null;
     var h = (c.p * 2) + '枚から同じ絵を' + c.p + '組そろえる', m = '間違いは' + c.m + '回まで';
@@ -23236,7 +23237,7 @@ function shSync() {
     ['2つの品の合計に、小銭を足して払う', '2つの品の合計に小銭を足して払ったときのお釣りが分かります'],
     ['2,000円を超える買い物で、五千円札を出す', '2,000円を超える買い物で、五千円札を出したときのお釣りが分かります'],
     ['1割引きの値段からお釣り', '1割引きの値段を計算してから、お釣りが分かります'],
-    ['3つの品の合計に、小銭を足して払う', '3つの品の合計に小銭を足して払う、いちばん難しいお釣りが分かります']];
+    ['3つの品の合計に、小銭を足して払う', '3つの品の合計に小銭を足して払う、一番難しいお釣りが分かります']];
   LVI.otsuri = function (l) { return OT[Math.max(1, Math.min(10, l))]; };
   var _y = LVI.yomu;
   LVI.yomu = function (l) { var x = _y(l); if (!x) return x;
@@ -23245,14 +23246,22 @@ function shSync() {
     return [len + 'を、1分に' + m[1] + '字の速さで読む', x[1]]; };
   var JKT = [0, 6, 6, 6, 4.5, 3.5, 3, 2.6, 2.2, 1.9, 1.6];
   LVI.janken = function (l) { var t = JKT[l]; if (!t) return null;
-    var w = l === 1 ? '「勝って」と出たら勝つ手を選ぶ' : (l === 2 ? '「勝って」「あいこに」に合う手を選ぶ' : '勝つ・負ける・あいこの手を選び分ける');
+    var w = l === 1 ? '「勝って」と表示されたら勝つ手を選ぶ' : (l === 2 ? '「勝って」「あいこに」に合う手を選ぶ' : '勝つ・負ける・あいこの手を選び分ける');
     var hd = w + '・' + t + '秒以内' + (l >= 6 ? '・ボタンの並びが毎回変わる' : '');
     var can = l === 1 ? '相手の手を見て、勝つ手を' + t + '秒以内に選べます' : (l === 2 ? '相手の手と「勝って」「あいこに」の言葉を見て、合う手を' + t + '秒以内に選べます' : '相手の手と「勝って」「負けて」「あいこに」の言葉を見て、合う手を' + t + '秒以内に選べます');
     if (l >= 9) can += '。言葉の色の手がかりがなく、ボタンの並びが変わっても迷いません'; else if (l >= 6) can += '。ボタンの並びが変わっても迷いません';
     return [hd, can]; };
   LVI.kioku = function (n) { n = Math.max(1, n); return ['光った順番を' + n + '個まで覚える', '4つの絵が光った順番を、' + n + '個まで覚えて同じように押せます']; };
   var _k = LVI.kiki;
-  LVI.kiki = function (l) { var x = _k(l); if (!x) return x; return [x[0].replace(/・(ゆっくり|ふつうの速さ|速い|とても速い)/, function (a, b) { return 'を' + (b === 'ゆっくり' ? 'ゆっくりの声' : b === 'ふつうの速さ' ? 'ふつうの速さの声' : b === '速い' ? '速い声' : 'とても速い声') + 'で'; }), x[1]]; };
+  LVI.kiki = function (l) { var x = _k(l); if (!x) return x; return [x[0].replace(/・(ゆっくり|普通の速さ|速い|とても速い)/, function (a, b) { return 'を' + (b === 'ゆっくり' ? 'ゆっくりの声' : b === '普通の速さ' ? '普通の速さの声' : b === '速い' ? '速い声' : 'とても速い声') + 'で'; }), x[1]]; };
+})();
+</script>
+<script>
+/* ===== v1.88 表現ルールの点検：絵の名前を漢字に（24c §1-4・2026-11-29） ===== */
+(function () {
+  var K = { 'さくら': '桜', 'つき': '月', 'やま': '山', 'さかな': '魚', 'かさ': '傘', 'いえ': '家', 'ゆのみ': '湯のみ' };
+  try { FACES.forEach(function (f) { if (K[f.label]) f.label = K[f.label]; }); } catch (e) {}
+  try { KIOKU_TILES.forEach(function (t) { if (K[t.name]) t.name = K[t.name]; }); } catch (e) {}
 })();
 </script>
 <div style="position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:9999;background:#FFE7A8;color:#6B4A00;font:700 13px/1.6 sans-serif;padding:2px 12px;border-radius:999px;pointer-events:none;">試験版・記録は保存しません</div>
