@@ -2290,6 +2290,16 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
 .manabi-pw { width: 100%; }
 #br-body .pw-wrap { padding-bottom: 140px; }
 .cr-sum p { text-wrap: pretty; }
+/* ===== v1.87 思い出す力の主な種目「最初の文字から思い出す」（2026-11-29） ===== */
+.ksh-q { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 26px 20px !important; }
+.ksh-q .ksh-l { font-size: 30px; font-weight: 700; color: #1F2A28; text-align: center; line-height: 1.5; }
+.ksh-q .ksh-l b { font-size: 52px; color: #0B4F42; margin: 0 4px; vertical-align: -4px; }
+.ksh-q .drl-timer { max-width: 560px; }
+#ksh-choices { width: 100%; max-width: 760px; margin: 0 auto; }
+#ksh-choices .q-choice { min-height: 84px; font-size: 30px; }
+#ksh-choices .q-choice.correct { border: 3px solid var(--action) !important; background: #E9F5F1 !important; }
+#ksh-choices .q-choice.dim { opacity: .45; }
+.gi-kashira { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='8' width='52' height='40' rx='12' fill='%23E3F2E6' stroke='%232E7D4F' stroke-width='3'/%3E%3Cpath d='M22 48 L20 58 L32 48' fill='%23E3F2E6' stroke='%232E7D4F' stroke-width='3' stroke-linejoin='round'/%3E%3Ctext x='32' y='37' text-anchor='middle' font-size='24' font-weight='800' fill='%232E7D4F' font-family='sans-serif'%3E%E3%81%BF%3C/text%3E%3C/svg%3E") !important; background-size: 80% !important; background-repeat: no-repeat !important; background-position: center !important; }
 </style>
 </head>
 <body>
@@ -2626,7 +2636,7 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v1.86（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v1.87（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -23070,6 +23080,179 @@ function shSync() {
     } catch (e) {}
     return v;
   };
+})();
+</script>
+<script>
+/* ===== v1.87 思い出す力の主な種目「最初の文字から思い出す」（裁定 2026-11-29・段の表は松田さん了承） ===== */
+(function () {
+  var JA = { 'くだもの': '果物', 'やさい': '野菜', 'さかな': '魚', 'どうぶつ': '動物', 'はな': '花', 'のりもの': '乗り物', 'ちめい': '地名', 'りょうり': '料理', 'どうぐ': '道具' };
+  var B6 = ['くだもの', 'やさい', 'さかな', 'どうぶつ', 'はな', 'のりもの'];
+  /* 地名・料理・道具は、02_脳活コンテンツ制作から言葉が届いてから入る。届くまでレベル6〜8は6つのお題のまま */
+  function ext() { return ['ちめい', 'りょうり', 'どうぐ'].some(function (x) { return KSR[x] && KSR[x].length; }); }
+  var L3 = ['くだもの', 'やさい', 'どうぶつ'];
+  var KSH = [null, { s: 12, c: 3 }, { s: 10, c: 3 }, { s: 9, c: 3 }, { s: 8, c: 6 }, { s: 7, c: 6 }, { s: 6, c: 6 }, { s: 5, c: 6 }, { s: 4.5, c: 6 }, { s: 4, c: 6, same: 1 }, { s: 3.5, c: 6, same: 1 }];
+  function cats(lv) { var all = Object.keys(KSR); if (KSH[lv].c === 3) return L3; if (lv <= 5) return B6.filter(function (x) { return all.indexOf(x) >= 0; }); return all; }
+  function make(lv) {
+    var all = []; Object.keys(KSR).forEach(function (cat) { KSR[cat].forEach(function (w) { all.push({ w: w, cat: cat, h: ksrHead(w) }); }); });
+    var pool = all.filter(function (x) { return cats(lv).indexOf(x.cat) >= 0; });
+    for (var t = 0; t < 200; t++) {
+      var tg = pool[Math.floor(Math.random() * pool.length)];
+      if (all.filter(function (x) { return x.cat === tg.cat && x.h === tg.h; }).length !== 1) continue;
+      var sameHead = shuffle(all.filter(function (x) { return x.h === tg.h && x.cat !== tg.cat; }));
+      var ds;
+      if (KSH[lv].same) { if (sameHead.length < 3) continue; ds = sameHead.slice(0, 3); }
+      else { if (!sameHead.length) continue; var sameCat = shuffle(all.filter(function (x) { return x.cat === tg.cat && x.h !== tg.h; })); ds = sameHead.slice(0, 2); while (ds.length < 3) ds.push(sameCat[ds.length]); }
+      return { cat: tg.cat, h: tg.h, ans: tg.w, ch: shuffle([tg.w].concat(ds.map(function (x) { return x.w; }))) };
+    }
+    return make(Math.min(lv, 8) === lv ? 1 : 8);
+  }
+  /* 段の表（松田さん了承の書き方） */
+  var KT = [null,
+    ['果物・野菜・動物の名前を、12秒以内に', '「果物で『み』から始まるものは？」と聞かれて、12秒以内に「みかん」を選べます'],
+    ['果物・野菜・動物の名前を、10秒以内に', '果物・野菜・動物の名前を、10秒以内に思い出せます'],
+    ['果物・野菜・動物の名前を、9秒以内に', '果物・野菜・動物の名前を、9秒以内に思い出せます'],
+    ['魚・花・乗り物の名前も加えて、8秒以内に', '「魚で『さ』から始まるものは？」のように、お題が6つに増えても8秒以内に思い出せます'],
+    ['6つのお題の名前を、7秒以内に', '果物・野菜・動物・魚・花・乗り物の名前を、7秒以内に思い出せます'],
+    ['地名・料理・道具の名前も加えて、6秒以内に', '「料理で『て』から始まるものは？」のように、すぐには浮かびにくいお題でも6秒以内に思い出せます'],
+    ['地名・料理・道具の名前も加えて、5秒以内に', '地名・料理・道具などの名前を、5秒以内に思い出せます'],
+    ['地名・料理・道具の名前も加えて、4.5秒以内に', '地名・料理・道具などの名前を、4.5秒以内に思い出せます'],
+    ['同じ文字で始まる言葉が並ぶ中から、4秒以内に', '答えを、全部同じ文字で始まる言葉の中から、4秒以内に選べます'],
+    ['同じ文字で始まる言葉が並ぶ中から、3.5秒以内に', '同じ文字で始まる紛らわしい言葉の中から、3.5秒以内に正しい言葉を選べます']];
+  var KT0 = { 6: ['6つのお題の名前を、6秒以内に', '果物・野菜・動物・魚・花・乗り物の名前を、6秒以内に思い出せます'], 7: ['6つのお題の名前を、5秒以内に', '果物・野菜・動物・魚・花・乗り物の名前を、5秒以内に思い出せます'], 8: ['6つのお題の名前を、4.5秒以内に', '果物・野菜・動物・魚・花・乗り物の名前を、4.5秒以内に思い出せます'] };
+  if (window.LVI) { LVI.kashira = function (l) { l = Math.max(1, Math.min(10, l)); return (!ext() && KT0[l]) ? KT0[l] : KT[l]; };
+    var _k = LVI.kiki, _o = LVI.otsuri;
+    LVI.kiki = function (l) { var x = _k(l); return x ? [x[0], x[1].replace('聞きもらさずに', '聞き漏らさずに')] : x; };
+    LVI.otsuri = function (l) { var x = _o(l); return x ? [x[0].replace('きりのよいお釣り', '端数のないお釣り'), x[1]] : x; }; }
+  if (window.POW_SCENE) POW_SCENE.kotoba = '人や物の名前が出かかって出てこないとき、手がかりから思い出す力です。';
+  var _pc = window.powCan, _ph = window.powHead;
+  window.powCan = function (d, lv) { if (d === 'kotoba' && lv) { var x = LVI.kashira(Math.round(lv)); return x ? x[1] : ''; } return _pc(d, lv); };
+  window.powHead = function (d, lv) { if (d === 'kotoba' && lv) { var x = LVI.kashira(Math.round(lv)); return x ? x[0] : ''; } return _ph(d, lv); };
+
+  /* 種目としての登録 */
+  ACT.kashira = { n: '最初の文字から思い出す', fn: 'startKashira', chip: '#E3F2E6', ink: '#2E7D4F', ic: 'ic-bubble', desc: 'お題と最初の文字から、言葉を選ぶ' };
+  BRAIN.forEach(function (b) { if (b.d === 'kotoba' && b.games.indexOf('kashira') < 0) b.games.unshift('kashira'); });
+  if (LV_GAMES.indexOf('kashira') < 0) LV_GAMES.push('kashira');
+  try { DRL = DRL.filter(function (x) { return x.id !== 'kashira'; }); } catch (e) {}
+  EXPLAIN.kashira = { lines: ['「果物で『み』から始まるものは？」のように、お題と最初の文字が表示されます。', '当てはまる言葉を、時間内に4つの中から選びます。'], meta: ['10問・約1分半', '2問続けて正解でレベルが1つ上'], cd: true };
+  if (DEMO_GAMES.indexOf('kashira') < 0) DEMO_GAMES.push('kashira');
+  DEMO.kashira = function () {
+    var T = window.dmTap ? dmTap : function () { return '<span class="dm-tap"></span>'; };
+    function s(pick) { return '<div class="dm-read" style="font-weight:700">果物で「<b style="font-size:34px;color:#0B4F42">み</b>」から始まるものは？<div class="drl-timer" style="margin-top:10px;height:10px"><i style="animation:none;width:' + (pick ? 55 : 85) + '%"></i></div></div><div class="dm-grid g2c">' +
+      ['みかん', 'みずな', 'りんご', 'ぶどう'].map(function (w) { return '<span class="dm-ch' + (pick && w === 'みかん' ? ' ok' : '') + '">' + w + (pick && w === 'みかん' ? T() : '') + '</span>'; }).join('') + '</div>'; }
+    return [[s(false), 'お題と、最初の文字が表示されます', 3000], [s(false), '果物で、「み」から始まるものを探します', 3000], [s(true), '「みかん」を押します。\n時間の帯がなくなる前に選びます', 3400]];
+  };
+  /* 画面 */
+  var scr = document.createElement('div'); scr.className = 'screen'; scr.id = 'scr-kashira';
+  scr.innerHTML = '<div class="pad"><div class="appbar" style="display:none"><div class="left"><span class="t">最初の文字から思い出す</span></div><span class="badge" id="ksh-progress"></span></div>' +
+    '<div class="panel q-panel ksh-q" id="ksh-q"></div><div class="otsuri-choices" id="ksh-choices"></div><div class="msg" id="ksh-msg"></div></div>';
+  var anchor = document.getElementById('scr-kotoba'); if (anchor) anchor.parentNode.insertBefore(scr, anchor.nextSibling); else document.body.appendChild(scr);
+  try { SH_TITLE['scr-kashira'] = '最初の文字から思い出す'; } catch (e) {}
+  /* 好きな種目を選ぶ：ことわざの前にカード */
+  try {
+    var kc = document.querySelector('#scr-cat-asobi .gcard[onclick="startKotowaza()"]');
+    if (kc && !document.querySelector('#scr-cat-asobi .gcard[onclick="startKashira()"]')) {
+      var g = document.createElement('div'); g.className = 'gcard'; g.setAttribute('onclick', 'startKashira()');
+      g.innerHTML = '<span class="gimg gi-kashira" aria-hidden="true"></span><div class="tx"><b>最初の文字から思い出す</b><span>お題と最初の文字から、言葉を選ぶ<em class="abil">思い出す力</em></span></div><span class="goa" style="background:#E3F2E6; color:#2E7D4F;"><svg width="22" height="22" viewBox="0 0 24 24"><use href="#ic-arrow-go"></use></svg></span>';
+      kc.parentNode.insertBefore(g, kc);
+    }
+  } catch (e) {}
+  /* 進め方：10問。2問続けて正解で1段上、2問続けて間違いで1段下（下げたことは出さない） */
+  var N = 10, k = null;
+  function q() {
+    if (k.n >= N) return fin();
+    var s = LVS.kashira, c = KSH[s.lv], m = make(s.lv); k.m = m; k.done = false;
+    document.getElementById('ksh-progress').textContent = 'レベル' + s.lv + '　' + (k.n + 1) + '／' + N + '問';
+    document.getElementById('ksh-q').innerHTML = '<div class="ksh-l">' + (JA[m.cat] || m.cat) + 'で「<b>' + m.h + '</b>」から始まるものは？</div><div class="drl-timer"><i id="ksh-tm" style="animation-duration:' + c.s + 's"></i></div>';
+    document.getElementById('ksh-choices').innerHTML = m.ch.map(function (w) { return '<div class="q-choice" data-w="' + w + '"' + '>' + w + '</div>'; }).join('');
+    document.getElementById('ksh-msg').textContent = ''; document.getElementById('ksh-msg').style.color = '';
+    [].forEach.call(document.querySelectorAll('#ksh-choices .q-choice'), function (el) { el.onclick = function () { ans(el.getAttribute('data-w') === m.ans); }; });
+    clearTimeout(k.t); k.t = setTimeout(function () { ans(false, true); }, c.s * 1000);
+    try { shSync(); } catch (e) {}
+  }
+  function ans(ok, timeout) {
+    if (!k || k.done) return; k.done = true; clearTimeout(k.t);
+    var tm = document.getElementById('ksh-tm'); if (tm) tm.style.animationPlayState = 'paused';
+    [].forEach.call(document.querySelectorAll('#ksh-choices .q-choice'), function (e) { e.classList.add(e.getAttribute('data-w') === k.m.ans ? 'correct' : 'dim'); });
+    var msg = document.getElementById('ksh-msg');
+    if (ok) { k.ok++; msg.textContent = '正解です'; } else { msg.textContent = (timeout ? '時間になりました。' : '') + '正解は「' + k.m.ans + '」でした'; msg.style.color = '#C25E00'; }
+    try { lvStep('kashira', ok, 2); } catch (e) {}
+    k.n++; setTimeout(q, ok ? 1100 : 1900);
+  }
+  function fin() {
+    clearTimeout(k.t);
+    gameCompleted('kashira', qualityByCorrect(k.ok, N)); lvEnd('kashira');
+    showSummary();
+  }
+  function run() { gsMark('kashira'); menuStartedGame = 'kashira'; lvBegin('kashira'); k = { n: 0, ok: 0, t: 0 }; show('scr-kashira'); q(); }
+  window.kshRun = run; window.kshNow = function () { return k && k.m; }; window.kshMake = make;
+  window.startKashira = function () {
+    var recent = ntExplainLast.kashira && Date.now() - ntExplainLast.kashira < 15 * 60 * 1000 && !(course && course.active);
+    if (recent) { ntExplainLast.kashira = Date.now(); ntCountdown(run); return; }
+    ntExplain('kashira', run);
+  };
+  /* 思い出す力のレベル＝この種目の到達レベル。クイズの正解数では動かさない（patch25と同じ考え方） */
+  try { NT_REAL_LABEL.kashira = '到達したレベル'; LOG_NAME.kashira = '最初の文字から思い出す'; } catch (e) {}
+  var _sla = skillLocalAdd;
+  skillLocalAdd = function (dm, r) {
+    if (dm !== 'kotoba') return _sla(dm, r);
+    if (!skillData) skillData = { domains: [], last_game: {}, last_theme: {} };
+    var row = null; skillData.domains.forEach(function (x) { if (x.d === 'kotoba') row = x; });
+    if (r && r.dan !== undefined) {
+      if (!row || !row._k) { row = row || { d: 'kotoba', n: 0 }; if (skillData.domains.indexOf(row) < 0) skillData.domains.push(row); row.first = row._k ? row.first : r.dan; row.dan = r.dan; row._k = true; }
+      else if (r.dan > row.dan) { row._up = true; row.dan = r.dan; }
+      row.recent = r.dan; row.n++; return;
+    }
+    if (row && (row._k || lvBest('kashira'))) { row.n++; return; }
+    return _sla(dm, r);
+  };
+  try { var _st = ntStopGames; ntStopGames = function () { _st(); if (k) clearTimeout(k.t); }; } catch (e) {}
+})();
+</script>
+<script>
+/* ===== v1.87 段の表を「この仕組みを知らない人が読んでも分かる」書き方に（2026-11-29 松田さん了承） =====
+   見出し＝何をするか＋条件（数・速さ）。下の文＝できるようになること。仕組みの言葉（組・交互・指示の色など）は使わない */
+(function () {
+  if (!window.LVI) return;
+  var HDT = [0, 1.4, 1.2, 1.05, 0.95, 0.85, 0.95, 0.85, 0.75, 0.8, 0.68];
+  LVI.handan = function (l) { var t = HDT[l]; if (!t) return null;
+    if (l <= 5) return ['緑の丸が出たら押す・' + t + '秒以内', '緑の丸が表示されたら' + t + '秒以内に押し、赤い×のときは押さずに待てます'];
+    if (l <= 8) return ['黄色の三角も「待つ」に加わる・' + t + '秒以内', '赤い×と黄色の三角のときは待ち、緑の丸は' + t + '秒以内に押せます'];
+    return ['青い丸も「押す」に加わる・' + t + '秒以内', '緑の丸と青い丸は' + t + '秒以内に押し、赤い×と黄色の三角のときは待てます']; };
+  LVI.tile = function (l) { var c = TILE_LV[l]; if (!c) return null;
+    if (c.rev) return ['25から1まで、逆の順に押す', '25個の数字を、25→24→23…と大きい順に探して押せます'];
+    if (c.alt) { var k = NUM_KANA12[c.n / 2 - 1]; return ['1→あ→2→い…の順に、' + (c.n / 2) + '・' + k + 'まで押す', '数字とひらがなを1→あ→2→い…と順番に、' + (c.n / 2) + '・' + k + 'まで探して押せます']; }
+    return ['1から' + c.n + 'まで順に押す（' + c.slots + 'マス）', c.slots + 'マスに散らばった1から' + c.n + 'までの数字を、順に探して押せます']; };
+  LVI.cards = function (l) { var c = CARD_LV[l]; if (!c) return null;
+    var h = (c.p * 2) + '枚から同じ絵を' + c.p + '組そろえる', m = '間違いは' + c.m + '回まで';
+    if (c.pv) return [h + '・最初に' + c.pv + '秒だけ全部見る', '最初の' + c.pv + '秒で全部の絵を見て覚え、' + m + 'で' + c.p + '組そろえられます'];
+    return [h + '・' + m, (c.p * 2) + '枚の伏せたカードから、' + m + 'で同じ絵の' + c.p + '組をそろえられます']; };
+  var OT = [null,
+    ['100円・200円の買い物のお釣り', '100円・200円の買い物で、500円玉を出したときのお釣りが分かります'],
+    ['130円・250円のような買い物のお釣り', '130円や250円の買い物で、500円玉や千円札を出したときのお釣りが分かります'],
+    ['398円・498円のような値段のお釣り', '398円・498円のような値段でも、千円札のお釣りが分かります'],
+    ['2つの品の合計からお釣り', '2つの品の値段を足して、千円札を出したときのお釣りが分かります'],
+    ['730円を千円札と30円で払うお釣り', '小銭を足して払ったとき（730円に千円札と30円など）のお釣りが分かります'],
+    ['3つの品の合計からお釣り', '3つの品の値段を足して、千円札を出したときのお釣りが分かります'],
+    ['2つの品の合計に、小銭を足して払う', '2つの品の合計に小銭を足して払ったときのお釣りが分かります'],
+    ['2,000円を超える買い物で、五千円札を出す', '2,000円を超える買い物で、五千円札を出したときのお釣りが分かります'],
+    ['1割引きの値段からお釣り', '1割引きの値段を計算してから、お釣りが分かります'],
+    ['3つの品の合計に、小銭を足して払う', '3つの品の合計に小銭を足して払う、いちばん難しいお釣りが分かります']];
+  LVI.otsuri = function (l) { return OT[Math.max(1, Math.min(10, l))]; };
+  var _y = LVI.yomu;
+  LVI.yomu = function (l) { var x = _y(l); if (!x) return x;
+    var m = x[0].match(/1分に(\d+)字・(\d+)〜(\d+)字/); if (!m) return x;
+    var len = +m[3] <= 90 ? '2〜3行の短い文' : (+m[3] <= 100 ? '3〜4行の文' : '5〜6行の文');
+    return [len + 'を、1分に' + m[1] + '字の速さで読む', x[1]]; };
+  var JKT = [0, 6, 6, 6, 4.5, 3.5, 3, 2.6, 2.2, 1.9, 1.6];
+  LVI.janken = function (l) { var t = JKT[l]; if (!t) return null;
+    var w = l === 1 ? '「勝って」と出たら勝つ手を選ぶ' : (l === 2 ? '「勝って」「あいこに」に合う手を選ぶ' : '勝つ・負ける・あいこの手を選び分ける');
+    var hd = w + '・' + t + '秒以内' + (l >= 6 ? '・ボタンの並びが毎回変わる' : '');
+    var can = l === 1 ? '相手の手を見て、勝つ手を' + t + '秒以内に選べます' : (l === 2 ? '相手の手と「勝って」「あいこに」の言葉を見て、合う手を' + t + '秒以内に選べます' : '相手の手と「勝って」「負けて」「あいこに」の言葉を見て、合う手を' + t + '秒以内に選べます');
+    if (l >= 9) can += '。言葉の色の手がかりがなく、ボタンの並びが変わっても迷いません'; else if (l >= 6) can += '。ボタンの並びが変わっても迷いません';
+    return [hd, can]; };
+  LVI.kioku = function (n) { n = Math.max(1, n); return ['光った順番を' + n + '個まで覚える', '4つの絵が光った順番を、' + n + '個まで覚えて同じように押せます']; };
+  var _k = LVI.kiki;
+  LVI.kiki = function (l) { var x = _k(l); if (!x) return x; return [x[0].replace(/・(ゆっくり|ふつうの速さ|速い|とても速い)/, function (a, b) { return 'を' + (b === 'ゆっくり' ? 'ゆっくりの声' : b === 'ふつうの速さ' ? 'ふつうの速さの声' : b === '速い' ? '速い声' : 'とても速い声') + 'で'; }), x[1]]; };
 })();
 </script>
 <div style="position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:9999;background:#FFE7A8;color:#6B4A00;font:700 13px/1.6 sans-serif;padding:2px 12px;border-radius:999px;pointer-events:none;">試験版・記録は保存しません</div>
