@@ -2141,6 +2141,33 @@ body.in-course #sum-btns-mid { justify-content: flex-start !important; }
 #dm-step { display: flex; gap: 8px; justify-content: center; min-height: 10px; }
 #dm-step i { width: 26px; height: 8px; border-radius: 999px; background: #E3E0D6; display: inline-block; }
 #dm-step i.on { background: #11866D; }
+
+/* ===== v1.82（2026-11-29） ===== */
+/* ①順番記憶：「光っています」の文字をやめ、絵そのものを光らせる */
+.kioku-tile .lit-tag { display: none !important; }
+.kioku-tile { transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease !important; }
+.kioku-tile.lit { transform: scale(1.06); background: #FFF4C7 !important; border-color: #F2B84B !important;
+  box-shadow: 0 0 0 8px rgba(242,184,75,.55), 0 0 44px 14px rgba(242,184,75,.75) !important; }
+.kioku-tile.lit img, .kioku-tile.lit .gimg, .kioku-tile.lit svg { filter: brightness(1.12) saturate(1.2); }
+.dm-tile.lit { transform: scale(1.06); filter: brightness(1.08) saturate(1.3) !important; box-shadow: 0 0 0 6px #F2B84B, 0 0 34px 10px rgba(242,184,75,.7) !important; transition: transform .15s, box-shadow .15s; }
+/* ②使う力：やり方の画面と、始める前の3・2・1に出す */
+.ex-pow { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.ex-pow small { font-size: 18px; color: #5A6360; font-weight: 700; letter-spacing: .08em; }
+.ex-pow b { display: inline-block !important; font-size: 26px; font-weight: 800; padding: 8px 22px; border-radius: 999px; }
+.cd-pow { font-size: 30px; font-weight: 800; padding: 10px 28px; border-radius: 999px; margin-bottom: 6px; }
+.kk-pow { display: inline-block; font-size: 22px; font-weight: 800; padding: 6px 20px; border-radius: 999px; }
+/* ③聞き取り：音の確認と、聞こえなかったとき */
+.kk-snd { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 22px; background: #FFFFFF; box-shadow: 0 6px 18px rgba(31,42,40,.07); max-width: 760px; }
+.kk-snd-t { font-size: 22px; font-weight: 700; color: #1F2A28; }
+.kk-snd-h { font-size: 20px; color: #3F4A47; text-align: center; line-height: 1.5; }
+.kk-snd .btn, .kk-vol .btn { display: inline-flex !important; align-items: center; gap: 10px; margin: 0 !important; padding: 12px 30px !important; font-size: 22px !important; }
+.kk-snd .btn svg, .kk-vol .btn svg { width: 26px; height: 26px; }
+.kk-go-row { display: flex; gap: 18px; align-items: center; justify-content: center; }
+.kk-try { display: inline-flex !important; align-items: center; gap: 10px; margin: 0 !important; padding: 14px 30px !important; font-size: 24px !important; }
+.kk-try svg { width: 28px; height: 28px; }
+.kk-vol { margin-top: 6px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.kk-vol-a { font-size: 20px; color: #0B4F42; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 6px 10px; }
+.kk-vol-h { font-size: 20px; color: #3F4A47; text-align: center; line-height: 1.5; max-width: 720px; }
 </style>
 </head>
 <body>
@@ -2477,7 +2504,7 @@ body.in-course #sum-btns-mid { justify-content: flex-start !important; }
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v1.81（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v1.82（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -22446,6 +22473,83 @@ function shSync() {
     return [[s('g', 'win', null), '相手はグーを出しました。\n「勝ってください」と表示されています', 3600], [s('g', 'win', 'p'), 'グーに勝つのはパーです。\nパーを押します', 3200],
       [s('c', 'draw', null), '相手はチョキを出しました。\n「あいこにしてください」と表示されています', 3600], [s('c', 'draw', 'c'), 'あいこにするには、\n同じチョキを押します', 3200],
       [s('p', 'lose', null), '相手はパーを出しました。\n「負けてください」と表示されています', 3600], [s('p', 'lose', 'g'), 'パーに負けるのはグーです。\nグーを押します', 3200]];
+  };
+})();
+</script>
+<script>
+/* ===== v1.82 使う力の表示・音の確認 ===== */
+(function () {
+  function powOf(g) { var d = brainOf(g); if (!d) return null; for (var i = 0; i < BRAIN.length; i++) if (BRAIN[i].d === d) return BRAIN[i]; return null; }
+  function chip(b, cls) { return '<b class="' + (cls || '') + '" style="background:' + b.chip + ';color:' + b.ink + ';">' + ntPower(b) + '</b>'; }
+  var curG = '';
+  /* やり方の画面：絵の下に「使う力」 */
+  var _ex = ntExplain;
+  window.ntExplain = ntExplain = function (g, orig) {
+    curG = g; var v = _ex.apply(this, arguments);
+    try { var b = powOf(g), hd = document.querySelector('#ex-body .ex-hd'); if (b && hd && !hd.querySelector('.ex-pow')) { var d = document.createElement('div'); d.className = 'ex-pow'; d.innerHTML = '<small>使う力</small>' + chip(b); var tag = hd.querySelector('.ex-tag'); hd.insertBefore(d, tag || null); } } catch (e) {}
+    return v;
+  };
+  /* 各種目の入口で、いまの種目を覚えておく（3・2・1に使う） */
+  Object.keys(EXPLAIN).forEach(function (g) { var fn = ACT[g] && ACT[g].fn; if (!fn || typeof window[fn] !== 'function') return; var o = window[fn]; window[fn] = function () { curG = g; return o.apply(this, arguments); }; });
+  /* 3・2・1：「〇〇する力の練習です」 */
+  window.ntCountdown = ntCountdown = function (cb) {
+    var el = document.getElementById('nt-cd'), n = 3, b = powOf(curG);
+    var top = b ? '<div class="cd-pow" style="background:' + b.chip + ';color:' + b.ink + ';">' + ntPower(b) + 'の練習です</div>' : '';
+    el.style.display = 'flex';
+    function tick() {
+      if (n === 0) { el.style.display = 'none'; cb(); return; }
+      el.innerHTML = top + '<div class="cd-ring"><b>' + n + '</b></div><div class="cd-tx">真ん中を見て、準備してください</div>';
+      n--; setTimeout(tick, n === 2 ? 1300 : 800);
+    }
+    tick();
+  };
+  /* 音読聞き取り：入口に使う力、暮らしの会話の始める前に音の確認 */
+  var _ks = kikiRenderStart;
+  window.kikiRenderStart = kikiRenderStart = function () { var v = _ks.apply(this, arguments); try { var b = powOf('kiki'), body = document.getElementById('kiki-body'); if (b && body) body.insertAdjacentHTML('afterbegin', '<div>' + chip(b, 'kk-pow') + '</div>'); } catch (e) {} return v; };
+  var _ki = kkIntro;
+  window.kkIntro = kkIntro = function () {
+    var v = _ki.apply(this, arguments);
+    try {
+      var body = document.getElementById('kiki-body'), go = body && body.querySelector('[onclick="kkStart()"]');
+      if (go) {
+        go.insertAdjacentHTML('beforebegin', '<div class="kk-snd-h" id="kk-snd-h">始める前に「試しに鳴らす」で音の大きさを確かめましょう。<br>聞こえにくいときは、iPadの横にある音量ボタンで大きくしてください。</div><div class="kk-go-row" id="kk-go-row"><div class="btn btn-white kk-try" onclick="kkSoundTest()"><svg viewBox="0 0 24 24"><use href="#ic-spk"></use></svg>試しに鳴らす</div></div>');
+        document.getElementById('kk-go-row').appendChild(go);
+      }
+    } catch (e) {}
+    return v;
+  };
+  window.kkSoundTest = function () {
+    var h = document.getElementById('kk-snd-h');
+    var tx = 'これは音の確認です。この声がはっきり聞こえたら、始めるを押してください。';
+    try {
+      if (window.speechSynthesis && window.SpeechSynthesisUtterance) {
+        speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(tx); u.lang = 'ja-JP'; u.rate = 0.95; u.volume = 1;
+        var vs = speechSynthesis.getVoices().filter(function (x) { return /ja/i.test(x.lang); }); if (vs.length) u.voice = vs[0];
+        speechSynthesis.speak(u);
+      } else throw 0;
+    } catch (e) {
+      try { var C = window.AudioContext || window.webkitAudioContext, c = new C(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 660; g.gain.value = .25; o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + .8); } catch (e2) {}
+    }
+    if (h) h.innerHTML = '声が流れています。<br>聞こえにくいときは、iPadの横にある音量ボタンで大きくして、もう一度「試しに鳴らす」を押してください。';
+  };
+  /* 1問ごと：「音が小さくて聞こえなかったとき」＝音量を上げて、もう一度だけ聞ける */
+  var _kl = kkListen;
+  window.kkListen = kkListen = function () {
+    var v = _kl.apply(this, arguments);
+    try { kk.volRe = false; var h = document.getElementById('kk-hint'); if (h && !document.getElementById('kk-vol')) h.insertAdjacentHTML('afterend', '<div class="kk-vol" id="kk-vol"><span class="kk-vol-a" onclick="kkVolHelp()">音が小さくて聞こえなかったとき</span></div>'); } catch (e) {}
+    return v;
+  };
+  window.kkVolHelp = function () {
+    var w = document.getElementById('kk-vol'); if (!w) return;
+    if (kk.volRe) { w.innerHTML = '<div class="kk-vol-h">この問題は、もう一度聞きました。覚えているところで答えてみましょう。</div>'; return; }
+    if (document.getElementById('kk-re')) { w.innerHTML = '<div class="kk-vol-h">iPadの横にある音量ボタンで音を大きくしてから、<br>「もう一度聞く」を押してください。</div>'; return; }
+    w.innerHTML = '<div class="kk-vol-h">iPadの横にある音量ボタンで音を大きくしてから、<br>下のボタンを押してください。</div>' +
+      '<div class="btn btn-white" onclick="kkVolReplay()"><svg viewBox="0 0 24 24"><use href="#ic-replay"></use></svg>音を大きくして、もう一度聞く</div>';
+  };
+  window.kkVolReplay = function () {
+    if (kk.volRe) return; kk.volRe = true; kk.volUsed = (kk.volUsed || 0) + 1;
+    var w = document.getElementById('kk-vol'); if (w) w.innerHTML = '<div class="kk-vol-h">もう一度流しています。</div>';
+    try { kkPlayItem(); } catch (e) {}
   };
 })();
 </script>
