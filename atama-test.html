@@ -2314,6 +2314,48 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
 .lvd-game { flex: 0 0 100%; display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; color: #3F4946; }
 .lvd-game .gimg { width: 36px; height: 36px; flex: 0 0 36px; }
 .lvd-r p { text-wrap: pretty; }
+/* ===== v1.91 力ごとの1枚を「力（見出しの帯）→物差し→現在の到達度｜次の目標（同じ形の2つの枠）→これまでの推移」に整理（2026-11-29） ===== */
+.pc2 { padding: 0 !important; overflow: hidden; display: flex !important; flex-direction: column; gap: 0 !important; text-align: left; }
+.lvd.pc2 { width: min(100%, 940px); }
+.pc2-band { padding: 14px 24px 14px; display: flex; flex-direction: column; gap: 4px; }
+.pc2-band .t { display: flex; align-items: center; gap: 14px; }
+.pc2-band .t b { font-size: 25px; font-weight: 800; letter-spacing: .04em; }
+.pc2-band .t .chg { margin-left: auto; white-space: nowrap; font-size: 18px; font-weight: 800; padding: 4px 14px; border-radius: 999px; background: rgba(255,255,255,.75); color: #2F3836; }
+.pc2-band .sc { font-size: 18px; font-weight: 600; color: #2F3836; line-height: 1.55; text-wrap: pretty; }
+.pc2-body { padding: 14px 24px 20px; display: flex; flex-direction: column; gap: 14px; }
+.pc2-game { font-size: 20px; font-weight: 700; color: #2F3836; display: flex; align-items: center; gap: 10px; }
+.pc2-game .gimg { width: 36px; height: 36px; flex: 0 0 36px; }
+.pc2-meter { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; padding-top: 28px; }
+.pc2-meter > div { position: relative; text-align: center; }
+.pc2-meter i { display: block; height: 14px; border-radius: 7px; background: #EAE6DC; }
+.pc2-meter .on i { background: var(--c); opacity: .45; }
+.pc2-meter .cur i { opacity: 1; }
+.pc2-meter .nx i { background: repeating-linear-gradient(45deg, #FFF1BD 0 6px, #EFD67A 6px 12px); }
+.pc2-meter b { display: block; font-size: 16px; color: #3F4946; margin-top: 5px; font-weight: 700; }
+.pc2-meter em { position: absolute; top: -28px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 16px; font-weight: 800; white-space: nowrap; padding: 1px 10px; border-radius: 999px; }
+.pc2-meter em.now { background: var(--c); color: #FFFFFF; }
+.pc2-meter em.goal { background: #FFF1BD; color: #5E4500; }
+.pc2-meter em.pv { background: #ECE8DF; color: #2F3836; }
+.pc2-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.pc2-box { border-radius: 16px; padding: 14px 18px 16px; display: flex; flex-direction: column; gap: 2px; }
+.pc2-box h4 { margin: 0 0 4px; font-size: 18px; font-weight: 800; letter-spacing: .04em; }
+.pc2-box.now { background: #F5F8F6; border: 2px solid var(--c); }
+.pc2-box.now h4 { color: var(--c); }
+.pc2-box.next { background: #FFFDF4; border: 2px dashed #E2C962; }
+.pc2-box.next h4 { color: #6B4E00; }
+.pc2-box.one { grid-column: 1 / -1; }
+.pc2-lv { font-size: 28px; font-weight: 800; color: #1F2A28; line-height: 1.25; }
+.pc2-h { font-size: 20px; font-weight: 700; color: #1F2A28; line-height: 1.45; text-wrap: pretty; }
+.pc2-box p { margin: 6px 0 0; font-size: 18px; line-height: 1.6; color: #2F3836; text-wrap: pretty; }
+.pc2-past { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: baseline; padding-top: 12px; border-top: 1px solid #ECE8DF; }
+.pc2-past b { font-size: 18px; font-weight: 800; color: #2F3836; white-space: nowrap; }
+.pc2-past p { margin: 0; font-size: 18px; line-height: 1.6; color: #2F3836; text-wrap: pretty; }
+.pc2.none .pc2-body { flex-direction: row; align-items: center; justify-content: space-between; padding: 12px 24px 16px; }
+.pc2.none .pc2-na { font-size: 20px; font-weight: 700; color: #3F4946; }
+.pc2 .pw-go { margin: 0 !important; align-self: auto; }
+.pc2-body > .pw-go { align-self: flex-end; }
+@media (max-width: 820px) { .pc2-pair { grid-template-columns: minmax(0, 1fr); } }
+.pc2-h, .pc2-box p, .pc2-band .sc, .cr-foot { text-wrap: balance; }
 </style>
 </head>
 <body>
@@ -2650,7 +2692,7 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v1.90（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v1.91（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -23289,6 +23331,103 @@ function shSync() {
     return h.replace('<div class="lvd-hd">', '<div class="lvd-hd">' + game);
   }
   ['shResHtml', 'lvDetailHtml'].forEach(function (n) { var f = window[n]; if (typeof f === 'function') window[n] = function () { return fix(f.apply(this, arguments)); }; });
+})();
+</script>
+<script>
+/* ===== v1.91 力ごとの1枚の整理（松田さん「現在の到達度と次の目標という2つの大枠を捉えられない」2026-11-29）
+   ① 帯＝力の名前＋日常で役立つ場面（力についての情報は帯にまとめる）＋変化の札
+   ② 物差し（10段・現在／次の目標／前回や開始時の印）
+   ③ 現在の到達度｜次の目標＝同じ形の2つの枠（レベル→見出し→説明）
+   ④ これまでの推移（1行） */
+(function () {
+  function esc(s) { return ntEsc(s == null ? '' : String(s)); }
+  function will(t) { return String(t || '').replace(/ます$/, 'ようになります').replace(/れようになります$/, 'れるようになります').replace(/せようになります$/, 'せるようになります').replace(/りようになります$/, 'るようになります').replace(/べようになります$/, 'べるようになります'); }
+  function band(b, d, chg) {
+    return '<div class="pc2-band" style="background:' + b.chip + ';"><div class="t"><b style="color:' + b.ink + ';">' + ntPower(b) + '</b>' +
+      (chg ? '<span class="chg">' + esc(chg) + '</span>' : '') + '</div>' +
+      (window.POW_SCENE && POW_SCENE[d] ? '<div class="sc">' + esc(POW_SCENE[d]) + '</div>' : '') + '</div>';
+  }
+  function meter(col, cur, nx, pv, pvLab, base) {
+    var h = '';
+    for (var i = 1; i <= 10; i++) { var v = i + (base || 0), cls = (v <= cur ? 'on' : '') + (v === cur ? ' cur' : '') + (nx && v === nx ? ' nx' : ''), tag = '';
+      if (v === cur) tag = '<em class="now">現在</em>'; else if (nx && v === nx) tag = '<em class="goal">次の目標</em>'; else if (pv && v === pv) tag = '<em class="pv">' + esc(pvLab) + '</em>';
+      h += '<div class="' + cls + '">' + tag + '<i></i><b>' + v + '</b></div>'; }
+    return '<div class="pc2-meter" style="--c:' + col + '">' + h + '</div>';
+  }
+  function box(cls, title, lvTxt, head, text) {
+    return '<section class="pc2-box ' + cls + '"><h4>' + title + '</h4>' + (lvTxt ? '<div class="pc2-lv">' + esc(lvTxt) + '</div>' : '') +
+      (head ? '<div class="pc2-h">' + esc(head) + '</div>' : '') + (text ? '<p>' + esc(text) + '</p>' : '') + '</section>';
+  }
+  function past(t) { return t ? '<div class="pc2-past"><b>これまでの推移</b><p>' + esc(t) + '</p></div>' : ''; }
+  function game(g) { return '<div class="pc2-game"><span class="gimg gi-' + g + '" aria-hidden="true"></span>種目：' + esc((ACT[g] || {}).n || '') + '</div>'; }
+  function chgTxt(v, p, pl, kioku) {
+    if (p === null || p === undefined) return '初回の記録';
+    if (v > p) return pl + 'より' + (v - p) + (kioku ? '個増加' : '段階向上');
+    return v === p ? pl + 'と同じ' : pl + 'をやや下回る';
+  }
+  function pastTxt(v, p, pl, unitF, headF) {
+    if (p === null || p === undefined) return '今回が初回の記録です。';
+    var hp = headF(p);
+    if (v > p) return pl + 'は' + unitF(p) + (hp ? '（' + hp + '）' : '') + 'でした。' + (v - p) + (unitF === kU ? '個増えました。' : '段階向上しています。');
+    if (v === p) return pl + 'も' + unitF(p) + 'でした。同じ水準を維持しています。';
+    return pl + 'は' + unitF(p) + 'でした。日によって調子の波があります。';
+  }
+  function lU(v) { return 'レベル' + v; } function kU(v) { return v + '個'; }
+  /* 種目の結果（ここまでの記録・ふりかえり） */
+  window.lvDetailHtml = function (g, lv, pv, withHd) {
+    var f = window.LVI && LVI[g]; if (!f || !lv) return '';
+    var x = f(lv); if (!x) return '';
+    var d = brainOf(g), b = ntB(d) || { chip: '#EEF3F1', ink: '#0B6B55', n: '' }, kio = g === 'kioku', top = kio ? 12 : 10, u = kio ? kU : lU;
+    var nxv = lv < top ? lv + 1 : null, nx = nxv ? f(nxv) : null;
+    var pvx = pv === null || pv === undefined || isNaN(pv) ? null : pv;
+    return '<div class="lvd pc2" style="--c:' + b.ink + '">' + band(b, d, chgTxt(lv, pvx, '前回', kio)) + '<div class="pc2-body">' + (withHd ? game(g) : '') +
+      meter(b.ink, lv, nxv, pvx, '前回', kio ? 2 : 0) +
+      '<div class="pc2-pair">' + box('now', '現在の到達度', u(lv), x[0], x[1]) +
+      (nx ? box('next', '次の目標', u(nxv), nx[0], will(nx[1])) : box('next', '次の目標', '', '最上位のレベルです', 'この水準の維持を目指します。')) + '</div>' +
+      past(pastTxt(lv, pvx, '前回', u, function (p) { var y = f(p); return y ? y[0] : ''; })) + '</div></div>';
+  };
+  /* 7つの力・力だめし（力のレベル 1〜10） */
+  window.powCardHtml = function (d, v, p, pl, go) {
+    var b = ntB(d), btn = go ? '<div class="pw-go"><button type="button" class="sh-pbtn" onclick="ntPick(\'' + d + '\')">この力の種目を選ぶ</button></div>' : '';
+    if (!v) return '<div class="cr-c pw-c pc2 none">' + band(b, d, '') + '<div class="pc2-body"><span class="pc2-na">未実施</span>' + btn + '</div></div>';
+    pl = pl || '開始時'; p = p || null;
+    return '<div class="cr-c pw-c pc2" style="--c:' + b.ink + '">' + band(b, d, p ? chgTxt(v, p, pl, false) : '') + '<div class="pc2-body">' +
+      meter(b.ink, v, v < 10 ? v + 1 : null, p && p !== v ? p : null, pl, 0) +
+      '<div class="pc2-pair">' + box('now', '現在の到達度', 'レベル' + v, powHead(d, v), powCan(d, v)) +
+      (v < 10 ? box('next', '次の目標', 'レベル' + (v + 1), powHead(d, v + 1), will(powCan(d, v + 1))) : box('next', '次の目標', '', '最上位のレベルです', 'この水準の維持を目指します。')) + '</div>' +
+      (p ? past(pastTxt(v, p, pl, lU, function (q) { return powHead(d, q); })) : '') + btn + '</div></div>';
+  };
+  /* レベルのない種目（クイズなど） */
+  function lvOf(g, r, real) {
+    if (g === 'kioku') return real && real.v ? Math.round(real.v) : null;
+    if (r && r.dan) return Math.round(r.dan);
+    if (g === 'yomu' && real && real.v) { var i = YMF_CPM.indexOf(Math.round(real.v)); return i > 0 ? i : null; }
+    return real && real.v && real.v <= 10 ? Math.round(real.v) : null;
+  }
+  function prevLv(g, p) { if (p === null || p === undefined || isNaN(p)) return null; if (g === 'yomu' && p > 10) { var i = YMF_CPM.indexOf(Math.round(p)); return i > 0 ? i : null; } p = Math.round(p); return g === 'kioku' ? p : (p >= 1 && p <= 10 ? p : null); }
+  function quiz(x, withHd) {
+    var g = x.game, r = x.r || {}, d = brainOf(g), b = ntB(d) || { chip: '#EEF3F1', ink: '#0B6B55', n: '' }, n = r.pts, pv = x.prev, u = g === 'kami' ? '組' : '問';
+    var has = n !== undefined && n !== null, pvOk = !(pv === null || pv === undefined || isNaN(pv));
+    var pt = !pvOk ? '今回が初回の記録です。' : '前回は' + Math.round(pv) + u + '正解でした。' + (has && n > pv ? '前回より増えました。' : (has && n === pv ? '前回と同じです。' : '日によって問題の難しさが違います。'));
+    return '<div class="lvd pc2" style="--c:' + b.ink + '">' + band(b, d, '') + '<div class="pc2-body">' + (withHd ? game(g) : '') +
+      '<div class="pc2-pair">' + box('now one', '今回の結果', has ? n + u + '正解' : '最後まで取り組みました', '', '') + '</div>' + past(pt) + '</div></div>';
+  }
+  var _sr = window.shResHtml;
+  window.shResHtml = function (x, withHd) {
+    try { var g = x.game, lv = lvOf(g, x.r, x.real);
+      if (window.LVI && LVI[g] && lv) return lvDetailHtml(g, lv, prevLv(g, x.prev), withHd);
+      return quiz(x, withHd);
+    } catch (e) { return _sr ? _sr(x, withHd) : ''; }
+  };
+  /* 力だめしの結果：力ごとのカードを同じ形に作り直す */
+  var _ce = window.chkEnd;
+  window.chkEnd = chkEnd = function () {
+    var res = chk && chk.res ? chk.res : null, before = sessM() ? chkData().first : (chkGuest && chkGuest.first);
+    var v = _ce.apply(this, arguments);
+    try { if (res) { var base = before && before.on ? before : null, el = document.querySelector('#chk-body .cr-cards');
+      if (el) el.innerHTML = BRAIN.map(function (b) { var n = Math.max(1, Math.min(10, Math.round(res[b.d] || 0))); return powCardHtml(b.d, n, base ? Math.round(base[b.d] || 0) || null : null, '開始時', false); }).join(''); } } catch (e) {}
+    return v;
+  };
 })();
 </script>
 <div style="position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:9999;background:#FFE7A8;color:#6B4A00;font:700 13px/1.6 sans-serif;padding:2px 12px;border-radius:999px;pointer-events:none;">試験版・記録は保存しません</div>
