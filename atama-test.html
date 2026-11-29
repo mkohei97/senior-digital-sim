@@ -2226,6 +2226,57 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
 #chk-body .chk-hd { margin-bottom: 4px !important; }
 .chk-rows { gap: 4px !important; }
 .bt .bt-can { font-size: 14px; line-height: 1.35; color: #3F4A47; text-align: center; padding: 0 6px; }
+/* ===== v1.85 結果の画面＝重ねて言わない・これまで→今→次をひとつながりで・スクロールありき（2026-11-29） ===== */
+.lvd { width: min(100%, 860px); margin: 10px auto 0; background: #FFFFFF; border-radius: 22px; padding: 20px 26px 18px; box-shadow: 0 6px 18px rgba(31,42,40,.07); text-align: left; display: flex; flex-direction: column; gap: 14px; animation: shRise .5s .2s ease-out both; }
+.lvd-hd { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.lvd-pow { font-size: 19px; font-weight: 800; padding: 4px 16px; border-radius: 999px; }
+.lvd-lv { font-size: 30px; font-weight: 800; color: #1F2A28; }
+.lvd-h { font-size: 22px; font-weight: 700; color: #1F2A28; }
+.lvd-chg { margin-left: auto; font-size: 19px; font-weight: 800; padding: 4px 16px; border-radius: 999px; background: #F1EEE6; color: #3F4A47; }
+.lvd-chg.up { background: #E3F2EE; color: #0B6B55; }
+.lvd-st { display: flex; align-items: flex-end; gap: 8px; height: 150px; padding: 30px 4px 0; }
+.lvd-st > div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; position: relative; }
+.lvd-st i { display: block; width: 100%; border-radius: 8px 8px 4px 4px; background: #EEEAE0; }
+.lvd-st .on i { background: var(--c, #11866D); opacity: .55; }
+.lvd-st .cur i { opacity: 1; box-shadow: 0 0 0 3px #F2B84B; }
+.lvd-st .nx i { background: repeating-linear-gradient(45deg, #FFF4C7, #FFF4C7 6px, #F8E7A6 6px, #F8E7A6 12px); }
+.lvd-st b { font-size: 15px; color: #5A6360; margin-top: 4px; }
+.lvd-st em { position: absolute; font-style: normal; font-size: 14px; font-weight: 800; white-space: nowrap; padding: 1px 8px; border-radius: 999px; }
+.lvd-st em.pv { background: #F1EEE6; color: #5A6360; }
+.lvd-st em.now { background: #F2B84B; color: #1F2A28; }
+.lvd-st em.goal { background: #FFF4C7; color: #7A5A0E; }
+.lvd-rows { display: flex; flex-direction: column; gap: 10px; }
+.lvd-r { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 14px; align-items: baseline; padding-top: 10px; border-top: 1px solid #EEEAE0; }
+.lvd-r:first-child { border-top: 0; padding-top: 0; }
+.lvd-k { font-size: 17px; font-weight: 800; color: #5A6360; }
+.lvd-r p { margin: 0; font-size: 21px; line-height: 1.6; color: #1F2A28; }
+.lvd-r.now .lvd-k { color: #0B6B55; }
+.lvd-r.now p { font-weight: 700; }
+.lvd-r small { display: block; font-size: 18px; color: #3F4A47; font-weight: 400; }
+.lvd-hdg { font-size: 22px; font-weight: 700; color: #1F2A28; display: flex; align-items: center; gap: 12px; }
+.lvd-hdg .gimg { width: 44px; height: 44px; }
+/* 種目の結果：これまでの3つの札と、種目ごとの段のグラフ・「〜まで上がりました」の札は、上の1枚とかぶるので出さない */
+#kiki-body .lvd ~ .kk-stairs, #kiki-body .lvd ~ .kiki-pill { display: none !important; }
+/* 力だめしの結果：レーダーチャート→力ごとの状態（スクロールで読む） */
+.cr { width: min(100%, 980px); margin: 0 auto; display: flex; flex-direction: column; gap: 18px; padding-bottom: 40px; }
+.cr-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: center; background: #FFFFFF; border-radius: 24px; padding: 18px 24px; box-shadow: 0 6px 18px rgba(31,42,40,.07); }
+.cr-top svg { width: 100%; height: auto; }
+.cr-leg { display: flex; gap: 18px; font-size: 16px; color: #3F4A47; justify-content: center; }
+.cr-leg i { display: inline-block; width: 22px; height: 10px; border-radius: 3px; vertical-align: 1px; margin-right: 6px; }
+.cr-sum { display: flex; flex-direction: column; gap: 14px; }
+.cr-sum h3 { margin: 0; font-size: 22px; color: #1F2A28; }
+.cr-sum p { margin: 0; font-size: 19px; line-height: 1.6; color: #1F2A28; }
+.cr-sum p b { color: #0B4F42; }
+.cr-h2 { font-size: 22px; font-weight: 800; color: #1F2A28; margin: 6px 4px -4px; }
+.cr-cards { display: flex; flex-direction: column; gap: 12px; }
+.cr-c { background: #FFFFFF; border-radius: 20px; padding: 16px 22px; box-shadow: 0 4px 14px rgba(31,42,40,.06); display: flex; flex-direction: column; gap: 10px; }
+.cr-c .lvd-hd { gap: 12px; }
+.cr-bar { display: flex; gap: 4px; }
+.cr-bar span { flex: 1; height: 12px; border-radius: 4px; background: #EEEAE0; }
+.cr-bar span.on { background: var(--c); }
+.cr-bar span.pv { box-shadow: inset 0 0 0 2px #8B857A; }
+.cr-foot { text-align: center; font-size: 18px; color: #3F4A47; }
+.cr-go { display: flex; justify-content: center; }
 </style>
 </head>
 <body>
@@ -2562,7 +2613,7 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v1.84（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v1.85（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -22788,6 +22839,130 @@ function shSync() {
     rt: { n: '丸が表示されたら押す', d: '丸が表示されたら、すぐに押します。表示される前には押さないでください。', lines: ['画面を見ていてください。緑の丸が表示されたら、すぐに押します。', '丸が表示される前に押したときは、その回をやり直します。'], m2: '押すまでの時間でレベルが決まります' }
   };
   try { DRL.forEach(function (x) { var o = D[x.id]; if (!o) return; if (o.n) x.n = o.n; if (o.d) x.d = o.d; if (o.lines) x.lines = o.lines; if (o.m2 && x.meta) x.meta[1] = o.m2; }); } catch (e) {}
+})();
+</script>
+<script>
+/* ===== v1.85 結果の画面：重ねて言わない（今日のレベル・前回との比べ・みんなの紅葉の札をやめる）＝1枚で「これまで→今→次」 ===== */
+(function () {
+  function bOf(g) { var d = brainOf(g), b = null; BRAIN.forEach(function (y) { if (y.d === d) b = y; }); return b; }
+  function lvOf(g, r, real) {
+    if (g === 'kioku') return real && real.v ? Math.round(real.v) : null;
+    if (r && r.dan) return Math.round(r.dan);
+    if (g === 'yomu' && real && real.v) { var i = YMF_CPM.indexOf(Math.round(real.v)); return i > 0 ? i : null; }
+    return real && real.v && real.v <= 10 ? Math.round(real.v) : null;
+  }
+  function prevLv(g, p) { if (p === null || p === undefined || isNaN(p)) return null; if (g === 'yomu' && p > 10) { var i = YMF_CPM.indexOf(Math.round(p)); return i > 0 ? i : null; } p = Math.round(p); return g === 'kioku' ? p : (p >= 1 && p <= 10 ? p : null); }
+  function unit(g, v) { return g === 'kioku' ? v + '個' : 'レベル' + v; }
+  function big(g, lv, pv, nx, col) {
+    var base = g === 'kioku' ? 2 : 0, h = '';
+    for (var i = 1; i <= 10; i++) { var v = i + base, cls = (v <= lv ? 'on' : '') + (v === lv ? ' cur' : '') + (nx && v === nx ? ' nx' : ''), tag = '';
+      if (v === lv) tag = '<em class="now" style="top:' + (-2) + 'px">今回</em>'; else if (pv && v === pv) tag = '<em class="pv" style="top:' + (-2) + 'px">前回</em>'; else if (nx && v === nx) tag = '<em class="goal" style="top:' + (-2) + 'px">次の目標</em>';
+      h += '<div class="' + cls + '">' + tag + '<i style="height:' + (14 + i * 9) + 'px"></i><b>' + v + '</b></div>'; }
+    return '<div class="lvd-st" style="--c:' + (col || '#11866D') + '">' + h + '</div>';
+  }
+  window.lvDetailHtml = function (g, lv, pv, withHd) {
+    var f = window.LVI && LVI[g]; if (!f || !lv) return '';
+    var x = f(lv); if (!x) return '';
+    var b = bOf(g), top = g === 'kioku' ? 12 : 10, nxv = lv < top ? lv + 1 : null, nx = nxv ? f(nxv) : null, px = pv ? f(pv) : null;
+    var chg = pv === null || pv === undefined ? ['初めての記録', ''] : (lv > pv ? ['前回より' + (lv - pv) + (g === 'kioku' ? '個' : 'つ') + '上がりました', 'up'] : (lv === pv ? ['前回と同じ', ''] : ['前回より少し下', '']));
+    var past = pv === null || pv === undefined ? '今回が初めての記録です。ここから少しずつ上を目指せます。'
+      : (lv > pv ? '前回は' + unit(g, pv) + (px ? '（' + px[0] + '）' : '') + 'でした。今回で' + (lv - pv) + (g === 'kioku' ? '個' : '段') + '上がりました。'
+      : (lv === pv ? '前回も' + unit(g, pv) + 'でした。同じ力を保てています。' : '前回は' + unit(g, pv) + 'でした。日によって調子の波があります。気にせず続けましょう。'));
+    var hd = withHd ? '<div class="lvd-hdg"><span class="gimg gi-' + g + '" aria-hidden="true"></span>今の種目：' + ntEsc((ACT[g] || {}).n || '') + '</div>' : '';
+    return '<div class="lvd">' + hd + '<div class="lvd-hd">' + (b ? '<span class="lvd-pow" style="background:' + b.chip + ';color:' + b.ink + ';">' + ntPower(b) + '</span>' : '') +
+      '<span class="lvd-lv">' + unit(g, lv) + '</span><span class="lvd-h">' + ntEsc(x[0]) + '</span><span class="lvd-chg ' + chg[1] + '">' + chg[0] + '</span></div>' +
+      big(g, lv, pv, nxv, b ? b.ink : null) +
+      '<div class="lvd-rows">' +
+      '<div class="lvd-r now"><span class="lvd-k">今の力</span><p>' + ntEsc(x[1]) + '</p></div>' +
+      '<div class="lvd-r"><span class="lvd-k">これまで</span><p>' + ntEsc(past) + '</p></div>' +
+      '<div class="lvd-r"><span class="lvd-k">次の目標</span><p>' + (nx ? '<b>' + unit(g, nxv) + '</b>　' + ntEsc(nx[0]) + '<small>' + ntEsc(nx[1]).replace(/ます$/, 'ようになります').replace(/れようになります$/, 'れるようになります').replace(/せようになります$/, 'せるようになります').replace(/りようになります$/, 'るようになります').replace(/べようになります$/, 'べるようになります') + '</small>' : 'いちばん上の段です。この力を保てるよう、続けていきましょう。') + '</p></div>' +
+      (b && window.POW_SCENE ? '<div class="lvd-r"><span class="lvd-k">ふだんの場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[b.d]) + '</p></div>' : '') +
+      '</div></div>';
+  };
+  /* 段の決まりがない種目（ふるさと・ことわざ・百人一首など）：正解の数と前回 */
+  function quizHtml(x, withHd) {
+    var g = x.game, r = x.r || {}, b = bOf(g), n = r.pts, pv = x.prev;
+    var u = g === 'kami' ? '組' : '問';
+    var now = n !== undefined && n !== null ? '今回は' + n + u + '正解でした。' : '最後までできました。';
+    var past = pv === null || pv === undefined || isNaN(pv) ? '今回が初めての記録です。' : '前回は' + Math.round(pv) + u + '正解でした。' + (n > pv ? '前回より増えました。' : (n === pv ? '前回と同じです。' : '日によって問題の難しさが違います。'));
+    var hd = withHd ? '<div class="lvd-hdg"><span class="gimg gi-' + g + '" aria-hidden="true"></span>今の種目：' + ntEsc((ACT[g] || {}).n || '') + '</div>' : '';
+    return '<div class="lvd">' + hd + '<div class="lvd-hd">' + (b ? '<span class="lvd-pow" style="background:' + b.chip + ';color:' + b.ink + ';">' + ntPower(b) + '</span>' : '') + '</div>' +
+      '<div class="lvd-rows"><div class="lvd-r now"><span class="lvd-k">今回</span><p>' + ntEsc(now) + '</p></div><div class="lvd-r"><span class="lvd-k">これまで</span><p>' + ntEsc(past) + '</p></div>' +
+      (b && window.POW_SCENE ? '<div class="lvd-r"><span class="lvd-k">ふだんの場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[b.d]) + '</p></div>' : '') + '</div></div>';
+  }
+  var _old = window.shResHtml;
+  window.shResHtml = function (x, withHd) {
+    try {
+      var g = x.game, lv = lvOf(g, x.r, x.real);
+      if (window.LVI && LVI[g] && lv) return lvDetailHtml(g, lv, prevLv(g, x.prev), withHd);
+      return quizHtml(x, withHd);
+    } catch (e) { return _old ? _old(x, withHd) : ''; }
+  };
+
+  var _inj = window.shResInject;
+  if (_inj) window.shResInject = function (scr, id) {
+    if (scr && scr.querySelector('.lvd')) return;
+    var v = _inj.apply(this, arguments);
+    try { var L = scr && scr.querySelector('.lvd'); if (L) [].slice.call(L.parentNode.children).forEach(function (e) { if (e !== L && /^\s*\d+\s*／\s*\d+\s*(問|組)/.test(e.textContent || '') && (e.textContent || '').length < 30) L.parentNode.insertBefore(e, L); }); } catch (e) {}
+    return v;
+  };
+  /* ===== 力だめしの結果＝レーダーチャートで全体→力ごとの状態（スクロールあり） ===== */
+  function radar(now, past, W) {
+    W = W || 420; var n = BRAIN.length, cx = W / 2, cy = W / 2, R = W * 0.32;
+    function pt(i, v) { var a = -Math.PI / 2 + 2 * Math.PI * i / n, r = R * v / 10; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+    function poly(vs) { return vs.map(function (v, i) { var p = pt(i, v); return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
+    var s = '';
+    [2, 4, 6, 8, 10].forEach(function (lv) { s += '<polygon points="' + poly(BRAIN.map(function () { return lv; })) + '" fill="none" stroke="#E3DFD2"></polygon>'; });
+    BRAIN.forEach(function (b, i) { var p = pt(i, 10); s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="#E3DFD2"></line>'; });
+    if (past) s += '<polygon points="' + poly(past) + '" fill="#8B857A" fill-opacity=".10" stroke="#8B857A" stroke-dasharray="5 4" stroke-width="2"></polygon>';
+    s += '<polygon points="' + poly(now) + '" fill="#11866D" fill-opacity=".22" stroke="#11866D" stroke-width="3"></polygon>';
+    BRAIN.forEach(function (b, i) { var p = pt(i, now[i]); s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="6" fill="' + b.ink + '"></circle>';
+      var q = pt(i, 12.6), an = Math.abs(q[0] - cx) < 20 ? 'middle' : (q[0] > cx ? 'start' : 'end');
+      s += '<text x="' + q[0].toFixed(1) + '" y="' + (q[1] + 7).toFixed(1) + '" text-anchor="' + an + '" font-size="19" font-weight="700" fill="#333A38">' + ntPower(b) + '</text>' +
+           '<text x="' + q[0].toFixed(1) + '" y="' + (q[1] + 30).toFixed(1) + '" text-anchor="' + an + '" font-size="18" font-weight="800" fill="' + b.ink + '">' + now[i] + '</text>'; });
+    return '<svg viewBox="-90 -20 ' + (W + 180) + ' ' + (W + 60) + '" role="img" aria-label="7つの力の全体の形">' + s + '</svg>';
+  }
+  var CHK_G = { kiku: 'kiki', yomu: 'yomu', oboeru: 'kioku', mitsukeru: 'tile', kazu: 'otsuri', handan: 'handan' };
+  function chkCard(d, v, p) {
+    var b = ntB(d), can = powCan(d, v), head = powHead(d, v), nx = v < 10 ? powCan(d, v + 1) : '', nh = v < 10 ? powHead(d, v + 1) : '';
+    var bar = ''; for (var i = 1; i <= 10; i++) bar += '<span class="' + (i <= v ? 'on' : '') + (p && i === p ? ' pv' : '') + '"></span>';
+    var chg = p ? (v > p ? ['初めより' + (v - p) + 'つ上がりました', 'up'] : (v === p ? ['初めと同じ', ''] : ['初めより少し下', ''])) : null;
+    return '<div class="cr-c"><div class="lvd-hd"><span class="lvd-pow" style="background:' + b.chip + ';color:' + b.ink + ';">' + ntPower(b) + '</span><span class="lvd-lv">レベル' + v + '</span>' + (head ? '<span class="lvd-h">' + ntEsc(head) + '</span>' : '') + (chg ? '<span class="lvd-chg ' + chg[1] + '">' + chg[0] + '</span>' : '') + '</div>' +
+      '<div class="cr-bar" style="--c:' + b.ink + '">' + bar + '</div>' +
+      '<div class="lvd-rows"><div class="lvd-r now"><span class="lvd-k">今の力</span><p>' + ntEsc(can) + '</p></div>' +
+      (nx ? '<div class="lvd-r"><span class="lvd-k">次の目標</span><p><b>レベル' + (v + 1) + '</b>' + (nh ? '　' + ntEsc(nh) : '') + '<small>' + ntEsc(nx) + '</small></p></div>' : '') +
+      '<div class="lvd-r"><span class="lvd-k">ふだんの場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[d]) + '</p></div></div></div>';
+  }
+  var _ce = chkEnd;
+  window.chkEnd = chkEnd = function () {
+    var res = chk && chk.res ? chk.res : null;
+    var before = sessM() ? chkData().first : (chkGuest && chkGuest.first);
+    var v = _ce.apply(this, arguments);
+    try {
+      if (!res) return v;
+      var base = before && before.on ? before : null;
+      var now = BRAIN.map(function (b) { return Math.max(0, Math.min(10, Math.round(res[b.d] || 0))); });
+      var past = base ? BRAIN.map(function (b) { return Math.round(base[b.d] || 0); }) : null;
+      var arr = BRAIN.map(function (b, i) { return { d: b.d, v: now[i] }; }).sort(function (a, c) { return c.v - a.v; });
+      var hi = arr.filter(function (x) { return x.v >= arr[0].v - 1 && x.v >= 4; }).slice(0, 2), lo = arr.slice().reverse().filter(function (x) { return hi.indexOf(x) < 0; }).slice(0, 1);
+      var up = base ? BRAIN.map(function (b, i) { return { d: b.d, u: now[i] - past[i] }; }).filter(function (x) { return x.u > 0; }).sort(function (a, c) { return c.u - a.u; }) : [];
+      var sum = '<div class="cr-sum"><h3>今回のまとめ</h3>' +
+        (hi.length ? '<p><b>得意な力</b>　' + hi.map(function (x) { return ntPower(ntB(x.d)); }).join('・') + '<br>' + ntEsc(powCan(hi[0].d, hi[0].v)) + '</p>' : '') +
+        (lo.length ? '<p><b>これから伸ばす力</b>　' + ntPower(ntB(lo[0].d)) + '<br>' + ntEsc(POW_SCENE[lo[0].d]) + '</p>' : '') +
+        (up.length ? '<p><b>初めから伸びた力</b>　' + up.slice(0, 2).map(function (x) { return ntPower(ntB(x.d)) + '（＋' + x.u + '）'; }).join('・') + '</p>' : '') +
+        '<div class="cr-leg"><span><i style="background:#11866D;opacity:.6"></i>今回</span>' + (base ? '<span><i style="background:#8B857A;opacity:.4"></i>初め（' + chkMD(base.on) + '）</span>' : '') + '</div></div>';
+      var cards = BRAIN.map(function (b, i) { return chkCard(b.d, now[i] || 1, past ? past[i] : null); }).join('');
+      document.getElementById('chk-body').innerHTML =
+        '<div class="cr"><div class="chk-hd"><b>力だめしの結果</b><span class="chk-sub">' + chkMD(todayStr()) + (base ? '　初め（' + chkMD(base.on) + '）と比べて' : '　初めての力だめし') + '</span></div>' +
+        '<div class="cr-top">' + radar(now, past) + sum + '</div>' +
+        (res.cpm ? '<div class="cr-foot">読む速さ：1分に' + res.cpm + '字' + (base && base.cpm ? '（初め ' + Math.round(base.cpm) + '字）' : '') + '</div>' : '') +
+        '<div class="cr-h2">力ごとの状態</div><div class="cr-cards">' + cards + '</div>' +
+        '<div class="cr-foot">比べるのは、以前の自分。次の力だめしは、ひと月後がおすすめです。' + (base ? '' : 'この結果から、種目の初めのレベルを決めます。') + (sessM() ? '' : '（会員証で始めると、記録が残ります）') + '</div>' +
+        '<div class="cr-go"><div class="btn btn-primary" style="margin:0;padding:15px 60px;font-size:24px;" onclick="chk=null;showNt()">今日の脳トレへ</div></div></div>';
+      window.scrollTo(0, 0);
+    } catch (e) {}
+    return v;
+  };
 })();
 </script>
 <div style="position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:9999;background:#FFE7A8;color:#6B4A00;font:700 13px/1.6 sans-serif;padding:2px 12px;border-radius:999px;pointer-events:none;">試験版・記録は保存しません</div>
