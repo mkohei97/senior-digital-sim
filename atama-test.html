@@ -2692,7 +2692,7 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v1.91（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v1.92（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -23428,6 +23428,22 @@ function shSync() {
       if (el) el.innerHTML = BRAIN.map(function (b) { var n = Math.max(1, Math.min(10, Math.round(res[b.d] || 0))); return powCardHtml(b.d, n, base ? Math.round(base[b.d] || 0) || null : null, '開始時', false); }).join(''); } } catch (e) {}
     return v;
   };
+})();
+</script>
+<script>
+/* ===== v1.92 力の概要説明を、題材の列挙ではなく力そのものの定義に（松田さん「限定しすぎている」2026-11-29・24c §1-3 機能の説明は全体を言う） ===== */
+(function () {
+  if (!window.POW_SCENE) return;
+  var T = {
+    kiku: '人の話や音声の案内を聞いて、内容と要点を正しくつかむ力です。',
+    yomu: '文章を読んで、書かれている内容と要点を正しくつかむ力です。',
+    oboeru: '見たり聞いたりしたことを、必要な間、正確に覚えておく力です。',
+    mitsukeru: '多くの情報の中から、必要なものに気づき、見つけ出す力です。',
+    kazu: '数や金額を、頭の中で素早く正確に計算する力です。',
+    kotoba: '覚えている言葉や名前を、手がかりから素早く思い出す力です。',
+    handan: '目の前の状況を見て、取るべき行動を素早く正しく決める力です。'
+  };
+  Object.keys(T).forEach(function (k) { POW_SCENE[k] = T[k]; });
 })();
 </script>
 <div style="position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:9999;background:#FFE7A8;color:#6B4A00;font:700 13px/1.6 sans-serif;padding:2px 12px;border-radius:999px;pointer-events:none;">試験版・記録は保存しません</div>
