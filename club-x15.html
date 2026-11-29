@@ -45,7 +45,7 @@ button{font-family:inherit;cursor:pointer}
 </main>
 <script>
 var SUPA_URL = 'https://kravngifhbxywmpoydur.supabase.co', SUPA_KEY = 'sb_publishable_kxqrgfxUIyZk-pQmU8Jpbw_r9lmxb1E';
-var PW = [['kiku','聞き取り力'],['yomu','読解力'],['oboeru','記憶力'],['mitsukeru','注意力'],['kazu','計算力'],['kotoba','想起力'],['handan','判断力']];
+var PW = [['kiku','聞き取る力'],['yomu','読み解く力'],['oboeru','記憶する力'],['mitsukeru','注意する力'],['kazu','計算する力'],['kotoba','思い出す力'],['handan','判断する力']];
 var GN = { kiki:'音読聞き取り', yomu:'文章読み取り', kioku:'順番記憶', cards:'絵合わせ', tile:'数字探し', otsuri:'お釣り暗算', kofun:'ふるさとクイズ', kotowaza:'ことわざクイズ', kami:'百人一首', handan:'とっさの判断', chk:'チェック' };
 var pass = '', power = 'oboeru', timer = null;
 function rpc(fn, args) { return fetch(SUPA_URL + '/rest/v1/rpc/' + fn, { method:'POST', headers:{'Content-Type':'application/json','apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY}, body:JSON.stringify(args||{}) }).then(function (r) { return r.json(); }); }

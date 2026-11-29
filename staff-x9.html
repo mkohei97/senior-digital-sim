@@ -240,7 +240,7 @@
       <div class="card lk">
         <div class="lk-head"><span class="chip c">接客</span><b>接客で使う道具</b><span class="hint">スタッフがお客さまの前で開くもの</span></div>
         <div class="lk-item"><div><b>受付・記録</b><small>受付・予約・進行中・お客さまの記録・ひかえ印刷（v3.0）。@cocosuma.jp でログイン</small></div><a class="btn small ghost" href="https://script.google.com/a/macros/cocosuma.jp/s/AKfycbwJdP6fZbUAtamQUjhKTSkWVkEUo6OGB34jk53EhoSMg2OyJ0KcwC86JiDl_W5sarALIg/exec" target="_blank" rel="noopener">開く</a></div>
-        <div class="lk-item"><div><b>サービスのご案内（タブレット）</b><small>メニューと各サービスの「含まれるもの／含まれないもの」。申込み前にお客さまと一緒に見る</small></div><a class="btn small ghost" href="https://mkohei97.github.io/senior-digital-sim/annai-x11.html" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>サービスのご案内（タブレット）</b><small>メニューと料金。申込み前にお客様と一緒に見る</small></div><a class="btn small ghost" href="https://mkohei97.github.io/senior-digital-sim/annai-x11.html" target="_blank" rel="noopener">開く</a></div>
         <div class="lk-item"><div><b>料金シミュレーション</b><small>プラン・買い方・総費用をならべる。印刷でお渡し1枚</small></div><a class="btn small ghost" href="https://mkohei97.github.io/senior-digital-sim/ryokin-sim-x7.html" target="_blank" rel="noopener">開く</a></div>
         <div class="lk-item"><div><b>みんなで脳活（教室の大画面）</b><small>クラブの最初の10分に、テレビに映して掛け合いで。今週の話題・ご当地クイズ・スタンプのQRも</small></div><a class="btn small ghost" href="https://mkohei97.github.io/senior-digital-sim/kyoshitsu-x12.html" target="_blank" rel="noopener">開く</a></div>
 <div class="lk-item"><div><b>脳活クラブの進行（講師の画面）</b><small>今週の力を選んでクラブを始める・各タブレットの進み具合を見る・終える</small></div><a class="btn small ghost" href="https://mkohei97.github.io/senior-digital-sim/club-x15.html" target="_blank" rel="noopener">開く</a></div>
@@ -2956,7 +2956,7 @@ function renderQrInto(boxId, id, name, token) {
 
 /* ---- 自習のようす(2026-09-25・patch13・19ya) ---- */
 /* v1.36(19ya v0.3§5c): 7分野＝動詞＋熟語 */
-var J_DOM = [['kiku', '聞き取り力', 'kiki', '音読聞き取り'], ['yomu', '読解力', 'yomu', '文章読み取り'], ['oboeru', '記憶力', 'kioku', '順番記憶'], ['mitsukeru', '注意力', 'tile', '数字探し'], ['kazu', '計算力', 'otsuri', 'お釣り暗算'], ['kotoba', '想起力', 'kotowaza', 'ことわざクイズ'], ['handan', '判断力', 'handan', 'とっさの判断']];
+var J_DOM = [['kiku', '聞き取る力', 'kiki', '音読聞き取り'], ['yomu', '読み解く力', 'yomu', '文章読み取り'], ['oboeru', '記憶する力', 'kioku', '順番記憶'], ['mitsukeru', '注意する力', 'tile', '数字探し'], ['kazu', '計算する力', 'otsuri', 'お釣り暗算'], ['kotoba', '思い出す力', 'kotowaza', 'ことわざクイズ'], ['handan', '判断する力', 'handan', 'とっさの判断']];
 var J_ACTS = [['', '(おすすめなし)'], ['kiki', '音読聞き取り'], ['yomu', '文章読み取り'], ['handan', 'とっさの判断'], ['kioku', '順番記憶'], ['cards', '絵合わせ'], ['tile', '数字探し'], ['otsuri', 'お釣り暗算'], ['kotowaza', 'ことわざクイズ'], ['kofun', 'ふるさとクイズ'], ['kami', '百人一首'], ['line', 'LINEの練習'], ['sagi', '怪しいメッセージを見分ける'], ['odai', 'お題カード']];
 function jDays(d) { if (!d) return 999; return Math.round((new Date(todayStr() + 'T00:00:00') - new Date(String(d).slice(0, 10) + 'T00:00:00')) / 86400000); }
 function loadJishu(id) {
