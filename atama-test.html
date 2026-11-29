@@ -1631,6 +1631,9 @@ body.sh-guest .sh-mem-only { display: none !important; }
 #ex-body .ex-lbl::after { content: 'やり方'; font-size: 22px; font-weight: 700; color: #3F4A47; letter-spacing: .12em; }
 #ex-body .ex-rule { display: none; }
 #ex-body .ex-tx { font-size: 30px !important; line-height: 1.75 !important; color: #1F2A28; }
+#ex-body .ex-tx, #hd-body .nt-lead { word-break: keep-all; overflow-wrap: break-word; line-break: strict; }
+@media (orientation: portrait) { #ex-body .ex-tx { font-size: 26px !important; } }
+@media (orientation: portrait) and (max-width: 800px) { #ex-body .ex-tx { font-size: 22px !important; } }
 #ex-body .ex-meta { margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px; }
 #ex-body .ex-meta span { padding: 8px 18px; border-radius: 12px; background: #F1EEE6; color: #1F2A28; font-size: 20px !important; margin: 0 !important; }
 #ex-body .ex-foot { grid-column: 2; grid-row: 2; margin: 0 !important; display: flex; justify-content: flex-start; }
@@ -2395,7 +2398,7 @@ body.club-on #scr-cat-asobi .pad { padding-top: 10px !important; }
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v1.75（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v1.76（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -3915,6 +3918,7 @@ function hdNext() {
   hd.timer = setTimeout(function () {
     if (!hd || hd.done) return;
     var d = document.getElementById('hd-dot'); if (d) d.className = 'hd-dot big on ' + hd.seq[hd.i];
+    var hm = document.getElementById('hd-msg'); if (hm) hm.textContent = '';
     hd.on = true; hd.t = performance.now();
     hd.timer = setTimeout(hdTimeout, HD_WIN);
   }, 500 + Math.random() * 800);
@@ -19588,9 +19592,9 @@ var HD_LV = [null, { w: 1400 }, { w: 1200 }, { w: 1050 }, { w: 950 }, { w: 850 }
   { w: 950, y: 1 }, { w: 850, y: 1 }, { w: 750, y: 1 }, { w: 800, y: 1, b: 1 }, { w: 680, y: 1, b: 1 }];
 var HD_BLOCK = 10, HD_BLOCKS = 3;
 function hdRule(c) {
-  if (c.b) return '丸は押す（緑も青も）。それ以外は、押さない。';
-  if (c.y) return '緑の丸は押す。赤い×と黄色の三角は、押さない。';
-  return '緑の丸が出たらすぐに押す。赤い×のときは、押さない。';
+  if (c.b) return '緑か青の丸が出たら、すぐに丸を押します。それ以外は、押さずに待ちます。';
+  if (c.y) return '緑の丸が出たら、すぐに丸を押します。赤い×と黄色の三角は、押さずに待ちます。';
+  return '緑の丸が出たら、すぐに丸を押します。赤い×のときは、押さずに待ちます。';
 }
 function hdDemo(c) {
   return '<div class="hd-demo"><span class="hd-dot g"></span>' + (c.b ? '<span class="hd-dot bl"></span>' : '') + '<span>押す</span>' +
@@ -19630,6 +19634,7 @@ hdNext = function () {
   hd.timer = setTimeout(function () {
     if (!hd || hd.done) return;
     var d = document.getElementById('hd-dot'); if (d) d.className = 'hd-dot big on ' + hd.seq[hd.i];
+    var hm = document.getElementById('hd-msg'); if (hm) hm.textContent = '';
     hd.on = true; hd.t = performance.now();
     hd.timer = setTimeout(hdTimeout, hd.win);
   }, 500 + Math.random() * 800);
@@ -19639,14 +19644,14 @@ hdTap = function (e) {
   if (!hd || hd.done || !hd.on) return;
   hd.on = false; clearTimeout(hd.timer); hd.tot++;
   if (hdGo(hd.seq[hd.i])) { hd.ok++; hd.rts.push((performance.now() - hd.t) / 1000); hdMsg('いいですね', true); }
-  else { hd.err++; hdMsg('これは押さずに待ちます', false); }
+  else { hd.err++; hdMsg((hd.seq[hd.i] === 'y' ? '黄色の三角' : '赤い×') + 'は、押さずに待ちます', false); }
   var d = document.getElementById('hd-dot'); if (d) d.className = 'hd-dot big';
   hd.timer = setTimeout(hdNext, 380);
 };
 hdTimeout = function () {
   if (!hd || hd.done) return;
   hd.on = false; hd.tot++;
-  if (hdGo(hd.seq[hd.i])) { hd.err++; hdMsg('丸は、すぐに押します', false); } else { hd.ok++; hdMsg('押さずに待てました', true); }
+  if (hdGo(hd.seq[hd.i])) { hd.err++; hdMsg((hd.seq[hd.i] === 'bl' ? '青い丸' : '緑の丸') + 'は、すぐに押します', false); } else { hd.ok++; hdMsg('押さずに待てました', true); }
   var d = document.getElementById('hd-dot'); if (d) d.className = 'hd-dot big';
   hd.timer = setTimeout(hdNext, 320);
 };
@@ -19656,9 +19661,9 @@ function hdBlockEnd() {
   if (hd.block < HD_BLOCKS && st !== 'top') {
     var c = HD_LV[s.lv];
     document.getElementById('hd-body').innerHTML =
-      '<div class="kiki-done" style="font-size:34px;">' + (ok ? (st === 'up' ? 'できました。次はレベル' + s.lv + 'です' : 'できました') : 'もう一度同じ組に挑戦しましょう') + '</div>' +
+      '<div class="kiki-done" style="font-size:34px;">' + (ok ? (st === 'up' ? 'できました。次はレベル' + s.lv + 'です。' : 'できました。') : 'もう一度、同じレベルで挑戦しましょう') + '</div>' +
       '<div class="nt-lead" style="font-size:24px;">' + hdRule(c).replace('。', '。<br>') + '</div>' + hdDemo(c) +
-      '<div class="btn btn-primary" style="margin:0;padding:15px 56px;font-size:26px;" onclick="hdStart()">次の組へ</div>';
+      '<div class="btn btn-primary" style="margin:0;padding:15px 56px;font-size:26px;" onclick="hdStart()">' + (ok ? '次の組へ' : 'もう一度') + '</div>';
   } else hdEnd();
 }
 hdEnd = function () {
@@ -19828,7 +19833,7 @@ var EXPLAIN = {
   cards: { lines: ['札を2枚ずつめくって、同じ絵柄をそろえます。', '絵柄と場所を覚えておくと、早くそろいます。'], meta: ['約2分・3回', '間違いが決まった回数までなら「できた」'], cd: true },
   kioku: { lines: ['4つの絵が順番に光ります。', '光った順に同じように押します。できるたびに1つ増えます。'], meta: ['約1〜2分', '2回間違えたら終了'], cd: true },
   otsuri: { lines: ['買い物の金額と、出したお金を見ます。', 'お釣りはいくらか、4つの中から選びます。'], meta: ['6問・約2分', '2問続けて正解でレベルが1つ上'], cd: false },
-  handan: { lines: ['丸が出たらすぐに押します。', 'それ以外（赤い×・黄色の三角）は、押さずに待ちます。'], meta: ['10回×3組・約1分', '1組で間違い1回までなら「できた」'], cd: true },
+  handan: { lines: ['緑の丸が出たら、すぐに丸を押します。', '赤い×のときは、押さずに待ちます。'], meta: ['10回×3組・約1分', '1組で間違い1回までなら「できた」'], cd: true },
   yomu: { lines: ['文章を声に出さずに読みます。', '読み終えたら「読み終えた」を押し、中身について2問答えます。'], meta: ['3つの文章・約3分', '読んだ速さと、答えで記録します'], cd: false },
   kofun: { lines: ['大阪や藤井寺・羽曳野のことを3つの中から選びます。', '答えのあとにひとことの説明が表示されます。'], meta: ['5問・約2分'], cd: false },
   kotowaza: { lines: ['ことわざの【？】に入る言葉を選びます。', '後半は、意味からことわざを当てます。'], meta: ['5問・約2分'], cd: false },
@@ -19847,7 +19852,7 @@ function ntExplain(g, orig) {
   document.getElementById('ex-body').innerHTML =
     '<div class="ex-hd">' + ntIco(g, a) + '<b>' + a.n + '</b>' + (t ? '<span class="ex-tag">' + t + '</span>' : '') + '</div>' +
     '<div class="panel ex-box"><div class="ex-lbl">トレーニングの説明</div><div class="ex-rule"></div>' +
-    '<div class="ex-tx">' + e.lines.map(ntEsc).join('<br>') + '</div>' +
+    '<div class="ex-tx">' + (g === 'handan' && typeof hdRule === 'function' && typeof HD_LV !== 'undefined' ? hdRule(HD_LV[lvStart('handan')] || HD_LV[1]).split('。').filter(Boolean).map(function (x) { return x + '。'; }) : e.lines).map(ntEsc).join('<br>') + '</div>' +
     '<div class="ex-meta">' + e.meta.map(function (m) { return '<span>' + ntEsc(m) + '</span>'; }).join('') + '</div></div>' +
     '<div class="ex-btns"><div class="btn btn-primary" style="margin:0;padding:18px 70px;font-size:28px;" id="ex-go">始める</div>' +
     (DEMO_GAMES.indexOf(g) >= 0 ? '<div class="btn btn-white" style="margin:0;padding:16px 40px;font-size:24px;" onclick="ntDemo(\'' + g + '\')">お手本を見る</div>' : '') + '</div>' +
