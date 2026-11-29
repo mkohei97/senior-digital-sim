@@ -2135,6 +2135,12 @@ body.in-course #sum-btns-mid { justify-content: flex-start !important; }
 .dm-ch .dm-tap, .dm-cell .dm-tap, .dm-card .dm-tap, .dm-btn .dm-tap { left: 74% !important; top: 60% !important; }
 @keyframes dmPress { 0% { transform: translate(14px, 22px); opacity: 0; } 25% { transform: translate(0, 0); opacity: 1; } 40% { transform: translate(0, 0) scale(.9); } 55% { transform: translate(0, 0) scale(1); } 85% { transform: translate(0, 0); opacity: 1; } 100% { transform: translate(6px, 10px); opacity: 0; } }
 @keyframes dmRipple { 0%, 30% { transform: scale(.3); opacity: 0; } 40% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+
+/* ===== v1.81 お手本：説明の文を読み切れる大きさ・いま何番目かの印 ===== */
+#dm-cap { font-size: 26px !important; min-height: 76px !important; line-height: 1.45; text-align: center; max-width: 620px; white-space: pre-line; display: flex; align-items: center; justify-content: center; }
+#dm-step { display: flex; gap: 8px; justify-content: center; min-height: 10px; }
+#dm-step i { width: 26px; height: 8px; border-radius: 999px; background: #E3E0D6; display: inline-block; }
+#dm-step i.on { background: #11866D; }
 </style>
 </head>
 <body>
@@ -2471,7 +2477,7 @@ body.in-course #sum-btns-mid { justify-content: flex-start !important; }
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v1.80（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v1.81（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -2549,8 +2555,8 @@ body.in-course #sum-btns-mid { justify-content: flex-start !important; }
 <div class="screen nt-wide" id="scr-explain"><div class="pad"><div id="ex-body"></div></div></div>
 <div class="screen nt-wide" id="scr-rest"><div class="pad"><div id="rest-body"></div></div></div>
 <div id="nt-cd"></div>
-<div id="nt-demo" onclick="if(event.target===this)ntDemoClose()"><div class="dm-in"><b id="dm-title">お手本</b><div id="dm-stage"></div><div id="dm-cap"></div>
-  <div style="display:flex;gap:16px;"><div class="btn btn-white" style="margin:0;padding:12px 34px;font-size:22px;" onclick="ntDemoClose()">閉じる</div></div></div></div>
+<div id="nt-demo" onclick="if(event.target===this)ntDemoClose()"><div class="dm-in"><b id="dm-title">お手本</b><div id="dm-stage"></div><div id="dm-step"></div><div id="dm-cap"></div>
+  <div style="display:flex;gap:16px;"><div class="btn btn-white" id="dm-again" style="margin:0;padding:12px 34px;font-size:22px;display:none;" onclick="ntDemoAgain()">もう一度見る</div><div class="btn btn-white" style="margin:0;padding:12px 34px;font-size:22px;" onclick="ntDemoClose()">閉じる</div></div></div></div>
 
 <!-- v1.45 準備運動 -->
 <div class="screen nt-wide" id="scr-drill"><div class="pad">
@@ -22348,6 +22354,99 @@ function shSync() {
   if (typeof applySummaryMode === 'function') { var _a = applySummaryMode; applySummaryMode = function () { var v = _a.apply(this, arguments); later(); return v; }; }
   window.addEventListener('resize', later);
   window.addEventListener('orientationchange', function () { setTimeout(dodge, 500); });
+})();
+</script>
+<script>
+/* ===== v1.81 種目の説明文（やり方）を平明に＝24c（表示される・3行以内・読点は必要な所だけ）／お手本はゆっくり1回 ===== */
+(function () {
+  function set(g, lines, meta) { if (EXPLAIN[g]) { EXPLAIN[g].lines = lines; if (meta) EXPLAIN[g].meta = meta; } }
+  set('tile', ['数字を1から順に探して押します。', 'レベルが上がると数字が増えます。最後は数字とひらがなを交互に押します。'], ['3回・約1分', '間違いが1回までなら「できた」']);
+  set('cards', ['裏返しのカードを2枚ずつめくって、同じ絵の組を探します。', '違う絵のときは裏に戻ります。どこに何があったかを覚えておくと、早くそろいます。'], ['3回・約2分', '決まった回数までの間違いなら「できた」']);
+  set('kioku', ['4つの絵が1つずつ順番に光ります。', '光り終わったら、光った順に同じ絵を押します。正解すると、光る数が1つ増えます。'], ['約1〜2分', '2回間違えると終了']);
+  set('otsuri', ['買い物の金額と、支払ったお金が表示されます。', 'お釣りがいくらになるかを考えて、4つの中から選びます。'], ['6問・約2分', '2問続けて正解でレベルが上がります']);
+  set('yomu', ['文章に、決まった速さで順番に色が付いていきます。', '色の付いたところを目で追って読み、最後に内容についての問題に2問答えます。'], ['3つの文章・約3分', '2問とも正解でレベルが上がり、速くなります']);
+  set('kofun', ['大阪や藤井寺・羽曳野にまつわる問題です。', '3つの答えから1つを選びます。答えのあとに短い説明が表示されます。']);
+  set('kotowaza', ['ことわざの【？】に入る言葉を、3つの中から選びます。', '後半は意味を読んで、合うことわざを選びます。']);
+  set('kami', ['左に上の句、右に下の句が並んでいます。', '上の句を押してから、続きになる下の句を押して組にします。']);
+  set('janken', ['相手が手を出したあと、「勝ってください」「負けてください」「あいこにしてください」のどれかが表示されます。', 'そのとおりになる手を、グー・チョキ・パーから選んで押します。'], ['10回×3組・約2分', '1組で9回できるとレベルが上がります']);
+  set('handan', null, ['10回×3組・約1分', '1組で間違いが1回までなら「できた」']);
+  window.hdRule = hdRule = function (c) {
+    if (c.b) return '緑か青の丸が表示されたら、すぐに丸を押します。それ以外のときは押さずに待ちます。';
+    if (c.y) return '緑の丸が表示されたら、すぐに丸を押します。赤い×と黄色の三角のときは押さずに待ちます。';
+    return '緑の丸が表示されたら、すぐに丸を押します。赤い×のときは押さずに待ちます。';
+  };
+  try {
+    CHK_INFO.handan.t = '緑の丸が表示されたら、すぐに押します。赤い×のときは押さずに待ちます。';
+    CHK_INFO.yomu.t = 'いつもの速さで文章を読みます。読み終えたら「読み終えた」を押して、1問答えます。';
+    CHK_INFO.oboeru.t = '4つの絵が順番に光ります。光った順に同じ絵を押します。1回間違えると終了です。';
+    CHK_INFO.mitsukeru.t = '1から16まで、数字を小さい順に押します。';
+    CHK_INFO.kazu.t = 'お釣りがいくらになるかを選びます。問題は少しずつ難しくなります。';
+    CHK_INFO.kiku.t = '短い話を聞いて、内容について1問答えます。2回目は少し速くなります。';
+  } catch (e) {}
+
+  /* ---- お手本：1つの場面を2〜3秒ずつ・1回だけ。終わったら「もう一度見る」 ---- */
+  var lastG = '';
+  window.ntDemo = ntDemo = function (g) {
+    lastG = g;
+    var ov = document.getElementById('nt-demo'); ov.style.display = 'flex';
+    document.getElementById('dm-title').textContent = 'お手本　' + ACT[g].n;
+    var steps = DEMO[g](), st = document.getElementById('dm-stage'), cap = document.getElementById('dm-cap'), dots = document.getElementById('dm-step'), ag = document.getElementById('dm-again'), t = 300;
+    var keys = steps.map(function (x) { return !!x[1]; }), n = keys.filter(Boolean).length, k = 0;
+    ntDemoClear(); if (ag) ag.style.display = 'none';
+    steps.forEach(function (x) {
+      var no = x[1] ? ++k : k;
+      (function (x, at, no) { ntDemoT.push(setTimeout(function () { st.innerHTML = x[0]; if (x[1]) cap.textContent = x[1]; if (dots) dots.innerHTML = Array.apply(null, Array(n)).map(function (_, j) { return '<i class="' + (j < no ? 'on' : '') + '"></i>'; }).join(''); }, at)); })(x, t, no);
+      t += x[2] || 2600;
+    });
+    ntDemoT.push(setTimeout(function () { cap.textContent = 'お手本は以上です。'; if (ag) ag.style.display = ''; }, t));
+  };
+  window.ntDemoAgain = function () { if (lastG) ntDemo(lastG); };
+
+  var T = window.dmTap ? dmTap : function () { return '<span class="dm-tap"></span>'; };
+  DEMO.tile = function () {
+    var nums = [5, 2, 8, 1, 9, 4, 7, 3, 6];
+    function grid(done, tap) { return '<div class="dm-grid g3">' + nums.map(function (x) { return '<span class="dm-cell' + (x <= done ? ' ok' : '') + '">' + x + (x === tap ? T() : '') + '</span>'; }).join('') + '</div>'; }
+    return [[grid(0, 0), '数字が散らばって表示されます。\n1から順に探します', 3200], [grid(0, 1), '「1」を見つけたら押します', 2800], [grid(1, 2), '次は「2」を押します', 2600], [grid(2, 3), '次は「3」を押します', 2600], [grid(3, 0), '同じように、最後の数字まで続けます', 3000]];
+  };
+  DEMO.cards = function () {
+    var F = ['🍎', '🐟', '🍎', '🐟'];
+    function c(face, st, tap) { return '<span class="dm-card ' + st + '">' + (st === 'bk' ? '' : face) + (tap ? T() : '') + '</span>'; }
+    function row(st, tap) { return '<div class="dm-grid g4">' + F.map(function (f, i) { return c(f, st[i], tap === i); }).join('') + '</div>'; }
+    return [[row(['bk', 'bk', 'bk', 'bk']), '裏返しのカードが並んでいます', 2800], [row(['up', 'bk', 'bk', 'bk'], 0), '1枚目をめくります。りんごでした', 2800], [row(['up', 'up', 'bk', 'bk'], 1), '2枚目をめくります。\n魚なので、違う絵です', 3200],
+      [row(['bk', 'bk', 'bk', 'bk']), '違う絵のときは裏に戻ります。\nどこに何があったかを覚えておきます', 3600], [row(['up', 'bk', 'bk', 'bk'], 0), 'りんごの場所をめくります', 2600], [row(['up', 'bk', 'up', 'bk'], 2), 'もう1枚のりんごをめくります', 2600], [row(['ok', 'bk', 'ok', 'bk']), '同じ絵がそろいました', 2800]];
+  };
+  DEMO.kioku = function () {
+    var C = ['#F8D7DA', '#D6EAF8', '#FCF3CF', '#D5F5E3'];
+    function g(lit, tap) { return '<div class="dm-grid g2">' + C.map(function (c, i) { return '<span class="dm-tile' + (lit === i ? ' lit' : '') + '" style="background:' + c + ';">' + (tap === i ? T() : '') + '</span>'; }).join('') + '</div>'; }
+    return [[g(-1), '4つの絵が、\n1つずつ順番に光ります', 3000], [g(0), '1つ目が光りました', 2200], [g(-1), '', 500], [g(3), '2つ目が光りました', 2200], [g(-1), '光り終わったら、\n光った順に押します', 3000], [g(-1, 0), '1つ目に光った絵を押します', 2600], [g(-1, 3), '2つ目に光った絵を押します', 2600], [g(-1), '正解すると、\n光る数が1つ増えます', 3000]];
+  };
+  DEMO.otsuri = function () {
+    function s(pick) {
+      return '<div class="dm-ots"><div class="dm-buy">みかん 380円</div><div class="dm-pay">500円玉</div></div><div class="dm-grid g2c">' +
+        [120, 220, 130, 110].map(function (v) { return '<span class="dm-ch' + (pick && v === 120 ? ' ok' : '') + '">' + v + '円' + (pick && v === 120 ? T() : '') + '</span>'; }).join('') + '</div>';
+    }
+    return [[s(false), '380円のみかんを、\n500円玉で買いました', 3200], [s(false), 'お釣りは、500円から\n380円を引いた金額です', 3400], [s(true), '答えの「120円」を押します', 3000]];
+  };
+  DEMO.handan = function () {
+    function s(k, tap) { return '<div class="dm-stage">' + (k ? '<span class="hd-dot big on ' + k + '" style="width:120px;height:120px;"></span>' : '') + (tap ? T() : '') + '</div>'; }
+    return [[s(''), '画面の真ん中に、\n丸か×が表示されます', 3000], [s('g'), '緑の丸が表示されました', 2200], [s('g', 1), '緑の丸は、すぐに押します', 2800], [s(''), '', 900], [s('r'), '赤い×が表示されました', 2200], [s('r'), '赤い×のときは押さずに待ちます', 3000]];
+  };
+  DEMO.yomu = function () {
+    var c = ['回覧板で', 'お知らせします。', '今月の清掃は、', '第二日曜日の', '朝八時からです。'];
+    function s(k) { return '<div class="dm-read">' + c.map(function (x, i) { return '<span style="' + (i < k ? 'color:#9AA39F' : (i === k ? 'background:linear-gradient(transparent 55%,rgba(26,155,127,.3) 55%);font-weight:700' : 'color:rgba(31,42,40,.2)')) + '">' + x + '</span>'; }).join('') + '</div>'; }
+    return [[s(0), '文章に、\n順番に色が付いていきます', 2800], [s(1), '色の付いたところを、\n目で追って読みます', 2600], [s(2), '色は決まった速さで進みます', 2600], [s(3), '', 1800], [s(4), '', 1800], [s(5), '最後まで読み終えました', 2400],
+      ['<div class="dm-read">清掃はいつ？</div><div class="dm-grid g2c"><span class="dm-ch">第1日曜日の朝8時</span><span class="dm-ch">第2日曜日の朝8時</span></div>', '読み終えたら、\n内容についての問題に答えます', 3200],
+      ['<div class="dm-read">清掃はいつ？</div><div class="dm-grid g2c"><span class="dm-ch">第1日曜日の朝8時</span><span class="dm-ch ok">第2日曜日の朝8時' + T() + '</span></div>', '正しい答えを押します', 3000]];
+  };
+  if (DEMO.janken && window.JK_HAND && window.JK_ORD) DEMO.janken = function () {
+    function s(cpu, ord, pick) {
+      return '<div class="dm-read" style="font-weight:700;color:' + JK_ORD[ord].col + '">' + JK_ORD[ord].cmd + '</div><div style="font-size:64px;line-height:1">' + JK_HAND[cpu].e + '</div>' +
+        '<div class="dm-grid g3">' + ['g', 'c', 'p'].map(function (h) { return '<span class="dm-ch' + (h === pick ? ' ok' : '') + '" style="height:70px;font-size:36px;position:relative">' + JK_HAND[h].e + (h === pick ? T() : '') + '</span>'; }).join('') + '</div>';
+    }
+    return [[s('g', 'win', null), '相手はグーを出しました。\n「勝ってください」と表示されています', 3600], [s('g', 'win', 'p'), 'グーに勝つのはパーです。\nパーを押します', 3200],
+      [s('c', 'draw', null), '相手はチョキを出しました。\n「あいこにしてください」と表示されています', 3600], [s('c', 'draw', 'c'), 'あいこにするには、\n同じチョキを押します', 3200],
+      [s('p', 'lose', null), '相手はパーを出しました。\n「負けてください」と表示されています', 3600], [s('p', 'lose', 'g'), 'パーに負けるのはグーです。\nグーを押します', 3200]];
+  };
 })();
 </script>
 <div style="position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:9999;background:#FFE7A8;color:#6B4A00;font:700 13px/1.6 sans-serif;padding:2px 12px;border-radius:999px;pointer-events:none;">試験版・記録は保存しません</div>
