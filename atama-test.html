@@ -2257,7 +2257,7 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
 .lvd-hdg .gimg { width: 44px; height: 44px; }
 /* 種目の結果：これまでの3つの札と、種目ごとの段のグラフ・「〜まで上がりました」の札は、上の1枚とかぶるので出さない */
 #kiki-body .lvd ~ .kk-stairs, #kiki-body .lvd ~ .kiki-pill { display: none !important; }
-/* 力だめしの結果：レーダーチャート→力ごとの状態（スクロールで読む） */
+/* 力だめしの結果：レーダーチャート→力ごとの詳細（スクロールで読む） */
 .cr { width: min(100%, 980px); margin: 0 auto; display: flex; flex-direction: column; gap: 18px; padding-bottom: 40px; }
 .cr-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; align-items: center; background: #FFFFFF; border-radius: 24px; padding: 18px 24px; box-shadow: 0 6px 18px rgba(31,42,40,.07); }
 .cr-top svg { width: 100%; height: auto; }
@@ -2277,7 +2277,7 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
 .cr-bar span.pv { box-shadow: inset 0 0 0 2px #8B857A; }
 .cr-foot { text-align: center; font-size: 18px; color: #3F4A47; }
 .cr-go { display: flex; justify-content: center; }
-/* ===== v1.86 ふりかえり・私の記録・7つの力も「レーダーチャート→力ごとの状態」に（2026-11-29） ===== */
+/* ===== v1.86 ふりかえり・私の記録・7つの力も「レーダーチャート→力ごとの詳細」に（2026-11-29） ===== */
 .pw-wrap { width: min(100%, 980px); margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
 .pw-c .pw-go { align-self: flex-end; margin-top: -4px; }
 .pw-c.none { opacity: .85; }
@@ -2301,6 +2301,10 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
 #ksh-choices .q-choice.dim { opacity: .45; }
 .gi-kashira { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='8' width='52' height='40' rx='12' fill='%23E3F2E6' stroke='%232E7D4F' stroke-width='3'/%3E%3Cpath d='M22 48 L20 58 L32 48' fill='%23E3F2E6' stroke='%232E7D4F' stroke-width='3' stroke-linejoin='round'/%3E%3Ctext x='32' y='37' text-anchor='middle' font-size='24' font-weight='800' fill='%232E7D4F' font-family='sans-serif'%3E%E3%81%BF%3C/text%3E%3C/svg%3E") !important; background-size: 80% !important; background-repeat: no-repeat !important; background-position: center !important; }
 /* ===== v1.88 表現ルールの点検（2026-11-29） ===== */
+/* ===== v1.89 欄の名前を書き言葉にしたので、名前の列を広げる（2026-11-29） ===== */
+.lvd-r { grid-template-columns: 168px minmax(0, 1fr) !important; }
+.lvd-k { font-size: 18px !important; white-space: nowrap; color: #3F4946 !important; }
+.lvd-r.now .lvd-k { color: #0B6B55 !important; }
 </style>
 </head>
 <body>
@@ -2637,7 +2641,7 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v1.88（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v1.89（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -3789,7 +3793,7 @@ function renderManabi() {
     wk += '</div>';
   }
   var recent = days.filter(function (k) { var d = new Date(k); return (today - d) / 86400000 < 28; }).length;
-  var html = '<div class="log-streak"><div class="tx"><b>続けている証</b><span>この4週間で <b>' + recent + '</b> 回</span></div><div class="wk">' + wk + '</div></div>';
+  var html = '<div class="log-streak"><div class="tx"><b>継続の記録</b><span>この4週間で <b>' + recent + '</b> 回</span></div><div class="wk">' + wk + '</div></div>';
   html += '<div class="sub-tabs three">' +
     '<div class="sub-tab' + (logCat === 'dan' ? ' on' : '') + '" onclick="showBrain()">脳トレ 7つの力</div>' +
     '<div class="sub-tab' + (logCat === 'nokatsu' ? ' on' : '') + '" onclick="setLogCat(\'nokatsu\')">脳トレ</div>' +
@@ -3984,7 +3988,7 @@ function buildMenu() {
     if (review) add(review, '講座の復習に');
     else {
       var low = doms.filter(function (x) { return !used[x.b.games[0]]; }).sort(function (a, b) { return (a.dan - b.dan) || (b.last - a.last); })[0];
-      if (low) add(low.b.games[(doy) % low.b.games.length], low.dan ? '「' + low.b.n + '」の伸ばしどころ' : '初めての「' + low.b.n + '」');
+      if (low) add(low.b.games[(doy) % low.b.games.length], low.dan ? '「' + low.b.n + '」の伸ばしどころ' : '初回の「' + low.b.n + '」');
     }
   }
   // 3) しめくくり＝スマホの練習でしばらくやっていないもの
@@ -4042,7 +4046,7 @@ function brainDanHtml() {
   }).join('');
   var sum = BRAIN.reduce(function (s, b) { var r = skillRow(b.d); return s + (r ? r.dan : 0); }, 0);
   return '<div class="dan-box"><div class="dan-hd">脳トレのレベル <span>' + BRAIN.length + 'つの力で 合計 ' + sum + '</span></div>' + rows +
-    '<div class="dan-note">薄い線＝始めたとき／濃い線＝今。レベルは下がりません。</div></div>';
+    '<div class="dan-note">薄い線＝開始時／濃い線＝現在。レベルは下がりません。</div></div>';
 }
 
 /* v1.36 文章読み取りの文章（黙読）。L=1短め・2ふつう・3長め。q=[問い,[正解,ほか,ほか]]。文章はすべてここスマのオリジナル */
@@ -4306,9 +4310,9 @@ function buildCourse() {
     var p = skillData.pick;
     if (p && !p.done && brainOf(p.game)) { add(brainOf(p.game), 'スタッフのおすすめ', p.game); aim = brainOf(p.game); }
     var low = doms.filter(function (x) { return !used[x.b.d]; }).sort(function (a, b) { return (a.dan - b.dan) || (b.last - a.last); })[0];
-    if (low && add(low.b.d, low.dan ? '伸ばしたい力' : '初めての力') && !aim) aim = low.b.d;
+    if (low && add(low.b.d, low.dan ? '伸ばしたい力' : '未実施の力') && !aim) aim = low.b.d;
     var stale = doms.filter(function (x) { return !used[x.b.d]; }).sort(function (a, b) { return b.last - a.last; })[0];
-    if (stale) add(stale.b.d, !stale.dan ? '初めての力' : '間があいた力');
+    if (stale) add(stale.b.d, !stale.dan ? '未実施の力' : 'しばらく未実施の力');
     var best = doms.filter(function (x) { return !used[x.b.d]; }).sort(function (a, b) { return b.dan - a.dan; })[0];
     if (best && items.length < 4) add(best.b.d, best.dan ? '締めくくりは得意な力で' : '締めくくり');
   }
@@ -4391,7 +4395,7 @@ function courseReview() {
   var rows = course.res.map(function (x) {
     var b = ntB(x.d), st = '前回なみ', col = '#8B857A';
     if (x.v === null || x.v === undefined) { st = ''; }
-    else if (x.prev === null || x.prev === undefined) { st = '初めての記録'; col = 'var(--accent-deep)'; }
+    else if (x.prev === null || x.prev === undefined) { st = '初回の記録'; col = 'var(--accent-deep)'; }
     else if ((x.hi && x.v > x.prev) || (!x.hi && x.v < x.prev)) { st = '伸びました'; col = 'var(--action)'; }
     return '<div class="rv-row">' + ntChip(b, 42, 24) + '<span class="rv-lb">' + ntLabelB(b, 21) + '</span><span class="rv-k">' + (NT_REAL_LABEL[x.g] || '') + '</span>' +
       '<span class="rv-v">' + ntEsc(x.txt || '—') + '</span><span class="rv-p">' + (x.prev !== null && x.prev !== undefined ? '前回 ' + ntEsc(ntFmt(x.g, x.prev)) : '') + '</span>' +
@@ -4449,10 +4453,10 @@ function showBrain() {
   }).join('');
   document.getElementById('br-body').innerHTML =
     '<div class="br-hd"><b>7つの力</b><span>力ごとの、今のレベル（1〜10）。レベルは下がりません</span></div>' +
-    '<div class="br-wrap"><div class="br-left"><div class="br-cap">全体の形</div>' + ntRadar(330) +
+    '<div class="br-wrap"><div class="br-left"><div class="br-cap">7つの力のバランス</div>' + ntRadar(330) +
     '<div class="br-leg"><span><i class="f"></i>初め</span><span><i class="n"></i>今</span></div>' +
     '<div class="br-sum">合計 <b>' + (sum ? 'レベル' + sum : 'これから') + '</b>' + (sum > sumF && sumF ? '　初めから <em>+' + (sum - sumF) + '</em>' : '') + '</div></div>' +
-    '<div class="br-right">' + rows + '<div class="br-note">力を押すと、その力の種目を選んで始められます。<span style="color:#C2410C;">●</span>＝始めたときのレベル</div></div></div>';
+    '<div class="br-right">' + rows + '<div class="br-note">力を押すと、その力の種目を選んで始められます。<span style="color:#C2410C;">●</span>＝開始時のレベル</div></div></div>';
   show('scr-brain');
 }
 function ntPick(d) {
@@ -5930,7 +5934,7 @@ function finishKioku() {
     var prev = prevRaw ? parseInt(prevRaw, 10) : null;
     storeSet('kokosuma_kioku_last', String(n));
     var pill = null;
-    if (prev === null) pill = '初めての記録です';
+    if (prev === null) pill = '初回の記録です';
     else if (n > prev) pill = '前回の自分より多く覚えられました';
     else if (n === prev) pill = '前回と同じ数を覚えられました';
     else pill = '前回は' + prev + '個。今日もよく挑戦しました';
@@ -19642,7 +19646,7 @@ function ntGuidePages() {
   var powers = BRAIN.map(function (b) {
     return '<div class="gd-pw">' + ntChip(b, 56, 32) + '<div class="gd-pwt">' + ntLabelB(b, 24) + '<span>' + NT_USE[b.d] + '</span></div></div>';
   }).join('');
-  var steps = [['1', '準備体操', '判断する力で頭と指を動かし始めます'], ['2', '伸ばしたい力', '今、レベルが一番低い力'], ['3', '間があいた力', '前回から、一番日がたっている力'], ['4', '得意な力', '最後は得意な力で気持ちよく締めくくります']]
+  var steps = [['1', '準備体操', '判断する力で頭と指を動かし始めます'], ['2', '伸ばしたい力', '今、レベルが一番低い力'], ['3', 'しばらく未実施の力', '前回から、一番日がたっている力'], ['4', '得意な力', '最後は得意な力で気持ちよく締めくくります']]
     .map(function (x) { return '<div class="gd-st"><span class="gd-n">' + x[0] + '</span><b>' + x[1] + '</b><span>' + x[2] + '</span></div>'; }).join('');
   var demo = '';
   for (var i = 1; i <= 10; i++) demo += '<i style="height:' + (10 + i * 7) + 'px;" class="' + (i <= 6 ? 'on' : '') + '"></i>';
@@ -20596,10 +20600,10 @@ function chkEnd() {
     return '<div class="chk-row"><span class="chk-lb">' + ntLabelB(b, 22) + '</span><span class="chk-bar"><i class="f" style="width:' + ((f || 0) * 10) + '%"></i><i class="n" style="width:' + (now * 10) + '%;background:' + b.ink + ';"></i></span>' +
       '<span class="chk-v">' + (f ? f + ' → ' : '') + '<b>' + now + '</b></span></div>';
   }).join('');
-  var cpmBox = res.cpm ? '<div class="panel chk-big"><div class="ex-lbl">読む速さ</div><b>1分に ' + res.cpm + '字</b>' + (base && base.cpm ? '<span>初め ' + Math.round(base.cpm) + '字' + (res.cpm >= base.cpm * 1.05 ? ' → <em>' + (Math.round(res.cpm / base.cpm * 10) / 10) + '倍</em>' : '') + '</span>' : '<span>初めての記録です</span>') + '</div>' : '';
+  var cpmBox = res.cpm ? '<div class="panel chk-big"><div class="ex-lbl">読む速さ</div><b>1分に ' + res.cpm + '字</b>' + (base && base.cpm ? '<span>初め ' + Math.round(base.cpm) + '字' + (res.cpm >= base.cpm * 1.05 ? ' → <em>' + (Math.round(res.cpm / base.cpm * 10) / 10) + '倍</em>' : '') + '</span>' : '<span>初回の記録です</span>') + '</div>' : '';
   var sumBox = '<div class="panel chk-big"><div class="ex-lbl">合計レベル</div><b>' + sum + '</b>' + (base ? '<span>初め ' + sumF + (sum > sumF ? ' → <em>+' + (sum - sumF) + '</em>' : '') + '</span>' : '<span>ここから始めます</span>') + '</div>';
   document.getElementById('chk-body').innerHTML =
-    '<div class="chk-hd"><b>力だめしの結果</b><span class="chk-sub">' + chkMD(todayStr()) + (base ? '　初め（' + chkMD(base.on) + '）と比べて' : '　初めての力だめし') + '</span></div>' +
+    '<div class="chk-hd"><b>力だめしの結果</b><span class="chk-sub">' + chkMD(todayStr()) + (base ? '　開始時（' + chkMD(base.on) + '）との比較' : '　初回の力だめし') + '</span></div>' +
     '<div class="chk-res"><div class="panel chk-rows">' + rows + '<div class="chk-note">' + (base ? '薄い帯＝初め　濃い帯＝今（レベル）' : 'この結果から、種目の初めのレベルを決めます') + '</div></div>' +
     '<div class="chk-side">' + cpmBox + sumBox + '<div class="btn btn-primary" style="margin:0;padding:15px 0;font-size:24px;" onclick="chk=null;showNt()">今日の脳トレへ</div></div></div>' +
     '<div class="chk-foot">比べるのは、以前の自分。次の力だめしは、ひと月後がおすすめです。' + (sessM() ? '' : '（会員証で始めると、記録が残ります）') + '</div>';
@@ -20716,7 +20720,7 @@ function drlFlashOk(ok, cb) {
 function drlEnd(lv, detail) {
   drlStop();
   var x = drl.x, a = ACT[x.g], was = drlSave(x.id, lv), idx = DRL.indexOf(x), nx = DRL[(idx + 1) % DRL.length];
-  var msg = !was ? '初めての記録です' : (lv > was ? 'これまでで一番のレベルです' : (lv === Math.round(was) ? 'これまでの一番と同じレベルです' : 'これまでの一番は レベル' + Math.round(was) + ' です'));
+  var msg = !was ? '初回の記録です' : (lv > was ? 'これまでで一番のレベルです' : (lv === Math.round(was) ? 'これまでの一番と同じレベルです' : 'これまでの一番は レベル' + Math.round(was) + ' です'));
   document.getElementById('drl-body').innerHTML =
     '<div class="chk-hd"><span class="drl-hd-ic" style="background:' + a.chip + ';color:' + a.ink + ';"><svg viewBox="0 0 24 24"><use href="#' + a.ic + '"></use></svg></span><b>' + ntEsc(x.n) + '　終了</b></div>' +
     '<div class="panel drl-res"><div class="ex-lbl">今回</div><b>レベル' + lv + '</b>' + (detail ? '<span class="drl-det">' + detail + '</span>' : '') + '<span class="drl-was">' + msg + '</span></div>' +
@@ -20982,7 +20986,7 @@ ntGuidePages = function () {
         '<div class="gd-3c">' +
           '<div class="gd-cd"><span class="gd-n">1</span><div class="gd-ck">短い時間で</div><b>約7分</b><span>「今日の脳トレ」は4つで約7分。短めなら2つで約3分。続けやすい長さです。途中でひと休みもできます。</span></div>' +
           '<div class="gd-cd"><span class="gd-n">2</span><div class="gd-ck">その日に合わせて選ぶ</div><div class="gd-cv">' + steps4 + '</div><span><b class="gd-in">おまかせ</b>　7つの力から、その日の4つを自動で選びます。<br><b class="gd-in">自分で</b>　やりたい種目を好きなだけ。</span></div>' +
-          '<div class="gd-cd"><span class="gd-n">3</span><div class="gd-ck">今の力が見える</div><div class="gd-bars sm">' + demo + '</div><span>力ごとにレベル1〜10。「7つの力」でいつでも見られます。ひと月ごとの「力だめし」で初めと今を比べます。</span></div>' +
+          '<div class="gd-cd"><span class="gd-n">3</span><div class="gd-ck">現在の到達度が分かる</div><div class="gd-bars sm">' + demo + '</div><span>力ごとにレベル1〜10。「7つの力」でいつでも見られます。ひと月ごとの「力だめし」で初めと今を比べます。</span></div>' +
         '</div>' +
         '<div class="gd-note">会員証で始めると、どのタブレットでも同じ記録が続きます。</div>' },
     { t: '7つの力は、暮らしのここで', b: '<div class="gd-sub">どの力も、普段の暮らしの中で使っています。</div><div class="gd-lfs">' + life + '</div>' }
@@ -21934,7 +21938,7 @@ function shSync() {
     var g = x.game, a = ACT[g] || { n: '' }, r = x.r || {}, real = x.real || {}, h = '';
     var lv = r.dan !== undefined && r.dan !== null ? ['今日のレベル', 'レベル' + r.dan] : (r.pts !== undefined ? ['今日の正解', r.pts + (g === 'kami' ? '組' : '問')] : ['今日の記録', real.txt || 'できました']);
     var cmp, up = false;
-    if (x.prev === null || x.prev === undefined || real.v === null || real.v === undefined) cmp = ['前回との比べ', '初めての記録', real.txt && lv[0] !== '今日の記録' ? real.txt : ''];
+    if (x.prev === null || x.prev === undefined || real.v === null || real.v === undefined) cmp = ['前回との比べ', '初回の記録', real.txt && lv[0] !== '今日の記録' ? real.txt : ''];
     else {
       var better = real.hi ? real.v > x.prev : real.v < x.prev, same = real.v === x.prev;
       up = better;
@@ -21955,7 +21959,7 @@ function shSync() {
     if (fin.parentNode.querySelector('.sh-res')) return;
     var w = document.createElement('div'); w.innerHTML = window.shResHtml(x, false);
     fin.parentNode.insertBefore(w.firstChild, fin.nextSibling);
-    Array.prototype.forEach.call(fin.parentNode.querySelectorAll('.msg, .pill, .kiki-pill'), function (m) { if (/紅葉|桜|青葉|椿|輪|初めての記録|前回/.test(m.textContent)) m.classList.add('sh-res-msg-off'); });
+    Array.prototype.forEach.call(fin.parentNode.querySelectorAll('.msg, .pill, .kiki-pill'), function (m) { if (/紅葉|桜|青葉|椿|輪|初回の記録|前回/.test(m.textContent)) m.classList.add('sh-res-msg-off'); });
   };
   /* ===== 第2段②：終わったときの手ごたえ ===== */
   var _gc = gameCompleted;
@@ -22099,8 +22103,8 @@ function shSync() {
       });
       var tiles = rows.map(function (x) {
         var sub = !x.dan ? '<span class="bt-sub">押すと始められます</span>'
-          : (x.up > 0 ? '<span class="bt-up">＋' + x.up + ' 伸びました</span><span class="bt-sub">始めたとき レベル' + x.first + '</span>'
-          : '<span class="bt-sub">始めたとき レベル' + x.first + '</span>');
+          : (x.up > 0 ? '<span class="bt-up">＋' + x.up + ' 伸びました</span><span class="bt-sub">開始時 レベル' + x.first + '</span>'
+          : '<span class="bt-sub">開始時 レベル' + x.first + '</span>');
         return '<button type="button" class="bt' + (x.dan ? '' : ' none') + '" onclick="ntPick(\'' + x.b.d + '\')" style="--ink:' + x.b.ink + ';--chip:' + x.b.chip + ';">' +
           '<span class="gimg gi-' + REP[x.b.d] + '" aria-hidden="true"></span>' +
           '<span class="bt-n">' + x.b.n + '</span>' +
@@ -22110,7 +22114,7 @@ function shSync() {
       var why = !rec.dan ? '未実施' : (rec.last >= 99 ? 'しばらく実施していません' : (rec.last === 0 ? '今日もやりました' : rec.last + '日前にやりました'));
       tiles += '<div class="bt rec"><span class="bt-cap">次のおすすめ</span><span class="gimg gi-' + REP[rec.b.d] + '" aria-hidden="true"></span><span class="bt-n">' + rec.b.n + '</span><span class="bt-sub">' + why + '</span>' +
         '<button type="button" class="sh-pbtn" onclick="ntPick(\'' + rec.b.d + '\')">始める</button></div>';
-      var lead = best ? '一番伸びたのは<b>「' + best.b.n + '」</b>です（始めたときから ＋' + best.up + '）'
+      var lead = best ? '一番伸びたのは<b>「' + best.b.n + '」</b>です（開始時から＋' + best.up + '）'
         : (rows.some(function (x) { return x.dan; }) ? '種目をするたびに、力ごとのレベルがここに残ります' : '種目をすると、力ごとのレベルがここに残ります');
       document.getElementById('br-body').innerHTML =
         '<div class="bt-hd"><p>' + lead + '</p><span>レベルは1〜10。一番良かった回が残り、下がりません</span></div><div class="bt-grid">' + tiles + '</div>';
@@ -22800,7 +22804,7 @@ function shSync() {
     var f = LVI[g]; if (!f || !lv) return ''; var x = f(lv); if (!x) return '';
     var d = brainOf(g), b = null; BRAIN.forEach(function (y) { if (y.d === d) b = y; });
     var top = g === 'kioku' ? 12 : 10, nx = lv < top ? f(lv + 1) : null, unit = g === 'kioku' ? lv + '個' : 'レベル' + lv;
-    var chg = pv === null || pv === undefined ? ['初めての記録', ''] : (lv > pv ? ['前回より' + (lv - pv) + 'つ上がりました', 'up'] : (lv === pv ? ['前回と同じ', ''] : ['今日は前回より少し下でした', '']));
+    var chg = pv === null || pv === undefined ? ['初回の記録', ''] : (lv > pv ? ['前回より' + (lv - pv) + '段階向上', 'up'] : (lv === pv ? ['前回と同じ', ''] : ['前回をやや下回りました', '']));
     return '<div class="lvc"><div class="lvc-hd">' + (b ? '<span class="lvc-pow" style="background:' + b.chip + ';color:' + b.ink + ';">' + ntPower(b) + '</span>' : '') +
       '<span class="lvc-lv">' + unit + '</span><span class="lvc-head">' + ntEsc(x[0]) + '</span><span class="lvc-chg ' + chg[1] + '">' + chg[0] + '</span></div>' +
       '<div class="lvc-main"><div class="lvc-can"><small>できること</small>' + ntEsc(x[1]) + '</div>' + (today ? '<div class="lvc-next"><small>今回</small>' + ntEsc(today) + '</div>' : '') +
@@ -22830,7 +22834,7 @@ function shSync() {
     try { var tiles = document.querySelectorAll('#br-body .bt:not(.rec)'); BRAIN.forEach(function (b, i) { var el = tiles[i]; if (!el || el.querySelector('.bt-can')) return; var r = skillRow(b.d), t = r && r.dan ? powHead(b.d, r.dan) : ''; if (t) el.insertAdjacentHTML('beforeend', '<span class="bt-can">' + ntEsc(t) + '</span>'); }); } catch (e) {}
     return v;
   };
-  /* ④ 力だめしの結果：力ごとの「できること」と、全体のまとめ（得意な力・これから伸ばす力） */
+  /* ④ 力だめしの結果：力ごとの「できること」と、全体のまとめ（得意な力・重点的に伸ばす力） */
   var _ce = chkEnd;
   window.chkEnd = chkEnd = function () {
     var res = chk && chk.res ? chk.res : null, v = _ce.apply(this, arguments);
@@ -22842,8 +22846,8 @@ function shSync() {
       var hi = arr.filter(function (x) { return x.v >= arr[0].v - 1 && x.v >= 4; }).slice(0, 2), lo = arr.slice().reverse().filter(function (x) { return hi.indexOf(x) < 0; }).slice(0, 1);
       var nm = function (x) { return ntPower(ntB(x.d)); };
       var side = document.querySelector('#chk-body .chk-side');
-      if (side && !side.querySelector('.chk-sum')) side.insertAdjacentHTML('afterbegin', '<div class="panel chk-big chk-sum"><div class="ex-lbl">今回のまとめ</div>' +
-        (hi.length ? '<p><b>得意な力</b>　' + hi.map(nm).join('・') + '</p>' : '') + (lo.length ? '<p><b>これから伸ばす力</b>　' + nm(lo[0]) + '<br><span style="color:#3F4A47;font-size:16px;">' + ntEsc(POW_SCENE[lo[0].d]) + '</span></p>' : '') + '</div>');
+      if (side && !side.querySelector('.chk-sum')) side.insertAdjacentHTML('afterbegin', '<div class="panel chk-big chk-sum"><div class="ex-lbl">今回の総評</div>' +
+        (hi.length ? '<p><b>得意な力</b>　' + hi.map(nm).join('・') + '</p>' : '') + (lo.length ? '<p><b>重点的に伸ばす力</b>　' + nm(lo[0]) + '<br><span style="color:#3F4A47;font-size:16px;">' + ntEsc(POW_SCENE[lo[0].d]) + '</span></p>' : '') + '</div>');
     } catch (e) {}
     return v;
   };
@@ -22888,31 +22892,31 @@ function shSync() {
     var f = window.LVI && LVI[g]; if (!f || !lv) return '';
     var x = f(lv); if (!x) return '';
     var b = bOf(g), top = g === 'kioku' ? 12 : 10, nxv = lv < top ? lv + 1 : null, nx = nxv ? f(nxv) : null, px = pv ? f(pv) : null;
-    var chg = pv === null || pv === undefined ? ['初めての記録', ''] : (lv > pv ? ['前回より' + (lv - pv) + (g === 'kioku' ? '個' : 'つ') + '上がりました', 'up'] : (lv === pv ? ['前回と同じ', ''] : ['前回より少し下', '']));
-    var past = pv === null || pv === undefined ? '今回が初めての記録です。ここから少しずつ上を目指せます。'
-      : (lv > pv ? '前回は' + unit(g, pv) + (px ? '（' + px[0] + '）' : '') + 'でした。今回で' + (lv - pv) + (g === 'kioku' ? '個' : '段') + '上がりました。'
-      : (lv === pv ? '前回も' + unit(g, pv) + 'でした。同じ力を保てています。' : '前回は' + unit(g, pv) + 'でした。日によって調子の波があります。気にせず続けましょう。'));
+    var chg = pv === null || pv === undefined ? ['初回の記録', ''] : (lv > pv ? ['前回より' + (lv - pv) + (g === 'kioku' ? '個増加' : '段階向上'), 'up'] : (lv === pv ? ['前回と同じ', ''] : ['前回をやや下回る', '']));
+    var past = pv === null || pv === undefined ? '今回が初回の記録です。'
+      : (lv > pv ? '前回は' + unit(g, pv) + (px ? '（' + px[0] + '）' : '') + 'でした。今回で' + (lv - pv) + (g === 'kioku' ? '個増えました。' : '段階向上しました。')
+      : (lv === pv ? '前回も' + unit(g, pv) + 'でした。同じ水準を維持しています。' : '前回は' + unit(g, pv) + 'でした。日によって調子の波があります。気にせず続けましょう。'));
     var hd = withHd ? '<div class="lvd-hdg"><span class="gimg gi-' + g + '" aria-hidden="true"></span>今の種目：' + ntEsc((ACT[g] || {}).n || '') + '</div>' : '';
     return '<div class="lvd">' + hd + '<div class="lvd-hd">' + (b ? '<span class="lvd-pow" style="background:' + b.chip + ';color:' + b.ink + ';">' + ntPower(b) + '</span>' : '') +
       '<span class="lvd-lv">' + unit(g, lv) + '</span><span class="lvd-h">' + ntEsc(x[0]) + '</span><span class="lvd-chg ' + chg[1] + '">' + chg[0] + '</span></div>' +
       big(g, lv, pv, nxv, b ? b.ink : null) +
       '<div class="lvd-rows">' +
-      '<div class="lvd-r now"><span class="lvd-k">今の力</span><p>' + ntEsc(x[1]) + '</p></div>' +
-      '<div class="lvd-r"><span class="lvd-k">これまで</span><p>' + ntEsc(past) + '</p></div>' +
+      '<div class="lvd-r now"><span class="lvd-k">現在の到達度</span><p>' + ntEsc(x[1]) + '</p></div>' +
+      '<div class="lvd-r"><span class="lvd-k">これまでの推移</span><p>' + ntEsc(past) + '</p></div>' +
       '<div class="lvd-r"><span class="lvd-k">次の目標</span><p>' + (nx ? '<b>' + unit(g, nxv) + '</b>　' + ntEsc(nx[0]) + '<small>' + ntEsc(nx[1]).replace(/ます$/, 'ようになります').replace(/れようになります$/, 'れるようになります').replace(/せようになります$/, 'せるようになります').replace(/りようになります$/, 'るようになります').replace(/べようになります$/, 'べるようになります') + '</small>' : '一番上の段です。この力を保てるよう、続けていきましょう。') + '</p></div>' +
-      (b && window.POW_SCENE ? '<div class="lvd-r"><span class="lvd-k">普段の場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[b.d]) + '</p></div>' : '') +
+      (b && window.POW_SCENE ? '<div class="lvd-r"><span class="lvd-k">日常で役立つ場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[b.d]) + '</p></div>' : '') +
       '</div></div>';
   };
   /* 段の決まりがない種目（ふるさと・ことわざ・百人一首など）：正解の数と前回 */
   function quizHtml(x, withHd) {
     var g = x.game, r = x.r || {}, b = bOf(g), n = r.pts, pv = x.prev;
     var u = g === 'kami' ? '組' : '問';
-    var now = n !== undefined && n !== null ? '今回は' + n + u + '正解でした。' : '最後までできました。';
-    var past = pv === null || pv === undefined || isNaN(pv) ? '今回が初めての記録です。' : '前回は' + Math.round(pv) + u + '正解でした。' + (n > pv ? '前回より増えました。' : (n === pv ? '前回と同じです。' : '日によって問題の難しさが違います。'));
+    var now = n !== undefined && n !== null ? '今回は' + n + u + '正解でした。' : '最後まで取り組みました。';
+    var past = pv === null || pv === undefined || isNaN(pv) ? '今回が初回の記録です。' : '前回は' + Math.round(pv) + u + '正解でした。' + (n > pv ? '前回より増えました。' : (n === pv ? '前回と同じです。' : '日によって問題の難しさが違います。'));
     var hd = withHd ? '<div class="lvd-hdg"><span class="gimg gi-' + g + '" aria-hidden="true"></span>今の種目：' + ntEsc((ACT[g] || {}).n || '') + '</div>' : '';
     return '<div class="lvd">' + hd + '<div class="lvd-hd">' + (b ? '<span class="lvd-pow" style="background:' + b.chip + ';color:' + b.ink + ';">' + ntPower(b) + '</span>' : '') + '</div>' +
-      '<div class="lvd-rows"><div class="lvd-r now"><span class="lvd-k">今回</span><p>' + ntEsc(now) + '</p></div><div class="lvd-r"><span class="lvd-k">これまで</span><p>' + ntEsc(past) + '</p></div>' +
-      (b && window.POW_SCENE ? '<div class="lvd-r"><span class="lvd-k">普段の場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[b.d]) + '</p></div>' : '') + '</div></div>';
+      '<div class="lvd-rows"><div class="lvd-r now"><span class="lvd-k">今回の結果</span><p>' + ntEsc(now) + '</p></div><div class="lvd-r"><span class="lvd-k">これまでの推移</span><p>' + ntEsc(past) + '</p></div>' +
+      (b && window.POW_SCENE ? '<div class="lvd-r"><span class="lvd-k">日常で役立つ場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[b.d]) + '</p></div>' : '') + '</div></div>';
   }
   var _old = window.shResHtml;
   window.shResHtml = function (x, withHd) {
@@ -22930,7 +22934,7 @@ function shSync() {
     try { var L = scr && scr.querySelector('.lvd'); if (L) [].slice.call(L.parentNode.children).forEach(function (e) { if (e !== L && /^\s*\d+\s*／\s*\d+\s*(問|組)/.test(e.textContent || '') && (e.textContent || '').length < 30) L.parentNode.insertBefore(e, L); }); } catch (e) {}
     return v;
   };
-  /* ===== 力だめしの結果＝レーダーチャートで全体→力ごとの状態（スクロールあり） ===== */
+  /* ===== 力だめしの結果＝レーダーチャートで全体→力ごとの詳細（スクロールあり） ===== */
   function radar(now, past, W) {
     W = W || 420; var n = BRAIN.length, cx = W / 2, cy = W / 2, R = W * 0.32;
     function pt(i, v) { var a = -Math.PI / 2 + 2 * Math.PI * i / n, r = R * v / 10; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
@@ -22950,12 +22954,12 @@ function shSync() {
   function chkCard(d, v, p) {
     var b = ntB(d), can = powCan(d, v), head = powHead(d, v), nx = v < 10 ? powCan(d, v + 1) : '', nh = v < 10 ? powHead(d, v + 1) : '';
     var bar = ''; for (var i = 1; i <= 10; i++) bar += '<span class="' + (i <= v ? 'on' : '') + (p && i === p ? ' pv' : '') + '"></span>';
-    var chg = p ? (v > p ? ['初めより' + (v - p) + 'つ上がりました', 'up'] : (v === p ? ['初めと同じ', ''] : ['初めより少し下', ''])) : null;
+    var chg = p ? (v > p ? ['開始時より' + (v - p) + '段階向上', 'up'] : (v === p ? ['開始時と同じ', ''] : ['開始時をやや下回る', ''])) : null;
     return '<div class="cr-c"><div class="lvd-hd"><span class="lvd-pow" style="background:' + b.chip + ';color:' + b.ink + ';">' + ntPower(b) + '</span><span class="lvd-lv">レベル' + v + '</span>' + (head ? '<span class="lvd-h">' + ntEsc(head) + '</span>' : '') + (chg ? '<span class="lvd-chg ' + chg[1] + '">' + chg[0] + '</span>' : '') + '</div>' +
       '<div class="cr-bar" style="--c:' + b.ink + '">' + bar + '</div>' +
-      '<div class="lvd-rows"><div class="lvd-r now"><span class="lvd-k">今の力</span><p>' + ntEsc(can) + '</p></div>' +
+      '<div class="lvd-rows"><div class="lvd-r now"><span class="lvd-k">現在の到達度</span><p>' + ntEsc(can) + '</p></div>' +
       (nx ? '<div class="lvd-r"><span class="lvd-k">次の目標</span><p><b>レベル' + (v + 1) + '</b>' + (nh ? '　' + ntEsc(nh) : '') + '<small>' + ntEsc(nx) + '</small></p></div>' : '') +
-      '<div class="lvd-r"><span class="lvd-k">普段の場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[d]) + '</p></div></div></div>';
+      '<div class="lvd-r"><span class="lvd-k">日常で役立つ場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[d]) + '</p></div></div></div>';
   }
   var _ce = chkEnd;
   window.chkEnd = chkEnd = function () {
@@ -22970,17 +22974,17 @@ function shSync() {
       var arr = BRAIN.map(function (b, i) { return { d: b.d, v: now[i] }; }).sort(function (a, c) { return c.v - a.v; });
       var hi = arr.filter(function (x) { return x.v >= arr[0].v - 1 && x.v >= 4; }).slice(0, 2), lo = arr.slice().reverse().filter(function (x) { return hi.indexOf(x) < 0; }).slice(0, 1);
       var up = base ? BRAIN.map(function (b, i) { return { d: b.d, u: now[i] - past[i] }; }).filter(function (x) { return x.u > 0; }).sort(function (a, c) { return c.u - a.u; }) : [];
-      var sum = '<div class="cr-sum"><h3>今回のまとめ</h3>' +
+      var sum = '<div class="cr-sum"><h3>今回の総評</h3>' +
         (hi.length ? '<p><b>得意な力</b>　' + hi.map(function (x) { return ntPower(ntB(x.d)); }).join('・') + '<br>' + ntEsc(powCan(hi[0].d, hi[0].v)) + '</p>' : '') +
-        (lo.length ? '<p><b>これから伸ばす力</b>　' + ntPower(ntB(lo[0].d)) + '<br>' + ntEsc(POW_SCENE[lo[0].d]) + '</p>' : '') +
-        (up.length ? '<p><b>初めから伸びた力</b>　' + up.slice(0, 2).map(function (x) { return ntPower(ntB(x.d)) + '（＋' + x.u + '）'; }).join('・') + '</p>' : '') +
+        (lo.length ? '<p><b>重点的に伸ばす力</b>　' + ntPower(ntB(lo[0].d)) + '<br>' + ntEsc(POW_SCENE[lo[0].d]) + '</p>' : '') +
+        (up.length ? '<p><b>開始時から向上した力</b>　' + up.slice(0, 2).map(function (x) { return ntPower(ntB(x.d)) + '（＋' + x.u + '）'; }).join('・') + '</p>' : '') +
         '<div class="cr-leg"><span><i style="background:#11866D;opacity:.6"></i>今回</span>' + (base ? '<span><i style="background:#8B857A;opacity:.4"></i>初め（' + chkMD(base.on) + '）</span>' : '') + '</div></div>';
       var cards = BRAIN.map(function (b, i) { return chkCard(b.d, now[i] || 1, past ? past[i] : null); }).join('');
       document.getElementById('chk-body').innerHTML =
-        '<div class="cr"><div class="chk-hd"><b>力だめしの結果</b><span class="chk-sub">' + chkMD(todayStr()) + (base ? '　初め（' + chkMD(base.on) + '）と比べて' : '　初めての力だめし') + '</span></div>' +
+        '<div class="cr"><div class="chk-hd"><b>力だめしの結果</b><span class="chk-sub">' + chkMD(todayStr()) + (base ? '　開始時（' + chkMD(base.on) + '）との比較' : '　初回の力だめし') + '</span></div>' +
         '<div class="cr-top">' + radar(now, past) + sum + '</div>' +
         (res.cpm ? '<div class="cr-foot">読む速さ：1分に' + res.cpm + '字' + (base && base.cpm ? '（初め ' + Math.round(base.cpm) + '字）' : '') + '</div>' : '') +
-        '<div class="cr-h2">力ごとの状態</div><div class="cr-cards">' + cards + '</div>' +
+        '<div class="cr-h2">力ごとの詳細</div><div class="cr-cards">' + cards + '</div>' +
         '<div class="cr-foot">比べるのは、以前の自分。次の力だめしは、ひと月後がおすすめです。' + (base ? '' : 'この結果から、種目の初めのレベルを決めます。') + (sessM() ? '' : '（会員証で始めると、記録が残ります）') + '</div>' +
         '<div class="cr-go"><div class="btn btn-primary" style="margin:0;padding:15px 60px;font-size:24px;" onclick="chk=null;showNt()">今日の脳トレへ</div></div></div>';
       window.scrollTo(0, 0);
@@ -22990,7 +22994,7 @@ function shSync() {
 })();
 </script>
 <script>
-/* ===== v1.86 ふりかえり・私の記録・7つの力＝レーダーチャートで全体→力ごとの状態（スクロール） ===== */
+/* ===== v1.86 ふりかえり・私の記録・7つの力＝レーダーチャートで全体→力ごとの詳細（スクロール） ===== */
 (function () {
   window.powRadar = function (now, past, nowLab, pastLab) {
     var W = 420, n = BRAIN.length, cx = W / 2, cy = W / 2, R = W * 0.32;
@@ -23005,35 +23009,35 @@ function shSync() {
       var q = pt(i, 12.6), an = Math.abs(q[0] - cx) < 20 ? 'middle' : (q[0] > cx ? 'start' : 'end');
       s += '<text x="' + q[0].toFixed(1) + '" y="' + (q[1] + 7).toFixed(1) + '" text-anchor="' + an + '" font-size="19" font-weight="700" fill="#333A38">' + ntPower(b) + '</text>' +
            '<text x="' + q[0].toFixed(1) + '" y="' + (q[1] + 30).toFixed(1) + '" text-anchor="' + an + '" font-size="18" font-weight="800" fill="' + (now[i] ? b.ink : '#8B857A') + '">' + (now[i] ? 'レベル' + now[i] : 'まだ') + '</text>'; });
-    var leg = '<div class="cr-leg"><span><i style="background:#11866D;opacity:.6"></i>' + (nowLab || '今') + '</span>' + (past && past.some(function (v) { return v > 0; }) ? '<span><i style="background:#8B857A;opacity:.4"></i>' + (pastLab || '始めたとき') + '</span>' : '') + '</div>';
+    var leg = '<div class="cr-leg"><span><i style="background:#11866D;opacity:.6"></i>' + (nowLab || '今') + '</span>' + (past && past.some(function (v) { return v > 0; }) ? '<span><i style="background:#8B857A;opacity:.4"></i>' + (pastLab || '開始時') + '</span>' : '') + '</div>';
     return '<div><svg viewBox="-90 -20 ' + (W + 180) + ' ' + (W + 60) + '" role="img" aria-label="7つの力の全体の形">' + s + '</svg>' + leg + '</div>';
   };
   /* 力ごとのカード（7つの力・私の記録）。p＝比べる前の値、pl＝その呼び名（始めたとき など） */
   window.powCardHtml = function (d, v, p, pl, go) {
     var b = ntB(d), btn = go ? '<div class="pw-go"><button type="button" class="sh-pbtn" onclick="ntPick(\'' + d + '\')">この力の種目を選ぶ</button></div>' : '';
-    if (!v) return '<div class="cr-c pw-c none"><div class="lvd-hd"><span class="lvd-pow" style="background:' + b.chip + ';color:' + b.ink + ';">' + ntPower(b) + '</span><span class="lvd-lv">まだ記録がありません</span></div>' +
-      '<div class="lvd-rows"><div class="lvd-r"><span class="lvd-k">普段の場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[d]) + '</p></div></div>' + btn + '</div>';
+    if (!v) return '<div class="cr-c pw-c none"><div class="lvd-hd"><span class="lvd-pow" style="background:' + b.chip + ';color:' + b.ink + ';">' + ntPower(b) + '</span><span class="lvd-lv">未実施</span></div>' +
+      '<div class="lvd-rows"><div class="lvd-r"><span class="lvd-k">日常で役立つ場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[d]) + '</p></div></div>' + btn + '</div>';
     var head = powHead(d, v), nx = v < 10 ? powCan(d, v + 1) : '', nh = v < 10 ? powHead(d, v + 1) : '';
     var bar = ''; for (var i = 1; i <= 10; i++) bar += '<span class="' + (i <= v ? 'on' : '') + (p && i === p && p !== v ? ' pv' : '') + '"></span>';
-    var chg = p ? (v > p ? [pl + 'より' + (v - p) + 'つ上がりました', 'up'] : (v === p ? [pl + 'と同じ', ''] : [pl + 'より少し下', ''])) : null;
-    var past = p ? (v > p ? pl + 'はレベル' + p + (powHead(d, p) ? '（' + powHead(d, p) + '）' : '') + 'でした。' + (v - p) + '段上がっています。' : (v === p ? pl + 'もレベル' + p + 'でした。' : pl + 'はレベル' + p + 'でした。')) : '';
+    var chg = p ? (v > p ? [pl + 'より' + (v - p) + '段階向上', 'up'] : (v === p ? [pl + 'と同じ', ''] : [pl + 'をやや下回る', ''])) : null;
+    var past = p ? (v > p ? pl + 'はレベル' + p + (powHead(d, p) ? '（' + powHead(d, p) + '）' : '') + 'でした。' + (v - p) + '段階向上しています。' : (v === p ? pl + 'もレベル' + p + 'でした。' : pl + 'はレベル' + p + 'でした。')) : '';
     return '<div class="cr-c pw-c"><div class="lvd-hd"><span class="lvd-pow" style="background:' + b.chip + ';color:' + b.ink + ';">' + ntPower(b) + '</span><span class="lvd-lv">レベル' + v + '</span>' + (head ? '<span class="lvd-h">' + ntEsc(head) + '</span>' : '') + (chg ? '<span class="lvd-chg ' + chg[1] + '">' + chg[0] + '</span>' : '') + '</div>' +
       '<div class="cr-bar" style="--c:' + b.ink + '">' + bar + '</div>' +
-      '<div class="lvd-rows"><div class="lvd-r now"><span class="lvd-k">今の力</span><p>' + ntEsc(powCan(d, v)) + '</p></div>' +
-      (past ? '<div class="lvd-r"><span class="lvd-k">これまで</span><p>' + ntEsc(past) + '</p></div>' : '') +
+      '<div class="lvd-rows"><div class="lvd-r now"><span class="lvd-k">現在の到達度</span><p>' + ntEsc(powCan(d, v)) + '</p></div>' +
+      (past ? '<div class="lvd-r"><span class="lvd-k">これまでの推移</span><p>' + ntEsc(past) + '</p></div>' : '') +
       (nx ? '<div class="lvd-r"><span class="lvd-k">次の目標</span><p><b>レベル' + (v + 1) + '</b>' + (nh ? '　' + ntEsc(nh) : '') + '<small>' + ntEsc(nx) + '</small></p></div>' : '<div class="lvd-r"><span class="lvd-k">次の目標</span><p>一番上の段です。この力を保てるよう、続けていきましょう。</p></div>') +
-      '<div class="lvd-r"><span class="lvd-k">普段の場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[d]) + '</p></div></div>' + btn + '</div>';
+      '<div class="lvd-r"><span class="lvd-k">日常で役立つ場面</span><p style="font-size:19px;">' + ntEsc(POW_SCENE[d]) + '</p></div></div>' + btn + '</div>';
   };
   function sumHtml(now, past, pl) {
     var arr = BRAIN.map(function (b, i) { return { d: b.d, v: now[i] }; }).filter(function (x) { return x.v; }).sort(function (a, c) { return c.v - a.v; });
-    if (!arr.length) return '<div class="cr-sum"><h3>全体の形</h3><p>種目をすると、力ごとのレベルがここに表示されます。</p></div>';
+    if (!arr.length) return '<div class="cr-sum"><h3>7つの力のバランス</h3><p>種目をすると、力ごとのレベルがここに表示されます。</p></div>';
     var hi = arr.filter(function (x) { return x.v >= arr[0].v - 1 && x.v >= 4; }).slice(0, 2), none = BRAIN.filter(function (b, i) { return !now[i]; });
     var lo = arr.slice().reverse().filter(function (x) { return hi.indexOf(x) < 0; }).slice(0, 1);
     var up = past ? BRAIN.map(function (b, i) { return { d: b.d, u: past[i] ? now[i] - past[i] : 0 }; }).filter(function (x) { return x.u > 0; }).sort(function (a, c) { return c.u - a.u; }) : [];
-    return '<div class="cr-sum"><h3>今の全体の形</h3>' +
+    return '<div class="cr-sum"><h3>現在のバランス</h3>' +
       (hi.length ? '<p><b>得意な力</b>　' + hi.map(function (x) { return ntPower(ntB(x.d)); }).join('・') + '</p>' : '') +
-      (up.length ? '<p><b>' + pl + 'から伸びた力</b>　' + up.slice(0, 2).map(function (x) { return ntPower(ntB(x.d)) + '（＋' + x.u + '）'; }).join('・') + '</p>' : '') +
-      (lo.length ? '<p><b>これから伸ばす力</b>　' + ntPower(ntB(lo[0].d)) + '<br><span style="font-size:17px;color:#3F4A47;">' + ntEsc(POW_SCENE[lo[0].d]) + '</span></p>' : '') +
+      (up.length ? '<p><b>' + pl + 'から向上した力</b>　' + up.slice(0, 2).map(function (x) { return ntPower(ntB(x.d)) + '（＋' + x.u + '）'; }).join('・') + '</p>' : '') +
+      (lo.length ? '<p><b>重点的に伸ばす力</b>　' + ntPower(ntB(lo[0].d)) + '<br><span style="font-size:17px;color:#3F4A47;">' + ntEsc(POW_SCENE[lo[0].d]) + '</span></p>' : '') +
       (none.length ? '<p><b>まだ記録のない力</b>　' + none.map(function (b) { return ntPower(b); }).join('・') + '</p>' : '') + '</div>';
   }
   function skillNow() { return BRAIN.map(function (b) { var r = skillRow(b.d); return r && r.dan ? Math.round(r.dan) : 0; }); }
@@ -23042,18 +23046,18 @@ function shSync() {
   /* ① 7つの力 */
   window.showBrain = showBrain = function () {
     var now = skillNow(), first = skillFirst();
-    var cards = BRAIN.map(function (b, i) { return powCardHtml(b.d, now[i], first[i] || null, '始めたとき', true); }).join('');
-    document.getElementById('br-body').innerHTML = '<div class="pw-wrap"><div class="bt-hd"><p>7つの力の今の状態</p><span>レベルは1〜10。一番良かった回が残り、下がりません</span></div>' +
-      '<div class="cr-top">' + powRadar(now, first, '今', '始めたとき') + sumHtml(now, first, '始めたとき') + '</div>' +
-      '<div class="pw-sec">力ごとの状態<small>押すと、その力の種目を選べます</small></div><div class="cr-cards">' + cards + '</div></div>';
+    var cards = BRAIN.map(function (b, i) { return powCardHtml(b.d, now[i], first[i] || null, '開始時', true); }).join('');
+    document.getElementById('br-body').innerHTML = '<div class="pw-wrap"><div class="bt-hd"><p>7つの力の現在の到達度</p><span>レベルは1〜10。一番良かった回が残り、下がりません</span></div>' +
+      '<div class="cr-top">' + powRadar(now, first, '現在', '開始時') + sumHtml(now, first, '開始時') + '</div>' +
+      '<div class="pw-sec">力ごとの詳細<small>押すと、その力の種目を選べます</small></div><div class="cr-cards">' + cards + '</div></div>';
     show('scr-brain'); window.scrollTo(0, 0);
   };
   /* ② 私の記録（種目ごとの記録のタブの上）＝同じ形 */
   window.brainDanHtml = brainDanHtml = function () {
     if (!sessM()) return '';
     var now = skillNow(), first = skillFirst();
-    return '<div class="pw-wrap manabi-pw"><div class="cr-top">' + powRadar(now, first, '今', '始めたとき') + sumHtml(now, first, '始めたとき') + '</div>' +
-      '<div class="pw-sec">力ごとの状態</div><div class="cr-cards">' + BRAIN.map(function (b, i) { return powCardHtml(b.d, now[i], first[i] || null, '始めたとき', false); }).join('') + '</div></div>';
+    return '<div class="pw-wrap manabi-pw"><div class="cr-top">' + powRadar(now, first, '現在', '開始時') + sumHtml(now, first, '開始時') + '</div>' +
+      '<div class="pw-sec">力ごとの詳細</div><div class="cr-cards">' + BRAIN.map(function (b, i) { return powCardHtml(b.d, now[i], first[i] || null, '開始時', false); }).join('') + '</div></div>';
   };
   /* ③ ふりかえり（今日の脳トレの終わり）＝全体の形（今日の前→今日）→今日した種目ごとの1枚 */
   function lvOfRes(x) {
@@ -23072,9 +23076,9 @@ function shSync() {
       (course.res || []).forEach(function (x) { var i = BRAIN.map(function (b) { return b.d; }).indexOf(x.d); var lv = lvOfRes(x); if (i >= 0 && lv && x.g !== 'kioku' && lv > now[i]) now[i] = lv; });
       var seen = {}, cards = (course.res || []).filter(function (x) { if (seen[x.g]) return false; seen[x.g] = 1; return true; }).map(function (x) {
         var lv = lvOfRes(x); var h = lv && window.LVI && LVI[x.g] ? lvDetailHtml(x.g, lv, pvOfRes(x), true) : '';
-        return h || ('<div class="lvd"><div class="lvd-hdg"><span class="gimg gi-' + x.g + '" aria-hidden="true"></span>今の種目：' + ntEsc((ACT[x.g] || {}).n || '') + '</div><div class="lvd-rows"><div class="lvd-r now"><span class="lvd-k">今回</span><p>' + ntEsc(x.txt || 'できました') + '</p></div></div></div>');
+        return h || ('<div class="lvd"><div class="lvd-hdg"><span class="gimg gi-' + x.g + '" aria-hidden="true"></span>今の種目：' + ntEsc((ACT[x.g] || {}).n || '') + '</div><div class="lvd-rows"><div class="lvd-r now"><span class="lvd-k">今回の結果</span><p>' + ntEsc(x.txt || 'できました') + '</p></div></div></div>');
       }).join('');
-      var wrap = '<div class="pw-wrap"><div class="cr-top">' + powRadar(now, before, '今日', '今日の前') + sumHtml(now, before, '今日の前') + '</div>' +
+      var wrap = '<div class="pw-wrap"><div class="cr-top">' + powRadar(now, before, '今日', '今日の開始前') + sumHtml(now, before, '今日の開始前') + '</div>' +
         (cards ? '<div class="pw-sec">今日した種目</div>' + cards : '<div class="nt-sub">まだ記録はありません</div>') + '</div>';
       body.innerHTML = (hd ? hd.outerHTML : '') + wrap + (btns ? btns.outerHTML : '');
       window.scrollTo(0, 0);
