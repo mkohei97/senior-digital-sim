@@ -2640,6 +2640,36 @@ body.rz-on #course-sheet .csh-in { animation: rzIn .4s 3.2s both; }
 #scr-rz .rz-bar .csh-in { animation: rzIn .4s 3.2s both; }
 body.rz-skip #scr-rz *, body.rz-skip #course-sheet .csh-in { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .rz-go *, #scr-rz .rz-bar .csh-in, body.rz-on #course-sheet .csh-in { animation: none !important; } }
+/* ===== v2.06 終わりの画面を2ページに＝①結果（クリア）②現在の到達度と次の目標（2026-11-30 松田さん「2メッセージになっていて無理がある。ページを分けたら」） ===== */
+.rz1 { background: var(--chip); padding: 40px 40px 44px; display: flex; flex-direction: column; align-items: center; text-align: center; min-height: 520px; justify-content: center; }
+.rz1 .rz-pw { font-size: 34px; justify-content: center; }
+.rz1 .rz-gm { justify-content: center; margin-top: 10px; font-size: 22px; }
+.rz1-res { margin-top: 34px; font-size: 64px; font-weight: 700; color: #12261F; line-height: 1.15; letter-spacing: .02em; }
+.rz1-pill { margin-top: 18px; } .rz1-pill .rz-pill { font-size: 20px; padding: 6px 18px; }
+.rz1-st { margin-top: 36px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.rz1-st div { background: #FFFFFF; border-radius: 16px; padding: 12px 22px; min-width: 200px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.rz1-st span { font-size: 18px; color: #3F4A47; }
+.rz1-st b { font-size: 34px; color: #12261F; font-variant-numeric: tabular-nums; } .rz1-st b small { font-size: 18px; font-weight: 400; color: #3F4A47; margin-left: 2px; }
+.rz2-hd { align-items: center; }
+.rz2-t { font-size: 22px; font-weight: 700; color: var(--c); text-align: right; line-height: 1.35; }
+.rz-nx { justify-content: center; gap: 22px; }
+.rz-dots { display: inline-flex; gap: 8px; } .rz-dots i { width: 12px; height: 12px; border-radius: 50%; background: #C9D3CF; } .rz-dots i.on { background: #11866D; }
+body.rz-on.rz-s1 #course-sheet { display: none !important; }
+/* ①の出る順 */
+.rz-p1.rz-go .rz-pw { animation: rzIn .45s .05s both; }
+.rz-p1.rz-go .rz-gm { animation: rzIn .45s .35s both; }
+.rz-p1.rz-go .rz1-res { animation: rzPop .6s .75s both; }
+.rz-p1.rz-go .rz1-pill { animation: rzIn .4s 1.25s both; }
+.rz-p1.rz-go .rz1-st { animation: rzIn .45s 1.55s both; }
+#scr-rz .rz-bar .rz-nx { animation: rzIn .4s 1.9s both; }
+/* ②の出る順（ページを開いてから） */
+.rz-p2.rz-go .rz2-hd { animation: rzFade .35s .0s both; }
+.rz-p2.rz-go .pc2-meter > div.on i { animation: rzFill .22s calc(.3s + var(--i) * .1s) both; }
+.rz-p2.rz-go .pc2-meter em { animation: rzFade .3s 1.3s both; }
+.rz-p2.rz-go .pc2-box.now { animation: rzIn .45s 1.4s both; }
+.rz-p2.rz-go .pc2-box.next { animation: rzIn .45s 1.75s both; }
+#scr-rz .rz-bar .rz-fin, body.rz-on:not(.rz-s1) #course-sheet .csh-in { animation: rzIn .4s 2.1s both; }
+#scr-rz .rz-bar .csh-in:not(.rz-nx):not(.rz-fin) { animation: rzIn .4s 1.9s both; }
 </style>
 </head>
 <body>
@@ -2976,7 +3006,7 @@ body.rz-skip #scr-rz *, body.rz-skip #course-sheet .csh-in { animation: none !im
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v2.05（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v2.06（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -24195,17 +24225,55 @@ function shSync() {
     var ref = document.getElementById('scr-summary'); (ref && ref.parentNode ? ref.parentNode : document.body).appendChild(s);
   }
   var rzAt = 0, rzG = null, rzAllow = false;
+  function res1Html(g, o, b) {
+    var a = ACT[g] || { n: '' }, res, pill = '';
+    if (o.quiz) {
+      var pt = (o.stats[0] || [])[1];
+      res = g === 'kami' ? (pt != null ? pt + '組をそろえた' : '最後までそろえた') : (pt != null ? '5問中' + pt + '問 正解' : '最後まで答えた');
+      pill = '毎回、問題が変わります';
+    } else {
+      res = o.cleared ? 'レベル' + o.lv + 'をクリア' : 'レベル' + o.lv + 'に挑戦';
+      if (!o.prev) pill = '初めての記録';
+      else if (o.cleared && o.lv > o.prev) pill = '前回のレベル' + o.prev + 'から' + (o.lv - o.prev) + '段階上';
+      else if (o.cleared && o.lv === o.prev) pill = '前回と同じレベル';
+      else pill = '前回はレベル' + o.prev;
+    }
+    var stats = o.stats.length ? '<div class="rz1-st">' + o.stats.map(function (s) { return '<div><span>' + esc(s[0]) + '</span><b>' + esc(s[1]) + '<small>' + esc(s[2]) + '</small></b></div>'; }).join('') + '</div>' : '';
+    return '<div class="rz1" style="--chip:' + b.chip + ';--c:' + b.ink + '"><div class="rz-pw"><span class="gimg gi-' + g + '" aria-hidden="true"></span>' + esc(ntPower(b)) + '</div>' +
+      '<div class="rz-gm"><span>トレーニング種目</span>' + esc(a.n) + '</div>' +
+      '<div class="rz1-res">' + esc(res) + '</div>' + (pill ? '<div class="rz1-pill"><span class="rz-pill">' + esc(pill) + '</span></div>' : '') + stats + '</div>';
+  }
+  function head2Html(g, b) {
+    var a = ACT[g] || { n: '' };
+    return '<div class="rz-hero rz2-hd" style="--chip:' + b.chip + ';--c:' + b.ink + '"><div class="rz-l"><div class="rz-pw"><span class="gimg gi-' + g + '" aria-hidden="true"></span>' + esc(ntPower(b)) + '</div>' +
+      '<div class="rz-gm"><span>トレーニング種目</span>' + esc(a.n) + '</div></div><div class="rz2-t">現在の到達度と<br>次の目標</div></div>';
+  }
+  function finalBar() {
+    return '<div class="csh-in"><div class="btn btn-primary" style="margin:0;padding:14px 46px;font-size:25px;" onclick="rzAgain()">もう一回</div><div class="btn-outline" style="padding:12px 40px;font-size:25px;" onclick="rzOther()">ほかの種目へ</div><div class="csh-quit" onclick="rzEnd()">今日はここまで</div></div>';
+  }
+  var rzInCourse = false;
   window.rzOpen = function (x) {
     ensureScreen(); var g = x.game, b = ntB(brainOf(g)) || { chip: '#EEF3F1', ink: '#0B6B55' }, o = info(x);
     rzG = g; rzAt = Date.now(); document.body.classList.remove('rz-skip');
     document.getElementById('rz-title').textContent = (ACT[g] || {}).n || '';
-    document.getElementById('rz-body').innerHTML = '<div class="rz rz-go" onclick="document.body.classList.add(\'rz-skip\')"><div class="rz-card">' + heroHtml(g, o, b) + (o.quiz ? '' : bodyHtml(g, o, b)) + '</div></div>';
-    var inCourse = !!(course && course.active);
+    var two = !o.quiz;
+    document.getElementById('rz-body').innerHTML =
+      '<div class="rz rz-go rz-p1" onclick="document.body.classList.add(\'rz-skip\')"><div class="rz-card">' + res1Html(g, o, b) + '</div></div>' +
+      (two ? '<div class="rz rz-p2" hidden onclick="document.body.classList.add(\'rz-skip\')"><div class="rz-card">' + head2Html(g, b) + bodyHtml(g, o, b) + '</div></div>' : '');
+    rzInCourse = !!(course && course.active);
     var bar = document.getElementById('rz-bar');
-    bar.innerHTML = inCourse ? '' : '<div class="csh-in"><div class="btn btn-primary" style="margin:0;padding:14px 46px;font-size:25px;" onclick="rzAgain()">もう一回</div><div class="btn-outline" style="padding:12px 40px;font-size:25px;" onclick="rzOther()">ほかの種目へ</div><div class="csh-quit" onclick="rzEnd()">今日はここまで</div></div>';
-    bar.style.display = inCourse ? 'none' : 'flex';
+    if (two) { bar.innerHTML = '<div class="csh-in rz-nx"><span class="rz-dots"><i class="on"></i><i></i></span><div class="btn btn-primary" style="margin:0;padding:14px 56px;font-size:25px;" onclick="rzStep2()">次へ</div></div>'; bar.style.display = 'flex'; document.body.classList.add('rz-s1'); }
+    else { bar.innerHTML = rzInCourse ? '' : finalBar(); bar.style.display = rzInCourse ? 'none' : 'flex'; document.body.classList.remove('rz-s1'); }
     document.body.classList.add('rz-on');
     show('scr-rz'); try { shSync(); } catch (e) {} try { bxWrap(document.getElementById('rz-body')); } catch (e) {}
+  };
+  window.rzStep2 = function () {
+    var p1 = document.querySelector('#rz-body .rz-p1'), p2 = document.querySelector('#rz-body .rz-p2'); if (!p2) return;
+    document.body.classList.remove('rz-skip', 'rz-s1');
+    p1.hidden = true; p2.hidden = false; p2.classList.add('rz-go');
+    var bar = document.getElementById('rz-bar');
+    bar.innerHTML = rzInCourse ? '' : finalBar().replace('class="csh-in"', 'class="csh-in rz-fin"'); bar.style.display = rzInCourse ? 'none' : 'flex';
+    window.scrollTo(0, 0);
   };
   window.rzAgain = function () { var g = rzG; document.body.classList.remove('rz-on'); if (g === 'kiki') { startKiki(); kkIntro(); } else if (ACT[g] && typeof window[ACT[g].fn] === 'function') window[ACT[g].fn](); };
   window.rzOther = function () { document.body.classList.remove('rz-on'); ntExitGame(); };
@@ -24225,7 +24293,7 @@ function shSync() {
     return _ss3.apply(this, arguments);
   };
   var _show = show;
-  window.show = show = function (id) { if (id !== 'scr-rz') document.body.classList.remove('rz-on', 'rz-skip'); return _show.apply(this, arguments); };
+  window.show = show = function (id) { if (id !== 'scr-rz') document.body.classList.remove('rz-on', 'rz-skip', 'rz-s1'); return _show.apply(this, arguments); };
   try { SH_TITLE['scr-rz'] = ''; delete SH_TITLE['scr-rz']; } catch (e) {}
 
   /* ---- 途中の画面の言葉（「できました」→「レベルNをクリアしました」） ---- */
@@ -24297,7 +24365,7 @@ function shSync() {
   /* ---- 文節で折り返す（BudouX） ---- */
   function bxWrap(root) {
     if (!root || !window.customElements || !customElements.get('budoux-ja')) return;
-    var sel = '.rz-hero h2, .rz-up, .rz-pill, .rz-ms dt, .rz-ms dd small, .pc2-box h4, .ex-powd, .ex-tx, .kk2-do, .kk2-snd, .lvc li .tx, .q-panel .q, #ksh-q .ksh-l, .kiki-done, .nt-lead';
+    var sel = '.rz-hero h2, .rz-up, .rz-pill, .rz1-res, .rz-ms dt, .rz-ms dd small, .pc2-box h4, .ex-powd, .ex-tx, .kk2-do, .kk2-snd, .lvc li .tx, .q-panel .q, #ksh-q .ksh-l, .kiki-done, .nt-lead';
     var list = root.matches && root.matches(sel) ? [root] : [];
     Array.prototype.push.apply(list, root.querySelectorAll ? root.querySelectorAll(sel) : []);
     list.forEach(function (e) { if (e.querySelector('budoux-ja') || e.closest('budoux-ja')) return; if (!e.textContent.trim()) return; e.innerHTML = '<budoux-ja>' + e.innerHTML + '</budoux-ja>'; });
