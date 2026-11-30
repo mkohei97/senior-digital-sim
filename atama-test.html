@@ -2614,6 +2614,32 @@ budoux-ja { word-break: keep-all; overflow-wrap: anywhere; }
   #ex-body .ex-hd .ex-powd { flex: 1 1 0; min-width: 0; margin: 0 8px; }
   #ex-body .ex-hd .ex-tag { flex: 0 0 auto; white-space: nowrap; }
 }
+/* ===== v2.04 上の帯＝力→種目→結果の順に・差だけを添える・順に見せる（2026-11-30 松田さんのiPad点検） ===== */
+.rz-l { min-width: 0; }
+.rz-pw { display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 700; color: var(--c); line-height: 1.2; }
+.rz-pw .gimg { width: 44px; height: 44px; border-radius: 12px; background-color: #FFFFFF; background-size: 80% auto; background-position: center; background-repeat: no-repeat; flex: 0 0 auto; }
+.rz-gm { margin-top: 6px; font-size: 20px; color: #1F2A28; display: flex; align-items: baseline; gap: 10px; }
+.rz-gm span { font-size: 18px; color: #3F4A47; }
+.rz-res { margin-top: 10px; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.rz-res b { font-size: 30px; line-height: 1.25; color: #12261F; }
+.rz-pill { font-size: 18px; font-weight: 700; color: var(--c); background: #FFFFFF; border-radius: 999px; padding: 4px 14px; }
+.rz-ms div.chg dd { color: #7A4F00; }
+@keyframes rzIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes rzPop { 0% { opacity: 0; transform: scale(.94); } 60% { opacity: 1; transform: scale(1.03); } 100% { opacity: 1; transform: none; } }
+@keyframes rzFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes rzFade { from { opacity: 0; } to { opacity: 1; } }
+.rz-go .rz-pw { animation: rzIn .45s .05s both; }
+.rz-go .rz-gm { animation: rzIn .45s .35s both; }
+.rz-go .rz-res { animation: rzPop .55s .75s both; }
+.rz-go .rz-rec { animation: rzIn .45s 1.2s both; }
+.rz-go .pc2-meter > div.on i { transform-origin: left center; animation: rzFill .22s calc(1.5s + var(--i) * .1s) both; }
+.rz-go .pc2-meter em { animation: rzFade .3s 2.4s both; }
+.rz-go .pc2-box.now { animation: rzIn .45s 2.5s both; }
+.rz-go .pc2-box.next { animation: rzIn .45s 2.85s both; }
+body.rz-on #course-sheet .csh-in { animation: rzIn .4s 3.2s both; }
+#scr-rz .rz-bar .csh-in { animation: rzIn .4s 3.2s both; }
+body.rz-skip #scr-rz *, body.rz-skip #course-sheet .csh-in { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .rz-go *, #scr-rz .rz-bar .csh-in, body.rz-on #course-sheet .csh-in { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -2950,7 +2976,7 @@ budoux-ja { word-break: keep-all; overflow-wrap: anywhere; }
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v2.03（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v2.04（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -24080,14 +24106,25 @@ function shSync() {
     var a = ms(g, l), b = cmpL ? ms(g, cmpL) : null;
     if (!a.length) { var x = LVI[g] && LVI[g](l); return x ? '<dl class="rz-ms"><div><dt>' + esc(x[0]) + '</dt><dd></dd></div></dl>' : ''; }
     return '<dl class="rz-ms">' + a.map(function (r, i) {
-      var df = '';
+      var df = '', chg = false;
       if (b && b[i] && b[i][1] !== r[1]) {
-        if (r[4] === 'time' && typeof r[3] === 'number') df = sec(Math.abs(b[i][3] - r[3])) + (r[3] < b[i][3] ? '速く' : '長く');
-        else { var m1 = String(r[1]).match(/^(\d+(?:\.\d+)?)(\D*)$/), m0 = String(b[i][1]).match(/^(\d+(?:\.\d+)?)(\D*)$/);
-          if (m1 && m0 && m1[2] === m0[2]) { var dv = Math.round((+m1[1] - +m0[1]) * 100) / 100; df = /秒ほど/.test(m1[2]) ? Math.abs(dv) + '秒' + (dv > 0 ? '長く' : '短く') : Math.abs(dv) + m1[2].replace('まで', '') + (dv > 0 ? 'ふえる' : 'へる'); }
-          else if (String(b[i][1]).length <= 8) df = '前は' + b[i][1]; }
+        var nv = String(r[1]), ov = String(b[i][1]), sk = function (t) { return t.replace(/\d+(?:\.\d+)?/g, '#'); };
+        if (sk(nv) === sk(ov)) {
+          var nn = nv.match(/\d+(?:\.\d+)?/g) || [], on = ov.match(/\d+(?:\.\d+)?/g) || [], k = 0;
+          while (k < nn.length && nn[k] === on[k]) k++;
+          if (k < nn.length) {
+            var dv = Math.round((+nn[k] - +on[k]) * 100) / 100, ad = Math.abs(dv), pos = nv.indexOf(nn[k]) + nn[k].length, unit = (nv.slice(pos).match(/^[^\d〜以だまほ・]+/) || [''])[0];
+            var lb = r[0], w;
+            if (/速さ|時間/.test(lb) && unit === '秒') w = dv < 0 ? (lb === '答える時間' ? '短く' : '速く') : '長く';
+            else if (lb === '読む速さ') w = dv > 0 ? '速く' : 'ゆっくりに';
+            else if (/長さ/.test(lb)) w = dv > 0 ? '長く' : '短く';
+            else if (/全部を見る/.test(lb)) w = dv < 0 ? '短く' : '長く';
+            else w = dv > 0 ? 'ふえる' : 'へる';
+            df = ad + unit + w;
+          }
+        } else chg = true;
       }
-      return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + (df ? '<span class="df">' + esc(df) + '</span>' : '') + (r[2] ? '<small>' + esc(r[2]) + '</small>' : '') + '</dd></div>';
+      return '<div' + (chg ? ' class="chg"' : '') + '><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + (df ? '<span class="df">' + esc(df) + '</span>' : '') + (r[2] ? '<small>' + esc(r[2]) + '</small>' : '') + '</dd></div>';
     }).join('') + '</dl>';
   }
   window.rzMsHtml = msHtml;
@@ -24120,7 +24157,7 @@ function shSync() {
     for (var i = 1; i <= 10; i++) {
       var cls = (i <= lv ? 'on' : '') + (i === lv ? ' cur' : '') + (nx && i === nx ? ' nx' : ''), tag = '';
       if (i === lv) tag = '<em class="now">現在</em>'; else if (nx && i === nx) tag = '<em class="goal">次の目標</em>'; else if (pv && i === pv) tag = '<em class="pv">前回</em>';
-      h += '<div class="' + cls + '">' + tag + '<i></i><b>' + i + '</b></div>';
+      h += '<div class="' + cls + '" style="--i:' + i + '">' + tag + '<i></i><b>' + i + '</b></div>';
     }
     return '<div class="pc2-meter">' + h + '</div>';
   }
@@ -24134,21 +24171,22 @@ function shSync() {
     return '<div class="lvd pc2" style="--c:' + b.ink + '"><div class="pc2-body">' + meter(cur, goal, o.prev && o.prev !== cur ? o.prev : null) + '<div class="pc2-pair">' + nowBox + nxBox + '</div></div></div>';
   }
   function heroHtml(g, o, b) {
-    var a = ACT[g] || { n: '' }, h2, up = '', flat = false;
+    var a = ACT[g] || { n: '' }, res, pill = '';
     if (o.quiz) {
       var pt = (o.stats[0] || [])[1];
-      h2 = g === 'kami' ? (pt != null ? pt + '組をそろえました' : '最後までそろえました') : (pt != null ? '5問中' + pt + '問 正解しました' : '最後まで答えました');
-      up = 'この種目にはレベルがありません。毎回、問題が変わります。'; flat = true;
+      res = g === 'kami' ? (pt != null ? pt + '組をそろえた' : '最後までそろえた') : (pt != null ? '5問中' + pt + '問 正解' : '最後まで答えた');
+      pill = '毎回、問題が変わります';
     } else {
-      h2 = o.cleared ? 'レベル' + o.lv + 'をクリアしました' : 'レベル' + o.lv + 'に挑戦しました';
-      if (!o.prev) { up = '初めての記録です'; flat = true; }
-      else if (o.cleared && o.lv > o.prev) up = '前回のレベル' + o.prev + 'から、' + (o.lv - o.prev) + '段階上がりました';
-      else if (o.cleared && o.lv === o.prev) { up = '前回と同じレベルです'; flat = true; }
-      else { up = '前回はレベル' + o.prev + 'でした'; flat = true; }
+      res = o.cleared ? 'レベル' + o.lv + 'をクリア' : 'レベル' + o.lv + 'に挑戦';
+      if (!o.prev) pill = '初めての記録';
+      else if (o.cleared && o.lv > o.prev) pill = '前回のレベル' + o.prev + 'から' + (o.lv - o.prev) + '段階上';
+      else if (o.cleared && o.lv === o.prev) pill = '前回と同じレベル';
+      else pill = '前回はレベル' + o.prev;
     }
     var rec = o.stats.length ? '<div class="rz-rec"><span class="h">今回の記録</span>' + o.stats.map(function (s) { return '<div>' + esc(s[0]) + '<b>' + esc(s[1]) + '<small>' + esc(s[2]) + '</small></b></div>'; }).join('') + '</div>' : '';
-    return '<div class="rz-hero" style="--chip:' + b.chip + ';--c:' + b.ink + '"><div><div class="rz-eb"><span class="gimg gi-' + g + '" aria-hidden="true"></span>' + esc(ntPower(b)) + '<span style="font-weight:400;color:#3F4A47;margin-left:6px">' + esc(a.n) + '</span></div>' +
-      '<h2>' + esc(h2) + '</h2><div class="rz-up' + (flat ? ' flat' : '') + '"><span class="ar">▲</span>' + esc(up) + '</div></div>' + rec + '</div>';
+    return '<div class="rz-hero" style="--chip:' + b.chip + ';--c:' + b.ink + '"><div class="rz-l"><div class="rz-pw"><span class="gimg gi-' + g + '" aria-hidden="true"></span>' + esc(ntPower(b)) + '</div>' +
+      '<div class="rz-gm"><span>トレーニング種目</span>' + esc(a.n) + '</div>' +
+      '<div class="rz-res"><b>' + esc(res) + '</b>' + (pill ? '<span class="rz-pill">' + esc(pill) + '</span>' : '') + '</div></div>' + rec + '</div>';
   }
   function ensureScreen() {
     if (document.getElementById('scr-rz')) return;
@@ -24159,9 +24197,9 @@ function shSync() {
   var rzAt = 0, rzG = null, rzAllow = false;
   window.rzOpen = function (x) {
     ensureScreen(); var g = x.game, b = ntB(brainOf(g)) || { chip: '#EEF3F1', ink: '#0B6B55' }, o = info(x);
-    rzG = g; rzAt = Date.now();
+    rzG = g; rzAt = Date.now(); document.body.classList.remove('rz-skip');
     document.getElementById('rz-title').textContent = (ACT[g] || {}).n || '';
-    document.getElementById('rz-body').innerHTML = '<div class="rz"><div class="rz-card">' + heroHtml(g, o, b) + (o.quiz ? '' : bodyHtml(g, o, b)) + '</div></div>';
+    document.getElementById('rz-body').innerHTML = '<div class="rz rz-go" onclick="document.body.classList.add(\'rz-skip\')"><div class="rz-card">' + heroHtml(g, o, b) + (o.quiz ? '' : bodyHtml(g, o, b)) + '</div></div>';
     var inCourse = !!(course && course.active);
     var bar = document.getElementById('rz-bar');
     bar.innerHTML = inCourse ? '' : '<div class="csh-in"><div class="btn btn-primary" style="margin:0;padding:14px 46px;font-size:25px;" onclick="rzAgain()">もう一回</div><div class="btn-outline" style="padding:12px 40px;font-size:25px;" onclick="rzOther()">ほかの種目へ</div><div class="csh-quit" onclick="rzEnd()">今日はここまで</div></div>';
@@ -24187,7 +24225,7 @@ function shSync() {
     return _ss3.apply(this, arguments);
   };
   var _show = show;
-  window.show = show = function (id) { if (id !== 'scr-rz') document.body.classList.remove('rz-on'); return _show.apply(this, arguments); };
+  window.show = show = function (id) { if (id !== 'scr-rz') document.body.classList.remove('rz-on', 'rz-skip'); return _show.apply(this, arguments); };
   try { SH_TITLE['scr-rz'] = ''; delete SH_TITLE['scr-rz']; } catch (e) {}
 
   /* ---- 途中の画面の言葉（「できました」→「レベルNをクリアしました」） ---- */
@@ -24220,7 +24258,7 @@ function shSync() {
       var v = _ki2.apply(this, arguments);
       try {
         var body = document.getElementById('kiki-body'), st = kkStartStep(), best = kkBest(), b = ntB('kiku'), go = body.querySelector('[onclick="kkStart()"]'), snd = body.querySelector('[onclick*="kkSoundTest"]');
-        var hero = '<div class="rz-hero" style="--chip:' + b.chip + ';--c:' + b.ink + '"><div><div class="rz-eb"><span class="gimg gi-kiki" aria-hidden="true"></span>' + esc(ntPower(b)) + '<span style="font-weight:400;color:#3F4A47;margin-left:6px">暮らしの会話</span></div><h2>今日はレベル' + st + 'から</h2></div></div>';
+        var hero = '<div class="rz-hero" style="--chip:' + b.chip + ';--c:' + b.ink + '"><div class="rz-l"><div class="rz-pw"><span class="gimg gi-kiki" aria-hidden="true"></span>' + esc(ntPower(b)) + '</div><div class="rz-gm"><span>トレーニング種目</span>音読聞き取り（暮らしの会話）</div><div class="rz-res"><b>今日はレベル' + st + 'から</b></div></div></div>';
         var one = '<dl class="kk2-one">' + ms('kiki', st).map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>';
         var meterH = meter(best ? Math.min(best, 10) : 0, st, null).replace('<em class="goal">次の目標</em>', '<em class="goal">今日</em>');
         var html = '<div class="kk2"><div class="rz-card" style="--c:' + b.ink + '">' + hero + '<div class="lvd pc2" style="--c:' + b.ink + '"><div class="pc2-body">' + meterH + '</div></div>' + one +
@@ -24259,7 +24297,7 @@ function shSync() {
   /* ---- 文節で折り返す（BudouX） ---- */
   function bxWrap(root) {
     if (!root || !window.customElements || !customElements.get('budoux-ja')) return;
-    var sel = '.rz-hero h2, .rz-up, .rz-ms dt, .rz-ms dd small, .pc2-box h4, .ex-powd, .ex-tx, .kk2-do, .kk2-snd, .lvc li .tx, .q-panel .q, #ksh-q .ksh-l, .kiki-done, .nt-lead';
+    var sel = '.rz-hero h2, .rz-up, .rz-pill, .rz-ms dt, .rz-ms dd small, .pc2-box h4, .ex-powd, .ex-tx, .kk2-do, .kk2-snd, .lvc li .tx, .q-panel .q, #ksh-q .ksh-l, .kiki-done, .nt-lead';
     var list = root.matches && root.matches(sel) ? [root] : [];
     Array.prototype.push.apply(list, root.querySelectorAll ? root.querySelectorAll(sel) : []);
     list.forEach(function (e) { if (e.querySelector('budoux-ja') || e.closest('budoux-ja')) return; if (!e.textContent.trim()) return; e.innerHTML = '<budoux-ja>' + e.innerHTML + '</budoux-ja>'; });
