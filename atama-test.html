@@ -2498,6 +2498,20 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
 @keyframes scBorder { to { border-color: transparent; } }
 .sc-slot.now > i { animation: scNum .1s 1.05s forwards; }
 @keyframes scNum { to { opacity: 0; } }
+/* ===== v1.99 私の記録のスタンプカード：東海道の旅を外し、来店スタンプのカードに（2026-11-30 松田さん） ===== */
+#tabi-panel .sp { display: flex; flex-direction: column; gap: 18px; padding: 4px 0 8px; }
+#tabi-panel .sc-card { width: 100%; max-width: none; }
+#tabi-panel .sc-slot { width: 120px; height: 120px; }
+.sp-done { background: #FFFFFF; border-radius: 20px; padding: 18px 24px 20px; box-shadow: 0 4px 14px rgba(31,42,40,.06); }
+.sp-h { font-size: 22px; font-weight: 800; color: #1F2A28; margin-bottom: 12px; }
+.sp-h b { font-size: 28px; color: #04876A; margin: 0 4px; }
+.sp-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.sp-mini { background: #FFFDF6; border: 2px solid #E6DCC6; border-radius: 14px; padding: 10px 14px 12px; display: flex; flex-direction: column; gap: 6px; }
+.sp-mini b { font-size: 19px; color: #1F2A28; }
+.sp-mini span { font-size: 18px; color: #2F3836; }
+.sp-mini i { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+.sp-mini i u { display: block; aspect-ratio: 1; border-radius: 50%; background: #04876A; }
+.sp-none { font-size: 19px; color: #2F3836; }
 </style>
 </head>
 <body>
@@ -2834,7 +2848,7 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v1.98（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v1.99（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -23784,6 +23798,30 @@ function shSync() {
       else h += '<div class="cd-s' + (num === n + 1 ? ' nx' : '') + '">' + tabiSeal(tabiSlotName(num), '', true, ((num * 7) % 11) - 5) + '<span>' + (num === n + 1 ? '次' : num) + '</span></div>';
     }
     return h;
+  };
+})();
+</script>
+<script>
+/* ===== v1.99 私の記録のスタンプカード＝来店スタンプのカード＋ためたカード（東海道の旅は外す・記録はそのまま） ===== */
+(function () {
+  function md(s) { var p = String(s || '').split('-'); return p.length === 3 ? (+p[1]) + '.' + (+p[2]) : ''; }
+  function sl(s) { var p = String(s || '').split('-'); return p.length === 3 ? (+p[1]) + '/' + (+p[2]) : ''; }
+  var _tr = window.tpRender || tpRender;
+  tpRender = window.tpRender = function () {
+    try { _tr.apply(this, arguments); } catch (e) {}
+    try {
+      var el = document.getElementById('tabi-panel'); if (!el) return;
+      var L = (TP && TP.data && TP.data.list) || [], days = L.map(function (x) { return x.d; }).filter(Boolean);
+      if (!days.length && session.m) days = getStamps(session.m).slice();
+      days.sort();
+      var n = days.length, cardNo = n === 0 ? 1 : Math.floor((n - 1) / 10) + 1, inCard = n - (cardNo - 1) * 10, left = 10 - inCard, start = (cardNo - 1) * 10, g = '';
+      for (var i = 1; i <= 10; i++) g += i <= inCard ? '<div class="sc-slot done"><div class="sc-ink">' + lgsHtml(md(days[start + i - 1]), [-6, 4, -3, 6, -8, 3, -5, 7, -4, 5][i - 1]) + '</div></div>' : '<div class="sc-slot"><i>' + i + '</i></div>';
+      var full = n > 0 && inCard === 10 ? cardNo : cardNo - 1, mini = '';
+      for (var k = 1; k <= full; k++) mini += '<div class="sp-mini"><b>' + k + '枚目</b><span>' + sl(days[(k - 1) * 10]) + '〜' + sl(days[k * 10 - 1]) + '</span><i>' + new Array(11).join('<u></u>') + '</i></div>';
+      el.innerHTML = '<div class="sp"><div class="sc-card"><div class="sc-hd"><b>来店スタンプ</b><span>' + cardNo + '枚目のカード</span></div><div class="sc-grid">' + g + '</div>' +
+        '<div class="sc-ft"><span>ご来店<b>' + n + '</b>回</span><span>' + (n === 0 ? 'お店に来た日に1つ押されます' : (left ? 'あと<b>' + left + '</b>個で1枚たまります' : 'カードが1枚たまりました')) + '</span></div></div>' +
+        '<div class="sp-done"><div class="sp-h">ためたカード<b>' + full + '</b>枚</div>' + (full ? '<div class="sp-list">' + mini + '</div>' : '<div class="sp-none">10個たまると、ここに並びます</div>') + '</div></div>';
+    } catch (e) {}
   };
 })();
 </script>
