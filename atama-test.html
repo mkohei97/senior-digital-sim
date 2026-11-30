@@ -2534,6 +2534,16 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
 .jk-mid .lvc li .ic span[style*="font-size:22px"] { font-size: 22px !important; color: #1F2A28 !important; }
 .jk-mid .lvc, #hd-body .lvc { width: 760px !important; max-width: 92vw !important; }
 .lvc li .tx { text-wrap: balance; }
+/* ===== v2.02 お釣り暗算：買ったものの札がつぶれないように（2026-11-30 松田さん「1なおして」） ===== */
+.otsuri-buy { flex: 0 0 auto; white-space: nowrap; }
+@media (orientation: landscape) {
+  #scr-otsuri .otsuri-scene { flex-direction: column; gap: 4px; }
+  #scr-otsuri .otsuri-arrow { transform: rotate(90deg); }
+  #scr-otsuri .otsuri-buy { min-width: 220px; }
+}
+/* やり方の見出しを本当の文字に（画面の点検で0pxの文字として止まるため。見た目は同じ） */
+#ex-body .ex-lbl { font-size: 22px !important; font-weight: 700; letter-spacing: .12em !important; color: #3F4A47; }
+#ex-body .ex-lbl::after { content: none !important; }
 </style>
 </head>
 <body>
@@ -2870,7 +2880,7 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v2.01（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v2.02（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -20323,7 +20333,7 @@ function ntExplain(g, orig) {
   var t = ntLvTag(g);
   document.getElementById('ex-body').innerHTML =
     '<div class="ex-hd">' + ntIco(g, a) + '<b>' + a.n + '</b>' + (t ? '<span class="ex-tag">' + t + '</span>' : '') + '</div>' +
-    '<div class="panel ex-box"><div class="ex-lbl">トレーニングの説明</div><div class="ex-rule"></div>' +
+    '<div class="panel ex-box"><div class="ex-lbl">やり方</div><div class="ex-rule"></div>' +
     '<div class="ex-tx">' + (g === 'handan' && typeof hdRule === 'function' && typeof HD_LV !== 'undefined' ? hdRule(HD_LV[lvStart('handan')] || HD_LV[1]).split('。').filter(Boolean).map(function (x) { return x + '。'; }) : e.lines).map(ntEsc).join('<br>') + '</div>' +
     '<div class="ex-meta">' + e.meta.map(function (m) { return '<span>' + ntEsc(m) + '</span>'; }).join('') + '</div></div>' +
     '<div class="ex-btns"><div class="btn btn-primary" style="margin:0;padding:18px 70px;font-size:28px;" id="ex-go">始める</div>' +
@@ -20908,7 +20918,7 @@ function drlExplain(id) {
   var x = drlOf(id), a = ACT[x.g], lv = (id === 'ou' || id === 'rt') ? 0 : drlStartLv(id);
   document.getElementById('ex-body').innerHTML =
     '<div class="ex-hd">' + ntIco(x.g, a) + '<b>' + ntEsc(x.n) + '</b><span class="ex-tag">' + (lv ? 'レベル' + lv + 'から' : '準備運動') + '</span></div>' +
-    '<div class="panel ex-box"><div class="ex-lbl">トレーニングの説明</div><div class="ex-rule"></div>' +
+    '<div class="panel ex-box"><div class="ex-lbl">やり方</div><div class="ex-rule"></div>' +
     '<div class="ex-tx">' + x.lines.map(ntEsc).join('<br>') + '</div>' +
     '<div class="ex-meta">' + x.meta.map(function (m) { return '<span>' + ntEsc(m) + '</span>'; }).join('') + '<span>' + ntEsc(a.n) + 'の基本</span></div></div>' +
     '<div class="ex-btns"><div class="btn btn-primary" style="margin:0;padding:18px 70px;font-size:28px;" onclick="drlGo(\'' + id + '\')">始める</div></div>' +
