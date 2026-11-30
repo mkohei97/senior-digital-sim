@@ -2416,6 +2416,38 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
 .cr-top svg text + text { font-size: 21px; }
 .pw-sec small { display: none !important; }
 .cr-sum .nw { white-space: nowrap; }
+/* ===== v1.95 脳トレと来店（スタンプ）とみんなの紅葉を分ける（2026-11-30 松田さん） ===== */
+/* 来店のあいさつ：紅葉の絵とだいだい色をやめ、スタンプカードを見せる */
+#ovl-welcome { background: #F2F3F1 !important; }
+#ovl-welcome .bigflo { display: none !important; }
+.wl { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.wl-hi { font-size: 36px; font-weight: 700; color: #1F2A28; }
+.wl-hi b { font-weight: 800; }
+.wl-card { background: #FFFFFF; border-radius: 26px; padding: 26px 34px 24px; box-shadow: 0 8px 24px rgba(31,42,40,.08); display: flex; flex-direction: column; align-items: center; gap: 18px; min-width: 640px; }
+.wl-t { font-size: 24px; font-weight: 800; color: var(--accent-deep, #0B5D4E); }
+.wl-slots { display: grid; grid-template-columns: repeat(10, 52px); gap: 10px; }
+.wl-slots span { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: #6B7471; border: 2px dashed #C9CEC9; box-sizing: border-box; }
+.wl-slots span.on { background: var(--accent-deep, #0B5D4E); border: 0; }
+.wl-slots span.on svg { width: 28px; height: 28px; }
+.wl-slots span.new { animation: wlPress .6s .35s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes wlPress { 0% { transform: scale(1.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.wl-n { font-size: 20px; color: #2F3836; }
+.wl-n b { font-size: 24px; color: #1F2A28; }
+@media (prefers-reduced-motion: reduce) { .wl-slots span.new { animation: none; } }
+/* 脳トレの結果からは、来店と紅葉を外す */
+#sum-stamp { display: none !important; }
+#done-panel { grid-column: 1 / -1 !important; }
+.dn-h { font-size: 20px; font-weight: 800; color: #1F2A28; margin-bottom: 4px; }
+.dn-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; }
+.dn-g { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 8px 0; border-top: 1px solid #EFECE5; }
+.dn-g .gimg { width: 52px; height: 52px; }
+.dn-g .nm { font-size: 20px; font-weight: 700; color: #1F2A28; display: flex; flex-direction: column; gap: 2px; }
+.dn-g .nm small { font-size: 17px; font-weight: 700; }
+.dn-g .rs { font-size: 19px; color: #2F3836; white-space: nowrap; }
+.dn-g .rs b { font-size: 22px; color: #1F2A28; }
+.dn-none { font-size: 20px; color: #2F3836; }
+/* みんなの紅葉は、クラブの大画面だけに（タブレットの個人の画面からは外す） */
+.sh-card.sh-tree, #scr-home .tree-compact, .panel.tree-compact { display: none !important; }
 </style>
 </head>
 <body>
@@ -2752,7 +2784,7 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v1.94（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v1.95（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -4978,13 +5010,13 @@ function tapNum(el, lb) {
       if (numRound !== NUM_ALT_ROUND) record.numsMax = Math.max(record.numsMax, NUM_COUNTS[numRound]);
       numRoundClear();
     } else {
-      setMsg('nums-msg', 'つぎは ' + numSeq[nextNum - 1] + ' です。', false);
+      setMsg('nums-msg', '次は ' + numSeq[nextNum - 1] + ' です。', false);
     }
   } else {
     numMistakes++;
     record.numsMiss++;
     if (numMistakes >= 3) {
-      setMsg('nums-msg', 'つぎは ' + numSeq[nextNum - 1] + ' です。ゆっくりで大丈夫です。', true);
+      setMsg('nums-msg', '次は ' + numSeq[nextNum - 1] + ' です。ゆっくりで大丈夫です。', true);
     } else {
       setMsg('nums-msg', '今は ' + numSeq[nextNum - 1] + ' を探しましょう。', true);
     }
@@ -19359,7 +19391,7 @@ function loginMember(m, n, t) {
   document.getElementById('welcome-tx').innerHTML = '<b>' + memberLabel() + '</b>、ようこそ';
   var l2 = document.querySelector('#ovl-welcome .l2');
   if (l2) l2.textContent = '今日で ' + st.total + '回目のご来店です';
-  showOverlay('ovl-welcome', 2200, function () { goHome(); });
+  showOverlay('ovl-welcome', 3400, function () { goHome(); });
   /* ----- Supabaseへ打刻+自習セッション開始（19r v0.6 §3・§8） ----- */
   if (session.t) {
     sbRpc('checkin', { p_token: session.t }).then(function (r) {
@@ -23581,6 +23613,57 @@ function shSync() {
 (function () {
   function fix() { try { Array.prototype.forEach.call(document.querySelectorAll('.cr-sum p'), function (p) { if (p.__nw) return; p.__nw = 1; p.innerHTML = p.innerHTML.replace(/([^\s・　>]+?力（＋\d+）)/g, '<span class="nw">$1</span>'); }); } catch (e) {} }
   ['showBrain', 'courseReview', 'chkEnd'].forEach(function (n) { var f = window[n]; if (typeof f !== 'function') return; window[n] = function () { var r = f.apply(this, arguments); fix(); return r; }; try { if (n === 'chkEnd') chkEnd = window[n]; if (n === 'showBrain') showBrain = window[n]; if (n === 'courseReview') courseReview = window[n]; } catch (e) {} });
+})();
+</script>
+<script>
+/* ===== v1.95 脳トレと来店とみんなの紅葉を分ける（2026-11-30 松田さん「紅葉のマークいらない」「混ざってややこしい」）
+   ① 来店のスタンプは、会員証をかざした時のあいさつで知らせる（スタンプカードの形）
+   ② 脳トレの結果（今日できたこと・ここまでの記録）には、今日した種目だけ
+   ③ みんなの紅葉は大画面だけ（記録は続ける） ===== */
+(function () {
+  var CK = '<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var _lm = window.loginMember;
+  window.loginMember = loginMember = function (m, n, t) {
+    var before = 0; try { before = getStamps(m).length; } catch (e) {}
+    var r = _lm.apply(this, arguments);
+    try {
+      var total = getStamps(m).length, isNew = total > before, inCard = total % 10 === 0 ? 10 : total % 10, left = 10 - inCard;
+      var slots = ''; for (var i = 1; i <= 10; i++) slots += i <= inCard ? '<span class="on' + (isNew && i === inCard ? ' new' : '') + '">' + CK + '</span>' : '<span>' + i + '</span>';
+      var el = document.getElementById('ovl-welcome');
+      if (el) el.innerHTML = '<svg class="bigflo" viewBox="0 0 24 24"></svg><div class="wl"><div class="wl-hi"><b>' + ntEsc(memberLabel()) + '</b>、ようこそ</div>' +
+        '<div class="wl-card"><div class="wl-t">' + (isNew ? '本日のご来店スタンプを押しました' : '本日のご来店スタンプは押してあります') + '</div><div class="wl-slots">' + slots + '</div>' +
+        '<div class="wl-n">ご来店 <b>' + total + '</b> 回目　' + (left ? 'あと ' + left + ' 個でカードが1枚たまります' : 'カードが1枚たまりました') + '</div></div></div>';
+    } catch (e) {}
+    return r;
+  };
+  /* ② 今日した種目 */
+  var GK = { kofun: 'quiz' };
+  function res(g) {
+    try {
+      if (g === 'kioku') return record.kiokuBest ? '<b>' + record.kiokuBest + '個</b>まで' : '';
+      if (g === 'kiki') return (typeof kkLastSend !== 'undefined' && kkLastSend) ? '<b>レベル' + kkLastSend + '</b>' : '';
+      if (LV_GAMES.indexOf(g) >= 0) { var b = LVS[g] && LVS[g].best; return b ? '<b>レベル' + b + '</b>' : ''; }
+      var q = { kofun: [record.quizCorrect, '問正解'], kotowaza: [record.kotoCorrect, '問正解'], kami: [record.kamiPairs, '組'], sagi: [record.sagiCorrect, '問正解'], line: [record.lineCorrect, '問正解'] }[g];
+      return q && q[0] ? '<b>' + q[0] + '</b>' + q[1] : '';
+    } catch (e) { return ''; }
+  }
+  function fixDone() {
+    try {
+      var p = document.getElementById('done-panel'); if (!p) return;
+      var f = (record && record.flowersByGame) || {}, gs = Object.keys(f).filter(function (k) { return f[k] > 0 && ACT[k]; });
+      if (!gs.length) { p.innerHTML = '<div class="dn-none">今日はまだ種目をしていません</div>'; return; }
+      p.innerHTML = '<div class="dn-h">今日した種目</div><div class="dn-list">' + gs.map(function (g) {
+        var b = ntB(brainOf(g));
+        return '<div class="dn-g"><span class="gimg gi-' + (GK[g] || g) + '" aria-hidden="true"></span><span class="nm">' + ntEsc(ACT[g].n) +
+          (b ? '<small style="color:' + b.ink + '">' + ntPower(b) + '</small>' : '') + '</span><span class="rs">' + (res(g) || f[g] + '回') + '</span></div>';
+      }).join('') + '</div>';
+    } catch (e) {}
+  }
+  ['showSummary', 'applySummaryMode'].forEach(function (n) {
+    var f = window[n]; if (typeof f !== 'function') return;
+    var w = function () { var r = f.apply(this, arguments); fixDone(); return r; };
+    window[n] = w; try { if (n === 'showSummary') showSummary = w; else applySummaryMode = w; } catch (e) {}
+  });
 })();
 </script>
 <div style="position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:9999;background:#FFE7A8;color:#6B4A00;font:700 13px/1.6 sans-serif;padding:2px 12px;border-radius:999px;pointer-events:none;">試験版・記録は保存しません</div>
