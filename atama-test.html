@@ -2515,6 +2515,25 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
 /* ===== v2.00 今日の脳トレの番号を丸の真ん中に（2026-11-30 松田さん「丸の中で数字ズレてる」） ===== */
 #sh-course .cs-step .cs-n, .cs-n { display: flex !important; align-items: center !important; justify-content: center !important; padding: 0 !important; line-height: 1 !important; box-sizing: border-box !important; text-align: center; font-variant-numeric: tabular-nums; }
 #sh-course .cs-step .cs-n { width: 40px !important; height: 40px !important; font-size: 21px !important; border-radius: 50% !important; }
+/* ===== v2.01 途中の画面＝次のレベルで変わることを伝える（2026-11-30 松田さん「組という表現が合わない」「次のレベルはどの様な変化があるかを」） ===== */
+.lvc { display: block !important; flex: none !important; width: min(760px, 92%); background: #F3F8F6; border: 1.5px solid #CFE3DC; border-radius: 20px; padding: 22px 30px 24px; box-sizing: border-box; text-align: left; margin: 4px auto 6px; }
+.lvc h4 { margin: 0 0 12px; font-size: 21px; font-weight: 700; color: #0B5A48; letter-spacing: .02em; }
+.lvc ul { width: 100%; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.lvc li { width: 100%; text-align: left; display: flex; align-items: center; gap: 16px; font-size: 25px; line-height: 1.45; color: #1F2A28; }
+.lvc li .ic { flex: 0 0 auto; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; }
+.lvc li .ic .hd-dot { width: 40px; height: 40px; }
+.lvc li .ic.tm { border-radius: 50%; background: #FFFFFF; border: 2px solid #9CC8BA; color: #0B5A48; font-size: 24px; font-weight: 700; }
+.lvc li .tx { flex: 1 1 auto; text-wrap: pretty; }
+.lvc li .v { display: inline-block; margin-left: 6px; padding: 1px 12px; border-radius: 999px; background: #FFFFFF; border: 1.5px solid #CFE3DC; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lvm-sub { font-size: 24px; color: #3F4A47; }
+.lvc li .ic .jo { font-size: 15px; font-weight: 700; border: 2px solid; border-radius: 10px; padding: 4px 6px; background: #FFFFFF; white-space: nowrap; }
+.lvc li .ic:has(.jo) { width: auto; min-width: 46px; }
+.jk-mid .lvc li .tx { font-size: 25px !important; color: #1F2A28 !important; }
+.jk-mid .lvc li .tx .v { font-size: 25px !important; color: #1F2A28 !important; }
+.jk-mid .lvc li .ic span, .lvc li .ic .jo { font-size: 16px !important; }
+.jk-mid .lvc li .ic span[style*="font-size:22px"] { font-size: 22px !important; color: #1F2A28 !important; }
+.jk-mid .lvc, #hd-body .lvc { width: 760px !important; max-width: 92vw !important; }
+.lvc li .tx { text-wrap: balance; }
 </style>
 </head>
 <body>
@@ -2851,7 +2870,7 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v2.00（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v2.01（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -20060,7 +20079,7 @@ hdIntro = function () {
   hd = { block: 0, done: false, tot: 0, ok: 0, rts: [] };
   document.getElementById('hd-body').innerHTML =
     '<div class="nt-lead">' + hdRule(c).replace('。', '。<br>') + '</div>' + hdDemo(c) +
-    '<div class="nt-sub">レベル' + s.lv + 'から・10回を3組（約1分）。1組で間違いが1回までなら「できた」です。</div>' +
+    '<div class="nt-sub">レベル' + s.lv + 'から・10回を3セット（約1分）。1セットで間違いが1回までなら「できた」です。</div>' +
     '<div class="btn btn-primary" style="margin:0;padding:16px 60px;font-size:27px;" onclick="hdStart()">始める</div>';
 };
 hdStart = function () {
@@ -20082,7 +20101,7 @@ hdNext = function () {
   if (!hd || hd.done) return;
   hd.i++;
   if (hd.i >= hd.seq.length) return hdBlockEnd();
-  var c = document.getElementById('hd-count'); if (c) c.textContent = 'レベル' + LVS.handan.lv + '　' + (hd.block + 1) + '組目　' + (hd.i + 1) + '／' + hd.seq.length;
+  var c = document.getElementById('hd-count'); if (c) c.textContent = 'レベル' + LVS.handan.lv + '　' + (hd.block + 1) + 'セット目　' + (hd.i + 1) + '／' + hd.seq.length;
   var dot = document.getElementById('hd-dot'); if (dot) dot.className = 'hd-dot big';
   hd.timer = setTimeout(function () {
     if (!hd || hd.done) return;
@@ -20286,7 +20305,7 @@ var EXPLAIN = {
   cards: { lines: ['札を2枚ずつめくって、同じ絵柄をそろえます。', '絵柄と場所を覚えておくと、早くそろいます。'], meta: ['約2分・3回', '間違いが決まった回数までなら「できた」'], cd: true },
   kioku: { lines: ['4つの絵が順番に光ります。', '光った順に同じように押します。できるたびに1つ増えます。'], meta: ['約1〜2分', '2回間違えたら終了'], cd: true },
   otsuri: { lines: ['買い物の金額と、出したお金を見ます。', 'お釣りはいくらか、4つの中から選びます。'], meta: ['6問・約2分', '2問続けて正解でレベルが上がります'], cd: false },
-  handan: { lines: ['緑の丸が表示されたら、すぐに丸を押します。', '赤い×のときは、押さずに待ちます。'], meta: ['10回×3組・約1分', '1組で間違い1回までなら「できた」'], cd: true },
+  handan: { lines: ['緑の丸が表示されたら、すぐに丸を押します。', '赤い×のときは、押さずに待ちます。'], meta: ['10回×3セット・約1分', '1セットで間違い1回までなら「できた」'], cd: true },
   yomu: { lines: ['文章を声に出さずに読みます。', '読み終えたら「読み終えた」を押し、中身について2問答えます。'], meta: ['3つの文章・約3分', '読んだ速さと、答えで記録します'], cd: false },
   kofun: { lines: ['大阪や藤井寺・羽曳野のことを3つの中から選びます。', '答えのあとにひとことの説明が表示されます。'], meta: ['5問・約2分'], cd: false },
   kotowaza: { lines: ['ことわざの【？】に入る言葉を選びます。', '後半は、意味からことわざを当てます。'], meta: ['5問・約2分'], cd: false },
@@ -21721,7 +21740,7 @@ function jkRound() {
   do { ord = L[0][Math.floor(Math.random() * L[0].length)]; } while (L[0].length > 1 && ord === jk.prevOrd && Math.random() < 0.5);
   jk.prevOrd = ord; jk.cur = { cpu: cpu, ord: ord, ans: jkAnswer(cpu, ord) }; jk.lock = true;
   var order = L[2] ? shuffle(hs.slice()) : hs, O = JK_ORD[ord], col = L[3] ? '#1F2A28' : O.col;
-  document.getElementById('jk-badge').textContent = 'レベル' + LVS.janken.lv + '　' + (jk.block + 1) + '組目';
+  document.getElementById('jk-badge').textContent = 'レベル' + LVS.janken.lv + '　' + (jk.block + 1) + 'セット目';
   document.getElementById('jk-body').innerHTML =
     '<div class="jk-top"><span class="jk-k">' + (jk.k + 1) + '／10</span><div class="jk-ord" id="jk-ord" style="color:' + col + ';border-color:' + col + '">？</div></div>' +
     '<div class="drl-timer jk-tm"><i id="jk-tm" style="animation-duration:' + L[1] + 's;animation-play-state:paused"></i></div>' +
@@ -21773,7 +21792,7 @@ function jkExit() { if (jk) { jk.done = true; jkClear(); } ntExitGame(); }
 ACT.janken = { n: '後出しじゃんけん', fn: 'startJanken', chip: '#E3F2F0', ink: '#0B4F42', ic: 'ic-janken', desc: '指示どおりに勝つ・負ける・あいこの手を出す' };
 (function () { var b = ntB('handan'); if (b && b.games.indexOf('janken') < 0) b.games.push('janken'); })();
 LV_GAMES.push('janken'); NT_REAL_LABEL.janken = '到達したレベル';
-EXPLAIN.janken = { lines: ['相手が手を出すと、「勝ってください」「負けてください」「あいこにしてください」のどれかが表示されます。', '指示どおりになる手を下の3つから選んで押します。'], meta: ['10回×3組・約2分', '1組で9回できるとレベルが上がります'], cd: true };
+EXPLAIN.janken = { lines: ['相手が手を出すと、「勝ってください」「負けてください」「あいこにしてください」のどれかが表示されます。', '指示どおりになる手を下の3つから選んで押します。'], meta: ['10回×3セット・約2分', '1セットで9回できるとレベルが上がります'], cd: true };
 DEMO_GAMES.push('janken');
 DEMO.janken = function () {
   function s(cpu, ord, pick) {
@@ -22742,8 +22761,8 @@ function shSync() {
   set('kofun', ['大阪や藤井寺・羽曳野にまつわる問題です。', '3つの答えから1つを選びます。答えのあとに短い説明が表示されます。']);
   set('kotowaza', ['ことわざの【？】に入る言葉を、3つの中から選びます。', '後半は意味を読んで、合うことわざを選びます。']);
   set('kami', ['左に上の句、右に下の句が並んでいます。', '上の句を押してから、続きになる下の句を押して組にします。']);
-  set('janken', ['相手が手を出したあと、「勝ってください」「負けてください」「あいこにしてください」のどれかが表示されます。', 'そのとおりになる手を、グー・チョキ・パーから選んで押します。'], ['10回×3組・約2分', '1組で9回できるとレベルが上がります']);
-  set('handan', null, ['10回×3組・約1分', '1組で間違いが1回までなら「できた」']);
+  set('janken', ['相手が手を出したあと、「勝ってください」「負けてください」「あいこにしてください」のどれかが表示されます。', 'そのとおりになる手を、グー・チョキ・パーから選んで押します。'], ['10回×3セット・約2分', '1セットで9回できるとレベルが上がります']);
+  set('handan', null, ['10回×3セット・約1分', '1セットで間違いが1回までなら「できた」']);
   window.hdRule = hdRule = function (c) {
     if (c.b) return '緑か青の丸が表示されたら、すぐに丸を押します。それ以外のときは押さずに待ちます。';
     if (c.y) return '緑の丸が表示されたら、すぐに丸を押します。赤い×と黄色の三角のときは押さずに待ちます。';
@@ -23825,6 +23844,65 @@ function shSync() {
         '<div class="sc-ft"><span>ご来店<b>' + n + '</b>回</span><span>' + (n === 0 ? 'お店に来た日に1つ押されます' : (left ? 'あと<b>' + left + '</b>個で1枚たまります' : 'カードが1枚たまりました')) + '</span></div></div>' +
         '<div class="sp-done"><div class="sp-h">ためたカード<b>' + full + '</b>枚</div>' + (full ? '<div class="sp-list">' + mini + '</div>' : '<div class="sp-none">10個たまると、ここに並びます</div>') + '</div></div>';
     } catch (e) {}
+  };
+})();
+</script>
+<script>
+/* ===== v2.01 途中の画面＝次のレベルで変わることを伝える（2026-11-30） ===== */
+(function () {
+  function fmtSec(s) { var t = String(Math.round(s * 100) / 100); return t + '秒'; }
+  function card(lv, items) {
+    if (!items.length) return '';
+    return '<div class="lvc"><h4>レベル' + lv + 'で変わること</h4><ul>' + items.map(function (it) {
+      return '<li><span class="ic' + (it.tm ? ' tm' : '') + '">' + (it.ic || '') + '</span><span class="tx">' + it.t + (it.v ? '<span class="v">' + it.v + '</span>' : '') + '</span></li>';
+    }).join('') + '</ul></div>';
+  }
+  var SHUF = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B5A48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4c4 0 6 10 10 10h4M17 13l4 4-4 4M3 17h4c1.5 0 2.7-1.4 3.7-3M14 9.5c.8-1.4 1.8-2.5 3-2.5h4M17 3l4 4-4 4"/></svg>';
+  var CLOCK = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B5A48" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  /* とっさの判断 */
+  window.hdChanges = function (p, c) {
+    var a = [];
+    if (c.b && !p.b) a.push({ ic: '<span class="hd-dot bl"></span>', t: '青い丸が加わります。青い丸も、すぐに押します。' });
+    if (c.y && !p.y) a.push({ ic: '<span class="hd-dot y"></span>', t: '黄色の三角が加わります。黄色の三角も、押さずに待ちます。' });
+    if (c.w < p.w) a.push({ ic: CLOCK, tm: 1, t: '表示される時間が短くなります', v: fmtSec(p.w / 1000) + ' → ' + fmtSec(c.w / 1000) });
+    else if (c.w > p.w) a.push({ ic: CLOCK, tm: 1, t: 'そのぶん、表示される時間は少し長くなります', v: fmtSec(p.w / 1000) + ' → ' + fmtSec(c.w / 1000) });
+    return a;
+  };
+  hdBlockEnd = function () {
+    var s = LVS.handan, from = s.lv, ok = hd.err <= 1, st = lvStep('handan', ok, 1);
+    hd.block++;
+    if (hd.block < HD_BLOCKS && st !== 'top') {
+      var head, body = '', btn;
+      if (st === 'up') { head = 'できました。次はレベル' + s.lv + 'です。'; body = card(s.lv, hdChanges(HD_LV[from], HD_LV[s.lv])); btn = 'レベル' + s.lv + 'を始める'; }
+      else if (st === 'down') { head = '次はレベル' + s.lv + 'で続けます。'; btn = '続ける'; }
+      else if (ok) { head = 'できました。'; btn = '続ける'; }
+      else { head = 'もう一度、同じレベルで挑戦しましょう。'; btn = 'もう一度'; }
+      document.getElementById('hd-body').innerHTML =
+        '<div class="kiki-done" style="font-size:34px;">' + head + '</div>' + body +
+        '<div class="btn btn-primary" style="margin:0;padding:15px 56px;font-size:26px;" onclick="hdStart()">' + btn + '</div>';
+    } else hdEnd();
+  };
+  /* 後出しじゃんけん */
+  var ORD_N = { win: '「勝ってください」', lose: '「負けてください」', draw: '「あいこにしてください」' };
+  window.jkChanges = function (p, c) {
+    var a = [];
+    c[0].forEach(function (o) { if (p[0].indexOf(o) < 0) a.push({ ic: '<span class="jo" style="color:' + JK_ORD[o].col + ';border-color:' + JK_ORD[o].col + '">' + JK_ORD[o].t + '</span>', t: ORD_N[o] + 'の指示が加わります' }); });
+    if (c[1] < p[1]) a.push({ ic: CLOCK, tm: 1, t: '答える時間が短くなります', v: fmtSec(p[1]) + ' → ' + fmtSec(c[1]) });
+    if (c[2] && !p[2]) a.push({ ic: SHUF, tm: 1, t: 'グー・チョキ・パーの並び順が、毎回入れ替わります' });
+    if (c[3] && !p[3]) a.push({ ic: '<span style="font-size:22px;font-weight:700;color:#1F2A28">字</span>', tm: 1, t: '指示の文字の色が同じになります。色ではなく、文字を読んで判断します' });
+    return a;
+  };
+  jkBlockEnd = function () {
+    var from = LVS.janken.lv, pass = jk.ok >= 9, st = lvStep('janken', pass, 1); if (pass) jk.blocksOk++;
+    jk.block++;
+    if (jk.block >= 3) return jkEnd();
+    var s = LVS.janken, sub, body = '', btn = '続ける';
+    if (st === 'up') { sub = '次はレベル' + s.lv + 'です。'; body = card(s.lv, jkChanges(JK_LV[from], JK_LV[s.lv])); btn = 'レベル' + s.lv + 'を始める'; }
+    else if (st === 'top') sub = '一番上のレベルです。';
+    else if (st === 'down') sub = '次はレベル' + s.lv + 'で続けます。';
+    else sub = '次もレベル' + s.lv + 'です。';
+    document.getElementById('jk-body').innerHTML = '<div class="jk-mid"><b>' + (pass ? 'できました（10回中 ' + jk.ok + '回）' : '10回中 ' + jk.ok + '回できました') + '</b><span class="lvm-sub">' + sub + '</span>' + body +
+      '<div class="btn btn-primary" style="margin:0;padding:16px 60px;font-size:27px;" onclick="jkNext()">' + btn + '</div></div>';
   };
 })();
 </script>
