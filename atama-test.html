@@ -2976,7 +2976,7 @@ body.rz-skip #scr-rz *, body.rz-skip #course-sheet .csh-in { animation: none !im
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v2.04（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v2.05（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -24307,6 +24307,82 @@ function shSync() {
     var mo = new MutationObserver(function (ms) { ms.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1 && n.tagName !== 'BUDOUX-JA') bxWrap(n); }); if (m.type === 'characterData' || (m.target && m.target.nodeType === 1 && m.target.matches && m.target.matches('.q-panel .q, #ksh-q .ksh-l'))) { var t = m.target.nodeType === 1 ? m.target : m.target.parentElement; if (t && !t.closest('budoux-ja')) bxWrap(t); } }); });
     mo.observe(document.body, { childList: true, subtree: true });
   } catch (e) {}
+})();
+</script>
+<script>
+/* ===== v2.05 終わりの画面の見本（試験版だけ・2026-11-30 松田さん「毎回トレーニングして結果を出すのが大変。どういう動きになるか簡単に試せるもの」） ===== */
+(function () {
+  if (document.title.indexOf('【試験版】') !== 0) return;
+  var G = ['kiki', 'yomu', 'kioku', 'cards', 'tile', 'otsuri', 'kashira', 'kotowaza', 'kofun', 'kami', 'handan', 'janken'];
+  var QUIZ = ['kotowaza', 'kofun', 'kami'];
+  var st = { g: 'handan', lv: 3, ok: true, prev: 0, course: false, pts: 4 };
+  try { var sv = JSON.parse(sessionStorage.getItem('mihon') || 'null'); if (sv) for (var k in sv) st[k] = sv[k]; } catch (e) {}
+  function save() { try { sessionStorage.setItem('mihon', JSON.stringify(st)); } catch (e) {} }
+  var css = '#mh-btn{position:fixed;left:6px;top:50%;margin-top:-29px;z-index:9998;width:58px;height:58px;background:#0A66D8;color:#FFFFFF;font:700 18px/1 -apple-system,system-ui,sans-serif;border:0;border-radius:50%;padding:0;box-shadow:0 4px 16px rgba(0,0,0,.18)}' +
+    '#mh{position:fixed;left:72px;top:96px;z-index:9998;width:min(420px,92vw);max-height:calc(100vh - 116px);overflow:auto;background:#F2F2F7;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,.25);padding:16px;font:16px/1.5 -apple-system,system-ui,sans-serif;color:#1C1C1E;display:none}' +
+    '#mh.on{display:block}#mh h3{margin:0 0 10px;font-size:19px}#mh .mh-c{background:#FFFFFF;border-radius:14px;padding:12px 14px;margin-bottom:10px}' +
+    '#mh .mh-l{font-size:15px;color:#3C3C43;margin-bottom:6px}#mh .mh-r{display:flex;flex-wrap:wrap;gap:6px}' +
+    '#mh button.o{font:inherit;font-size:16px;border:1.5px solid #D1D1D6;background:#FFFFFF;color:#1C1C1E;border-radius:10px;padding:7px 10px;min-height:40px}' +
+    '#mh button.o[aria-pressed=true]{background:#0A66D8;border-color:#0A66D8;color:#FFFFFF}' +
+    '#mh .mh-s{display:flex;align-items:center;gap:10px}#mh .mh-s b{font-size:22px;min-width:3.2em;text-align:center}' +
+    '#mh .mh-go{display:flex;gap:8px;margin-top:4px;position:sticky;bottom:-16px;background:#F2F2F7;padding:10px 0 12px}#mh .mh-go button{flex:1;font:700 18px/1 -apple-system,system-ui,sans-serif;border:0;border-radius:12px;padding:14px;background:#0A66D8;color:#FFFFFF}#mh .mh-go button.sub{background:#FFFFFF;color:#0A66D8;border:1.5px solid #0A66D8}' +
+    '#mh .mh-n{font-size:15px;color:#3C3C43;margin-top:6px}';
+  var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
+  var btn = document.createElement('button'); btn.id = 'mh-btn'; btn.type = 'button'; btn.textContent = '見本'; btn.setAttribute('aria-label', '終わりの画面の見本'); document.body.appendChild(btn);
+  var p = document.createElement('div'); p.id = 'mh'; document.body.appendChild(p);
+  btn.onclick = function () { p.classList.toggle('on'); render(); };
+  function o(lbl, on, act) { return '<button type="button" class="o" aria-pressed="' + (on ? 'true' : 'false') + '" data-a="' + act + '">' + lbl + '</button>'; }
+  function render() {
+    var quiz = QUIZ.indexOf(st.g) >= 0, h = '<h3>終わりの画面の見本</h3>';
+    h += '<div class="mh-c"><div class="mh-l">種目</div><div class="mh-r">' + G.map(function (g) { return o(ACT[g] ? ACT[g].n : g, st.g === g, 'g:' + g); }).join('') + '</div></div>';
+    if (quiz) {
+      h += '<div class="mh-c"><div class="mh-l">' + (st.g === 'kami' ? 'そろえた組' : '正解の数') + '</div><div class="mh-s">' + o('−', false, 'pts:-1') + '<b>' + st.pts + (st.g === 'kami' ? '組' : '問') + '</b>' + o('＋', false, 'pts:1') + '</div></div>';
+    } else {
+      h += '<div class="mh-c"><div class="mh-l">今回</div><div class="mh-r">' + o('クリアした', st.ok, 'ok:1') + o('届かなかった', !st.ok, 'ok:0') + '</div>' +
+        '<div class="mh-l" style="margin-top:10px">' + (st.ok ? 'クリアしたレベル' : '挑戦したレベル') + '</div><div class="mh-s">' + o('−', false, 'lv:-1') + '<b>レベル' + st.lv + '</b>' + o('＋', false, 'lv:1') + '</div>' +
+        '<div class="mh-l" style="margin-top:10px">前回</div><div class="mh-s">' + o('−', false, 'pv:-1') + '<b>' + (st.prev ? 'レベル' + st.prev : 'なし') + '</b>' + o('＋', false, 'pv:1') + '</div></div>';
+    }
+    h += '<div class="mh-c"><div class="mh-l">どこから遊んだか</div><div class="mh-r">' + o('好きな種目から', !st.course, 'c:0') + o('今日の脳トレの途中', st.course, 'c:1') + '</div></div>';
+    h += '<div class="mh-go"><button type="button" data-a="show">結果を出す</button><button type="button" class="sub" data-a="replay">もう一度再生</button></div>';
+    h += '<div class="mh-n">見本の数字で終わりの画面を出します。記録は残りません。画面を押すと動きを飛ばせます。</div>';
+    p.innerHTML = h;
+  }
+  p.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-a]'); if (!b) return; var a = b.getAttribute('data-a'), kv = a.split(':');
+    if (kv[0] === 'g') st.g = kv[1];
+    else if (kv[0] === 'ok') st.ok = kv[1] === '1';
+    else if (kv[0] === 'lv') st.lv = Math.max(1, Math.min(10, st.lv + (+kv[1])));
+    else if (kv[0] === 'pv') st.prev = Math.max(0, Math.min(10, st.prev + (+kv[1])));
+    else if (kv[0] === 'pts') st.pts = Math.max(0, Math.min(5, st.pts + (+kv[1])));
+    else if (kv[0] === 'c') st.course = kv[1] === '1';
+    else if (a === 'show' || a === 'replay') { save(); mhShow(); return; }
+    save(); render();
+  });
+  function mhShow() {
+    var g = st.g, L = st.lv, x = { game: g, r: {}, real: {}, prev: null };
+    try {
+      if (QUIZ.indexOf(g) >= 0) { x.r = { pts: st.pts }; }
+      else if (g === 'kiki') { window.kk = { cleared: st.ok ? L : 0, start: L, correct: st.ok ? 4 : 2, total: 4 }; x.r = { dan: L }; x.prev = st.prev || null; }
+      else if (g === 'kioku') { window.kioku = Object.assign(window.kioku || {}, { best: st.ok ? L + 2 : 0 }); x.prev = st.prev ? st.prev + 2 : null; }
+      else {
+        LVS[g] = { lv: L, start: L, best: st.ok ? L : 0, before: st.prev || null, fails: 0, oks: 0, active: false };
+        if (g === 'handan') window.hd = { ok: st.ok ? 29 : 24, tot: 30, rts: [0.72, 0.81, 0.79], block: 3, done: true };
+        if (g === 'janken') window.jk = { blocksOk: st.ok ? 3 : 1, t: [], done: true };
+        if (g === 'yomu') window.ymf = { ok: st.ok ? 6 : 3, total: 6 };
+        if (g === 'otsuri') { record._ots0 = [record.otsuriCorrect - (st.ok ? 6 : 4), record.otsuriAnswered - 6]; }
+        if (g === 'cards') record._cardMiss0 = record.cardsMiss - (st.ok ? 1 : 6);
+        if (g === 'tile') record._tileMiss0 = record.numsMiss - (st.ok ? 0 : 3);
+      }
+      if (st.course) {
+        ensureCourse(); course.active = true; course.club = false; course.i = 1;
+        course.items.forEach(function (it, i) { it.done = i <= 1; });
+        courseSheet();
+      } else { if (window.course) course.active = false; courseSheetHide(); }
+    } catch (e) {}
+    p.classList.remove('on');
+    var ks = window.kshStat; if (g === 'kashira') window.kshStat = function () { return { ok: st.ok ? 9 : 6, n: 10 }; };
+    try { window.rzOpen(x); } finally { window.kshStat = ks; }
+  }
 })();
 </script>
 <div style="position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:9999;background:#FFE7A8;color:#6B4A00;font:700 13px/1.6 sans-serif;padding:2px 12px;border-radius:999px;pointer-events:none;">試験版・記録は保存しません</div>
