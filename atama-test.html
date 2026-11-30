@@ -2819,7 +2819,7 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v1.96（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v1.97（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -3562,7 +3562,7 @@ body.sheet-on .screen.active .pad, body.sheet-on #kiki-body { padding-bottom: 15
     <div class="appbar">
       <div class="left">
         <span class="icchip" style="background:var(--season-pale);"><svg viewBox="0 0 24 24"><use href="#ic-yunomi"></use></svg></span>
-        <span class="t">今日できたこと</span>
+        <span class="t">本日の記録</span>
       </div>
       <span class="badge" id="sum-date"></span>
     </div>
@@ -19702,7 +19702,7 @@ function applySummaryMode() {
   var g = document.getElementById('sum-guide');
   if (g) g.textContent = mid ? 'ここまでにこれだけできました。続けて練習できます。' : 'お疲れ様でした。今日は、これだけできました。';
   var t = document.querySelector('#scr-summary .appbar .t');
-  if (t) t.textContent = mid ? 'ここまでにできたこと' : '今日できたこと';
+  if (t) t.textContent = mid ? 'ここまでの記録' : '本日の記録';
   var memo = document.getElementById('sum-memo'); if (memo) memo.style.display = mid ? 'none' : '';
   var be = document.getElementById('sum-btns-end'); if (be) be.style.display = mid ? 'none' : 'flex';
   var bm = document.getElementById('sum-btns-mid'); if (bm) bm.style.display = mid ? 'flex' : 'none';
@@ -22000,7 +22000,7 @@ function tabiManSeal(k) { return '<div class="cd-man">' + tabiSeal('満了', k +
    「脳トレの入口」(scr-nt) はホーム（今日のメニュー）に一本化。 ===== */
 var shStarted = false, shBackEl = null;
 var SH_GAME = ['scr-quiz','scr-cards','scr-nums','scr-kotoba','scr-sagi','scr-line','scr-odai','scr-otsuri','scr-kami','scr-kioku','scr-kiki','scr-janken','scr-handan','scr-yomu','scr-drl','scr-chk'];
-var SH_TITLE = { 'scr-gv':'使い方','scr-guide':'使い方','scr-explain':'種目の説明','scr-rest':'ひと休み','scr-drl':'準備運動','scr-chk':'力だめし','scr-review':'ふりかえり','scr-brain':'7つの力','scr-summary':'今日できたこと','scr-cat-asobi':'好きな種目を選ぶ','scr-pick':'練習を選ぶ','scr-qr':'スマホの練習','scr-login':'会員証をかざす','scr-staff':'会員の登録（スタッフ用）','scr-tree':'みんなの紅葉','scr-seki':'私の記録','scr-drill':'準備運動' };
+var SH_TITLE = { 'scr-gv':'使い方','scr-guide':'使い方','scr-explain':'種目の説明','scr-rest':'ひと休み','scr-drl':'準備運動','scr-chk':'力だめし','scr-review':'ふりかえり','scr-brain':'7つの力','scr-summary':'本日の記録','scr-cat-asobi':'好きな種目を選ぶ','scr-pick':'練習を選ぶ','scr-qr':'スマホの練習','scr-login':'会員証をかざす','scr-staff':'会員の登録（スタッフ用）','scr-tree':'みんなの紅葉','scr-seki':'私の記録','scr-drill':'準備運動' };
 var SH_NOBACK = ['scr-home','scr-summary','scr-review','scr-rest'];
 var SH_BACKSEL = ['[onclick*="Exit("]','[onclick*="ntExitGame"]','.chk-quit','.ex-foot .ex-back','[onclick*="ntExplainBack"]','[onclick*="stopCam(); goHome"]','[onclick*="staffReset(); goHome"]','[onclick*="goHome()"]','[onclick*="showNt()"]','[onclick*="scr-cat-asobi"]','[onclick*="drList()"]','[onclick*="showBrain()"]','[onclick*="showSeki()"]','[onclick*="gvDone()"]','.gd-skip'];
 var SH_ICON = { back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -22389,7 +22389,7 @@ function shSync() {
     var _sy = shSync;
     shSync = function () { _sy.apply(this, arguments); try {
       var a = document.querySelector('.screen.active'); if (!a || a.id !== 'scr-summary') return;
-      var t = document.getElementById('sh-title'), want = (typeof summaryMode !== 'undefined' && summaryMode !== 'end') ? 'ここまでの記録' : '今日できたこと';
+      var t = document.getElementById('sh-title'), want = (typeof summaryMode !== 'undefined' && summaryMode !== 'end') ? 'ここまでの記録' : '本日の記録';
       if (t && t.textContent !== want) { t.textContent = want; t.__sh = want; }
     } catch (e) {} };
     var ds = document.querySelector('.sh-door[onclick="show(\'scr-cat-asobi\')"] .s'); if (ds) ds.textContent = 'どれでも、何回でも';
