@@ -2713,6 +2713,16 @@ body.rz-on #course-sheet .csh-tx span { font-size: 20px; }
 .kk2 .rz2-hd { padding: 20px 24px 0; }
 .kk2-md { font-size: 18px; font-weight: 700; color: #3F4A47; margin-bottom: 2px; }
 .kk2 .rz2-hd h3 { font-size: 30px; }
+/* ===== v2.09 力の名前＝焼き物の札（全画面で同じ形）（2026-11-30 松田さん「オにしてみてください」） ===== */
+.pwp { display: inline-flex !important; align-items: center; width: fit-content; color: #FFFDF6 !important; padding: .2em .7em .24em !important; border-radius: .5em !important; font-weight: 700 !important; font-style: normal; letter-spacing: .04em; white-space: nowrap; line-height: 1.25 !important;
+  background: var(--k) !important;
+  background: linear-gradient(color-mix(in srgb, var(--k) 80%, #fff) 0%, var(--k) 42%, color-mix(in srgb, var(--k) 80%, #000) 100%) !important;
+  box-shadow: 0 .08em .14em rgba(0,0,0,.28), inset 0 0 0 .06em rgba(255,255,255,.38), inset 0 .12em .1em rgba(255,255,255,.26), inset 0 -.1em .1em rgba(0,0,0,.2) !important;
+  text-shadow: 0 .05em .03em rgba(0,0,0,.35); }
+.pwp[style*="display: none"], .pwp[style*="display:none"] { display: none !important; }
+#sh-course .cs-step .nt-lb b.sh-pw.pwp { font-size: 18px !important; }
+#sh-pow.pwp { font-size: 20px; margin-left: 12px; }
+.ex-pow:has(.pwp) { background: none !important; padding-left: 0 !important; padding-right: 0 !important; }
 </style>
 </head>
 <body>
@@ -3049,7 +3059,7 @@ body.rz-on #course-sheet .csh-tx span { font-size: 20px; }
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v2.08（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v2.09（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -24444,6 +24454,32 @@ function shSync() {
   try {
     var mo = new MutationObserver(function (ms) { ms.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1 && n.tagName !== 'BUDOUX-JA') bxWrap(n); }); if (m.type === 'characterData' || (m.target && m.target.nodeType === 1 && m.target.matches && m.target.matches('.q-panel .q, #ksh-q .ksh-l'))) { var t = m.target.nodeType === 1 ? m.target : m.target.parentElement; if (t && !t.closest('budoux-ja')) bxWrap(t); } }); });
     mo.observe(document.body, { childList: true, subtree: true });
+  } catch (e) {}
+})();
+</script>
+<script>
+/* ===== v2.09 力の名前＝焼き物の札（全画面で同じ形）（2026-11-30） ===== */
+(function () {
+  var MAP = null, SEL = 'b,span,small,em,i,p,strong';
+  function map() { if (!MAP) { MAP = {}; BRAIN.forEach(function (b) { MAP[ntPower(b)] = b; }); } return MAP; }
+  function one(e) {
+    if (!e || e.nodeType !== 1 || e.childElementCount) return;
+    var b = map()[(e.textContent || '').trim()];
+    if (!b) { if (e.classList.contains('pwp')) { e.classList.remove('pwp'); e.style.removeProperty('color'); } return; }
+    if (e.closest('#mh, #mp, svg, budoux-ja')) return;
+    if (!e.classList.contains('pwp')) e.classList.add('pwp');
+    if (e.style.getPropertyValue('--k') !== b.ink) e.style.setProperty('--k', b.ink);
+    if (e.style.getPropertyPriority('color') !== 'important') e.style.setProperty('color', '#FFFDF6', 'important');
+  }
+  function scan(root) { if (!root || root.nodeType !== 1) return; if (root.matches(SEL)) one(root); var l = root.querySelectorAll(SEL); for (var i = 0; i < l.length; i++) one(l[i]); }
+  window.pwpScan = scan;
+  try {
+    scan(document.body);
+    new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) { var m = ms[i];
+        if (m.type === 'characterData') one(m.target.parentElement);
+        else { one(m.target); for (var j = 0; j < m.addedNodes.length; j++) scan(m.addedNodes[j]); } }
+    }).observe(document.body, { childList: true, characterData: true, subtree: true });
   } catch (e) {}
 })();
 </script>
