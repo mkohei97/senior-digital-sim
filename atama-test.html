@@ -2982,6 +2982,13 @@ body:has(.screen.active .mdc) #sh-prog { display: none !important; }
 .mb-bub { position: relative; padding: 10px 22px; border-radius: 18px; background: #FFFFFF; box-shadow: 0 2px 10px rgba(20,40,34,.08); font-size: 25px; font-weight: 700; line-height: 1.4; color: #12261F; white-space: nowrap; }
 .mb-bub::before { content: ''; position: absolute; left: -11px; top: 50%; margin-top: -9px; border: 9px solid transparent; border-right: 12px solid #FFFFFF; border-left: 0; }
 .mb-bub.ng { color: #7A3A00; }
+
+/* ===== v2.18 めばえの吹き出し：全部の種目で同じ形 ===== */
+.mb { display: flex !important; align-items: center; justify-content: center; gap: 12px; min-height: 84px; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+.kioku-status:has(.mb-bub) { background: none !important; border: 0 !important; box-shadow: none !important; }
+#kio-status-tx.mb { min-height: 0; }
+.kioku-status .mb-ch { width: 38px; height: 50px; }
+.kioku-status .mb-bub { font-size: 22px; padding: 6px 16px; }
 </style>
 </head>
 <body>
@@ -3318,7 +3325,7 @@ body:has(.screen.active .mdc) #sh-prog { display: none !important; }
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v2.17（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v2.18（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -24787,6 +24794,25 @@ window.nbFix = function (root) {
   var MK = { kiku: '内容と要点を正しくつかむ', yomu: '内容と要点を正しくつかむ', oboeru: '正確に覚えておく', mitsukeru: '必要なものに気づき、見つけ出す', kazu: '素早く正確に計算する', kotoba: '素早く思い出す', handan: '素早く正しく決める' };
   function mark(h, k) { ['頭の中で', 'したことを'].forEach(function (w) { h = h.replace(w, '<span class="nb">' + w + '</span>'); }); return k && h.indexOf(k) >= 0 ? h.replace(k, '<mark class="wz-mk">' + k + '</mark>') : h; }
   function bullets(lines) { var a = []; lines.forEach(function (l) { String(l).split('。').forEach(function (x) { x = x.trim(); if (x) a.push(x + '。'); }); }); return a; }
+  /* ルールの文（v2.18）：表示されるもの → すること → 終わり方 の順に、1文ずつ。レベルで変わる所はレベルに合わせる */
+  var RULES = {
+    kiki: function () { return ['電話やお店での会話、駅のアナウンスなどが音声で流れます。', '聞き終えたら、内容についての問題に答えます。']; },
+    yomu: function () { return ['文章に、決まった速さで色が付いていきます。', '色の付いた所を目で追って読みます。', '読み終えたら、内容についての問題に2問答えます。']; },
+    kioku: function () { return ['4つの絵が1つずつ順番に光ります。', '光り終わったら、同じ順番で絵を押します。', '正解すると覚える数が1つ増えます。']; },
+    cards: function (lv) { var c = (typeof CARD_LV !== 'undefined' && CARD_LV[lv]) || {}, a = []; if (c.pv) a.push('初めに' + c.pv + '秒間、すべてのカードの絵が表示されます。'); a.push('裏返しのカードを2枚めくります。', '同じ絵なら表のまま残り、違う絵なら裏に戻ります。', 'すべてそろえると終了です。'); return a; },
+    tile: function (lv) { var t = (typeof TILE_LV !== 'undefined' && TILE_LV[lv]) || {};
+      return ['ばらばらに並んだ' + (t.alt ? '数字とひらがな' : '数字') + 'が表示されます。', t.alt ? '数字とひらがなを1→あ→2→い…の順に押します。' : (t.rev ? '数字を' + t.n + 'から1へ逆の順に押します。' : '数字を1から順に押します。'), 'すべて押すと終了です。']; },
+    otsuri: function () { return ['買い物の金額と支払ったお金が表示されます。', 'お釣りを計算して、4つの中から選びます。']; },
+    kashira: function () { return ['「果物で『み』から始まるものは？」のような問題が表示されます。', '時間内に、当てはまる言葉を4つの中から選びます。']; },
+    kotowaza: function () { return ['ことわざの【？】に入る言葉を3つの中から選びます。', '後半は、意味に合うことわざを選びます。']; },
+    kofun: function () { return ['大阪や藤井寺・羽曳野にまつわる問題が表示されます。', '3つの中から答えを選びます。', '答えのあとに短い説明が表示されます。']; },
+    kami: function () { return ['上の句と下の句が左右に分かれて表示されます。', '上の句を押してから、続きの下の句を押します。']; },
+    handan: function (lv) { var c = (typeof HD_LV !== 'undefined' && HD_LV[lv]) || {};
+      return [(c.b ? '緑の丸と青い丸' : '緑の丸') + 'が表示されたら、すぐに押します。', (c.y ? '赤い×と黄色の三角' : '赤い×') + 'が表示されたら、押さずに待ちます。']; },
+    janken: function (lv) { var o = ((typeof JK_LV !== 'undefined' && JK_LV[lv]) || [['win']])[0].map(function (k) { return '「' + JK_ORD[k].cmd + '」'; });
+      return ['相手の手が表示されます。', '続けて' + o.join('') + (o.length > 2 ? 'のどれかが' : (o.length > 1 ? 'のどちらかが' : 'と')) + '表示されます。', 'そのとおりになる手をグー・チョキ・パーから選びます。']; }
+  };
+  window.WZ_RULES = RULES;
   var wz = null;
   function title() { try { if (course && course.active) return '今日の脳トレ　' + Math.min(course.items.length, course.i + 1) + '／' + course.items.length; } catch (e) {} return 'トレーニングの説明'; }
   function sync(anim) {
@@ -24837,7 +24863,7 @@ window.nbFix = function (root) {
         var demo = eb.querySelector('.ex-btns [onclick*="ntDemo"]');
         var lv = 0; try { if (typeof LV_GAMES !== 'undefined' && LV_GAMES.indexOf(g) >= 0) lv = lvStart(g); else if (g === 'kioku') lv = kiokuStartLevel() - 2; } catch (x) {}
         if (go.parentNode) go.parentNode.removeChild(go); if (demo && demo.parentNode) demo.parentNode.removeChild(demo);
-        open({ g: g, name: a.n, pic: ntIco(g, a), lines: lines, meta0: e.meta && e.meta[0], lv: lv, demo: demo, go: go, back: function () { ntExplainBack(); } });
+        open({ g: g, name: a.n, pic: ntIco(g, a), lines: (RULES[g] ? RULES[g](lv) : lines), meta0: e.meta && e.meta[0], lv: lv, demo: demo, go: go, back: function () { ntExplainBack(); } });
       } catch (x) {}
       return r;
     };
@@ -24853,7 +24879,7 @@ window.nbFix = function (root) {
         var go = document.createElement('div'); go.textContent = '始める'; go.onclick = function () { wzOff(); show('scr-kiki'); kkStart(); };
         wzOff();
         open({ g: 'kiki', name: ACT.kiki.n, pic: '<span class="gimg gi-talk" aria-hidden="true"></span>',
-          lines: ['電話や駅のアナウンス、お店での会話など、暮らしの中の短い話が流れます。', '聞き終えたら、内容についての問題に答えます。'],
+          lines: RULES.kiki(),
           meta0: '4題・約3分', lv: kkStartStep(), snd: snd, go: go, back: function () { startKiki(); } });
         show('scr-explain');
       } catch (x) {}
@@ -25029,6 +25055,52 @@ window.nbFix = function (root) {
       m.classList.add('mb'); m.style.color = '';
       m.innerHTML = '<span class="mb-ch ' + (ok ? 'ok' : 'ng') + '" aria-hidden="true"></span><span class="mb-bub ' + (ok ? 'ok' : 'ng') + '">' + esc(say(t, ok)) + '</span>';
     };
+  } catch (e) {}
+})();
+</script>
+
+<script>
+/* ===== v2.18 プレイ中のひとこと：全部の種目で、めばえの吹き出しにそろえる。お客様を上からほめる・なだめる言い方をやめる（2026-12-01 松田さん「揃える」） ===== */
+(function () {
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var IDS = ['quiz-msg', 'koto-msg', 'ots-msg', 'jk-msg', 'ksh-msg', 'kiki-msg', 'ym-msg', 'nums-msg', 'cards-msg', 'kio-status-tx', 'ots-shiki-tx'];
+  /* 返すもの：{mb:true, ok, line}＝めばえの吹き出し／{plain:'…'}＝店の言葉のまま言い直す／null＝そのまま */
+  function conv(t) {
+    t = String(t || '').replace(/​/g, '').replace(/\s+/g, ' ').trim(); if (!t) return null;
+    var m;
+    if (/^正解です/.test(t)) { m = t.match(/次はレベル(\d+)です/); return { mb: 1, ok: 1, line: '正解や！' + (m ? ' 次はレベル' + m[1] + 'やで' : '') }; }
+    if ((m = t.match(/^(時間になりました。)?正解は「(.+)」でした$/))) return { mb: 1, ok: 0, line: (m[1] ? '時間切れや…。' : '') + '正解は「' + m[2] + '」やった' + (m[1] ? '' : '…') };
+    if ((m = t.match(/^(時間になりました。)?(.+)は「(.+)」です$/))) return { mb: 1, ok: 0, line: (m[1] ? '時間切れや…。' : '') + m[2] + 'は「' + m[3] + '」やった' + (m[1] ? '' : '…') };
+    if ((m = t.match(/^答えは「(.+)」。/))) return { mb: 1, ok: 0, line: '答えは「' + m[1] + '」やった…' };
+    if ((m = t.match(/^お釣りは ?([\d,]+) ?円でした。$/))) return { mb: 1, ok: 0, line: 'お釣りは' + m[1] + '円やった…' };
+    if (t === 'その調子です。') return { mb: 1, ok: 1, line: 'そろった！' };
+    if (/^違いました。/.test(t)) return { mb: 1, ok: 0, line: '違う絵やった…' };
+    if ((m = t.match(/^次は (.+) です。ゆっくり/))) return { mb: 1, ok: 0, line: '次は' + m[1] + 'やった…' };
+    if ((m = t.match(/^今は (.+) を探しましょう。$/))) return { mb: 1, ok: 0, line: '今は' + m[1] + 'を探すんやった…' };
+    if ((m = t.match(/^その調子です。次は(.+)です$/))) return { mb: 1, ok: 1, line: '正解や！ 次は' + m[1] + 'やで' };
+    if (t === 'ゆっくりで大丈夫です') return { mb: 1, ok: 0, line: '順番、間違えてもうた…' };
+    if (/^もう一度見ましょう。/.test(t)) return { mb: 1, ok: 0, line: 'もう一回、よう見とこ' };
+    if (t === 'よく挑戦しました。次もこの続きからです。') return { plain: '次回も、この続きから始めます。' };
+    if (/^3回ともできました。/.test(t)) return { plain: '3回ともそろいました。' };
+    if (/^もう一度挑戦しましょう。ゆっくりで大丈夫です。$/.test(t)) return { plain: 'もう一度、同じレベルに挑戦します。' };
+    var t2 = t.replace(/お見事です。?|お見事。?|素晴らしい。?|ゆっくりで大丈夫です。?|この調子でどうぞ。?|大丈夫、/g, '').trim();
+    if (t2 !== t) return { plain: t2 };
+    return null;
+  }
+  window.mbConv = conv;
+  function apply(el) {
+    if (!el || el.querySelector('.mb-bub')) return;
+    var raw = el.textContent, r = conv(raw); if (!r) { el.classList.remove('mb'); return; }
+    if (r.mb) { el.classList.add('mb'); el.style.color = ''; el.innerHTML = '<span class="mb-ch ' + (r.ok ? 'ok' : 'ng') + '" aria-hidden="true"></span><span class="mb-bub ' + (r.ok ? 'ok' : 'ng') + '">' + esc(r.line) + '</span>'; }
+    else if (r.plain !== raw.trim()) { el.classList.remove('mb'); el.textContent = r.plain; }
+  }
+  function owner(n) { while (n && n !== document.body) { if (n.nodeType === 1 && n.id && IDS.indexOf(n.id) >= 0) return n; n = n.parentNode; } return null; }
+  try {
+    new MutationObserver(function (ms) {
+      var seen = [];
+      for (var i = 0; i < ms.length; i++) { var o = owner(ms[i].target); if (o && seen.indexOf(o) < 0) seen.push(o); }
+      seen.forEach(apply);
+    }).observe(document.body, { childList: true, characterData: true, subtree: true });
   } catch (e) {}
 })();
 </script>
