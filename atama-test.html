@@ -2989,6 +2989,25 @@ body:has(.screen.active .mdc) #sh-prog { display: none !important; }
 #kio-status-tx.mb { min-height: 0; }
 .kioku-status .mb-ch { width: 38px; height: 50px; }
 .kioku-status .mb-bub { font-size: 22px; padding: 6px 16px; }
+
+/* ===== v2.19 ===== */
+/* 確認の窓：並ぶボタンは同じ大きさ（色だけで主従を分ける） */
+.c3-ft button, .c3-ft .sh-pbtn, .c3-ft .sh-sbtn { min-width: 200px; height: 68px !important; min-height: 68px !important; padding: 0 28px !important; font-size: 24px !important; box-sizing: border-box; }
+/* 種目の一覧・力だめし・設定の画面には、今日の脳トレの進み具合（左下）を表示しない */
+body:has(#scr-cat-asobi.active) #course-bar, body:has(#scr-pick.active) #course-bar, body:has(#scr-chk.active) #course-bar, body:has(#c3-ov.on) #course-bar { display: none !important; }
+
+/* 今日の脳トレの途中：左下に浮かせた表示（n／4・ひと休み）は置かない＝種目の画面の中身に重なるため。
+   進み具合は説明の画面の題と、種目が終わったあとの帯で伝える。ひと休みは上の帯の左のボタン（クラブの時間割は今までどおり） */
+body:not(.club-on) #course-bar { display: none !important; }
+/* 音読聞き取り：聞く画面を1画面に収める（下の補足の行は置かない＝ルールの画面へ移した） */
+.kk-hint:empty { display: none !important; }
+#scr-kiki .kiki-body { --kv: clamp(100px, calc(100dvh - 620px), 170px); gap: clamp(10px, calc((100dvh - 630px) / 10), 26px) !important; }
+#scr-kiki #kiki-vis { width: var(--kv) !important; height: var(--kv) !important; }
+#scr-kiki #kiki-vis .core { width: calc(var(--kv) * .73) !important; height: calc(var(--kv) * .73) !important; }
+#scr-kiki #kiki-vis .core svg { width: calc(var(--kv) * .4) !important; height: calc(var(--kv) * .4) !important; }
+/* ひと休みの画面：並ぶボタンは同じ大きさ・2行目は本文の色で文にする */
+.rest-btns .btn { min-width: 250px; height: 74px; padding: 0 32px !important; font-size: 26px !important; display: inline-flex !important; align-items: center; justify-content: center; box-sizing: border-box; }
+.rest-box > span { color: #1F2A28 !important; font-size: 24px !important; }
 </style>
 </head>
 <body>
@@ -3325,7 +3344,7 @@ body:has(.screen.active .mdc) #sh-prog { display: none !important; }
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v2.18（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v2.19（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -6869,7 +6888,7 @@ function kkListen() {
     '<div class="kiki-btnrow">' +
     (c.re ? '<div class="btn-outline" id="kk-re" onclick="kkReplay()"><svg viewBox="0 0 24 24"><use href="#ic-replay"></use></svg>もう一度聞く</div>' : '') +
     '<div class="btn btn-primary" style="margin:0;padding:15px 40px;font-size:25px;" onclick="kkQuiz()">' + (it.kind === 'push' ? 'ボタンを押す' : (c.pre ? '答える' : '問題に進む')) + '</div></div>' +
-    '<div class="kk-hint" id="kk-hint">' + (c.re ? '聞いたあとに問題が表示されます。聞き直しは1回までです' : '聞いたあとに問題が表示されます。1回で聞き取りましょう') + '</div>' +
+    '<div class="kk-hint" id="kk-hint"></div>' +
     '<div style="font-size:18px;color:#8B857A;">音声: Gemini（AIで作った声）</div>';
   kk.up = false;
   setTimeout(kkPlayItem, 500);
@@ -20909,7 +20928,7 @@ function ntRest() {
   var it = course.items[course.i], n = course.items.length, d = course.items.filter(function (x) { return x.done; }).length;
   document.getElementById('rest-body').innerHTML =
     '<div class="panel rest-box"><div class="rest-ic"><svg viewBox="0 0 24 24"><use href="#ic-yunomi"></use></svg></div>' +
-    '<b>ひと休み中です</b><span>今日の脳トレ　' + d + '／' + n + ' まで できました</span>' +
+    '<b>ひと休み中です</b><span>' + (d ? '今日の脳トレは、' + n + 'つのうち' + d + 'つが済んでいます。' : '今日の脳トレは、1つ目の途中です。') + '</span>' +
     '<div class="rest-btns"><div class="btn btn-primary" style="margin:0;padding:16px 56px;font-size:26px;" onclick="ntRestBack()">続きから</div>' +
     '<div class="btn btn-white" style="margin:0;padding:14px 40px;font-size:23px;" onclick="courseQuit()">今日はここまで</div></div></div>';
   show('scr-rest');
@@ -24784,7 +24803,7 @@ window.nbFix = function (root) {
     return a.length ? '<dl class="wz-fx wz-a wz-a4">' + a.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>' : '';
   }
   /* 回数と時間は、灰色の札にせず、やり方の最後の1文にする（灰色の補足を置かない＝2026-12-01 松田さん） */
-  function total(meta0) { var t = String(meta0 || '').trim(); return t ? ['全部で' + esc(t.replace(/・/g, '、')) + 'です。'] : []; }
+  function total(meta0) { var t = String(meta0 || '').trim(); return t ? ['全部で' + esc(t.replace(/・/g, '、')) + 'です'] : []; }
   function scale(lv) { var h = '<span>1</span>'; for (var i = 1; i <= 10; i++) h += '<i class="' + (i < lv ? 'd' : (i === lv ? 'c' : '')) + '"></i>'; return '<div class="wz-sc wz-a wz-a2" aria-hidden="true">' + h + '<span>10</span></div>'; }
   function msCrit(g, lv) {
     var h = window.rzMsHtml ? rzMsHtml(g, lv) : '', c = CRIT[g], row = c ? '<div><dt>' + esc(c[0]) + '</dt><dd>' + esc(c[1]) + '</dd></div>' : '';
@@ -24793,24 +24812,25 @@ window.nbFix = function (root) {
   /* 力の説明の中で、いちばん大事な所（マーカーを引く） */
   var MK = { kiku: '内容と要点を正しくつかむ', yomu: '内容と要点を正しくつかむ', oboeru: '正確に覚えておく', mitsukeru: '必要なものに気づき、見つけ出す', kazu: '素早く正確に計算する', kotoba: '素早く思い出す', handan: '素早く正しく決める' };
   function mark(h, k) { ['頭の中で', 'したことを'].forEach(function (w) { h = h.replace(w, '<span class="nb">' + w + '</span>'); }); return k && h.indexOf(k) >= 0 ? h.replace(k, '<mark class="wz-mk">' + k + '</mark>') : h; }
-  function bullets(lines) { var a = []; lines.forEach(function (l) { String(l).split('。').forEach(function (x) { x = x.trim(); if (x) a.push(x + '。'); }); }); return a; }
+  /* v2.19：箇条書きは文末に句点を打たない。{…}＝その種目で「すること」にマーカーを引く */
+  function bullets(lines) { var a = []; lines.forEach(function (l) { String(l).split('。').forEach(function (x) { x = x.trim(); if (x) a.push(x.replace(/\{([^}]+)\}/g, '<mark class="wz-mk">$1</mark>')); }); }); return a; }
   /* ルールの文（v2.18）：表示されるもの → すること → 終わり方 の順に、1文ずつ。レベルで変わる所はレベルに合わせる */
   var RULES = {
-    kiki: function () { return ['電話やお店での会話、駅のアナウンスなどが音声で流れます。', '聞き終えたら、内容についての問題に答えます。']; },
-    yomu: function () { return ['文章に、決まった速さで色が付いていきます。', '色の付いた所を目で追って読みます。', '読み終えたら、内容についての問題に2問答えます。']; },
-    kioku: function () { return ['4つの絵が1つずつ順番に光ります。', '光り終わったら、同じ順番で絵を押します。', '正解すると覚える数が1つ増えます。']; },
-    cards: function (lv) { var c = (typeof CARD_LV !== 'undefined' && CARD_LV[lv]) || {}, a = []; if (c.pv) a.push('初めに' + c.pv + '秒間、すべてのカードの絵が表示されます。'); a.push('裏返しのカードを2枚めくります。', '同じ絵なら表のまま残り、違う絵なら裏に戻ります。', 'すべてそろえると終了です。'); return a; },
+    kiki: function (lv) { var c = (typeof KK_STEPS !== 'undefined' && KK_STEPS[lv]) || { re: 1 }; return ['電話やお店での会話、駅のアナウンスなどが音声で流れます。', '聞き終えたら、{内容についての問題に答えます}。', c.re ? '聞き直しは1回までです。' : '音声が流れるのは1回だけです。']; },
+    yomu: function () { return ['文章に、決まった速さで色が付いていきます。', '色の付いた所を{目で追って読みます}。', '読み終えたら、内容についての問題に2問答えます。']; },
+    kioku: function () { return ['4つの絵が1つずつ順番に光ります。', '光り終わったら、{同じ順番で絵を押します}。', '正解すると覚える数が1つ増えます。']; },
+    cards: function (lv) { var c = (typeof CARD_LV !== 'undefined' && CARD_LV[lv]) || {}, a = []; if (c.pv) a.push('初めに' + c.pv + '秒間、すべてのカードの絵が表示されます。'); a.push('裏返しのカードを{2枚めくります}。', '同じ絵なら表のまま残り、違う絵なら裏に戻ります。', 'すべてそろえると終了です。'); return a; },
     tile: function (lv) { var t = (typeof TILE_LV !== 'undefined' && TILE_LV[lv]) || {};
-      return ['ばらばらに並んだ' + (t.alt ? '数字とひらがな' : '数字') + 'が表示されます。', t.alt ? '数字とひらがなを1→あ→2→い…の順に押します。' : (t.rev ? '数字を' + t.n + 'から1へ逆の順に押します。' : '数字を1から順に押します。'), 'すべて押すと終了です。']; },
-    otsuri: function () { return ['買い物の金額と支払ったお金が表示されます。', 'お釣りを計算して、4つの中から選びます。']; },
-    kashira: function () { return ['「果物で『み』から始まるものは？」のような問題が表示されます。', '時間内に、当てはまる言葉を4つの中から選びます。']; },
-    kotowaza: function () { return ['ことわざの【？】に入る言葉を3つの中から選びます。', '後半は、意味に合うことわざを選びます。']; },
-    kofun: function () { return ['大阪や藤井寺・羽曳野にまつわる問題が表示されます。', '3つの中から答えを選びます。', '答えのあとに短い説明が表示されます。']; },
-    kami: function () { return ['上の句と下の句が左右に分かれて表示されます。', '上の句を押してから、続きの下の句を押します。']; },
+      return ['ばらばらに並んだ' + (t.alt ? '数字とひらがな' : '数字') + 'が表示されます。', t.alt ? '数字とひらがなを{1→あ→2→い…の順に押します}。' : (t.rev ? '数字を{' + t.n + 'から1へ逆の順に押します}。' : '数字を{1から順に押します}。'), 'すべて押すと終了です。']; },
+    otsuri: function () { return ['買い物の金額と支払ったお金が表示されます。', '{お釣りを計算}して、4つの中から選びます。']; },
+    kashira: function () { return ['「果物で『み』から始まるものは？」のような問題が表示されます。', '時間内に、{当てはまる言葉}を4つの中から選びます。']; },
+    kotowaza: function () { return ['ことわざの【？】に{入る言葉}を3つの中から選びます。', '後半は、{意味に合うことわざ}を選びます。']; },
+    kofun: function () { return ['大阪や藤井寺・羽曳野にまつわる問題が表示されます。', '3つの中から{答えを選びます}。', '答えのあとに短い説明が表示されます。']; },
+    kami: function () { return ['上の句と下の句が左右に分かれて表示されます。', '上の句を押してから、{続きの下の句を押します}。']; },
     handan: function (lv) { var c = (typeof HD_LV !== 'undefined' && HD_LV[lv]) || {};
-      return [(c.b ? '緑の丸と青い丸' : '緑の丸') + 'が表示されたら、すぐに押します。', (c.y ? '赤い×と黄色の三角' : '赤い×') + 'が表示されたら、押さずに待ちます。']; },
+      return [(c.b ? '緑の丸と青い丸' : '緑の丸') + 'が表示されたら、{すぐに押します}。', (c.y ? '赤い×と黄色の三角' : '赤い×') + 'が表示されたら、{押さずに待ちます}。']; },
     janken: function (lv) { var o = ((typeof JK_LV !== 'undefined' && JK_LV[lv]) || [['win']])[0].map(function (k) { return '「' + JK_ORD[k].cmd + '」'; });
-      return ['相手の手が表示されます。', '続けて' + o.join('') + (o.length > 2 ? 'のどれかが' : (o.length > 1 ? 'のどちらかが' : 'と')) + '表示されます。', 'そのとおりになる手をグー・チョキ・パーから選びます。']; }
+      return ['相手の手が表示されます。', '続けて' + o.join('') + (o.length > 2 ? 'のどれかが' : (o.length > 1 ? 'のどちらかが' : 'と')) + '表示されます。', '{そのとおりになる手}をグー・チョキ・パーから選びます。']; }
   };
   window.WZ_RULES = RULES;
   var wz = null;
@@ -24879,7 +24899,7 @@ window.nbFix = function (root) {
         var go = document.createElement('div'); go.textContent = '始める'; go.onclick = function () { wzOff(); show('scr-kiki'); kkStart(); };
         wzOff();
         open({ g: 'kiki', name: ACT.kiki.n, pic: '<span class="gimg gi-talk" aria-hidden="true"></span>',
-          lines: RULES.kiki(),
+          lines: RULES.kiki(kkStartStep()),
           meta0: '4題・約3分', lv: kkStartStep(), snd: snd, go: go, back: function () { startKiki(); } });
         show('scr-explain');
       } catch (x) {}
@@ -24943,8 +24963,8 @@ window.nbFix = function (root) {
   ov.innerHTML =
     '<div class="c3-sh" id="c3-mode" role="dialog" aria-label="モードを選ぶ"><h2>モードを選ぶ</h2><div class="c3-list">' +
       '<button type="button" class="c3-opt on" onclick="c3Close()"><span class="gimg gi-handan" aria-hidden="true"></span><b>今日の脳トレ</b></button>' +
-      '<button type="button" class="c3-opt" onclick="c3Close();show(\'scr-cat-asobi\')"><span class="gimg gi-cards" aria-hidden="true"></span><b>好きな種目を選ぶ</b></button>' +
-      '<button type="button" class="c3-opt" onclick="c3Close();chkStart()"><span class="gimg gi-chk" aria-hidden="true"></span><b>力だめし</b></button>' +
+      '<button type="button" class="c3-opt" onclick="c3Close();coursePause();show(\'scr-cat-asobi\')"><span class="gimg gi-cards" aria-hidden="true"></span><b>好きな種目を選ぶ</b></button>' +
+      '<button type="button" class="c3-opt" onclick="c3Close();coursePause();chkStart()"><span class="gimg gi-chk" aria-hidden="true"></span><b>力だめし</b></button>' +
     '</div><div class="c3-ft"><button type="button" class="sh-sbtn" onclick="c3Close()">閉じる</button></div></div>' +
     '<div class="c3-sh" id="c3-set" role="dialog" aria-label="設定"><h2>設定</h2><div class="c3-rows"><div class="c3-row" data-k="sfx"><b>効果音</b></div><div class="c3-row" data-k="bgm"><b>BGM</b></div><div class="c3-row" data-k="how"><b>使い方の説明</b></div></div>' +
       '<div class="c3-ft"><button type="button" class="sh-sbtn" onclick="c3Close()">閉じる</button></div></div>' +
@@ -25102,6 +25122,61 @@ window.nbFix = function (root) {
       seen.forEach(apply);
     }).observe(document.body, { childList: true, characterData: true, subtree: true });
   } catch (e) {}
+})();
+</script>
+
+<script>
+/* ===== v2.19 今日の脳トレの途中でモードを切り替えたら、中断の扱いにする =====
+   中断しないと、①左下の「n／4・ひと休み」の表示が好きな種目の一覧に重なる ②好きな種目を終えたときに、今日の脳トレの1つを済ませた扱いになる */
+(function () {
+  window.coursePause = function () {
+    try {
+      if (!window.course || !course.active || course.club) return;
+      course.secs = (course.secs || 0) + Math.round((Date.now() - (course.t0 || Date.now())) / 1000);
+      course.t0 = 0; course.active = false; course.paused = 1; courseSave(); courseSheetHide(); courseBarSync();
+    } catch (e) {}
+  };
+  /* 再開するときは、始める前の記録（ふりかえりの比べる元）をそのまま使う */
+  var _cs = window.courseStart;
+  if (typeof _cs === 'function') courseStart = function () {
+    var b = null; try { ensureCourse(); if (course.paused && course.before) b = course.before; } catch (e) {}
+    var r = _cs.apply(this, arguments);
+    try { if (b && window.course) { course.before = b; delete course.paused; courseSave(); } } catch (e) {}
+    return r;
+  };
+})();
+</script>
+
+<script>
+/* ===== v2.19 今日の脳トレの途中：左下に浮かせた表示をやめ、上の帯の左のボタンを「ひと休み」にする =====
+   浮かせた表示は、種目の画面の中身（めばえの吹き出し・聞く画面の下の行）に重なっていた。クラブの時間割は今までどおり */
+(function () {
+  function inCourse() { try { return !!(window.course && course.active && !course.club); } catch (e) { return false; } }
+  var _cb = courseBarSync;
+  courseBarSync = function () {
+    var r = _cb.apply(this, arguments);
+    try { if (!(window.course && course.club)) { var b = document.getElementById('course-bar'); if (b) b.style.display = 'none'; document.body.classList.remove('in-course'); document.body.classList.remove('bar-up'); } } catch (e) {}
+    return r;
+  };
+  var REST = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><span>ひと休み</span>';
+  var _sy = shSync;
+  window.shSync = shSync = function () {
+    var r = _sy.apply(this, arguments);
+    try {
+      var bb = document.getElementById('sh-back'), id = curScreen;
+      var on = !!(bb && inCourse() && SH_GAME.indexOf(id) >= 0 && id !== 'scr-drl' && id !== 'scr-chk' && bb.textContent.indexOf('やめる') >= 0);
+      document.body.classList.toggle('c-rest', on);
+      if (on) { bb.__sh = '__rest'; bb.innerHTML = REST; }
+    } catch (e) {}
+    return r;
+  };
+  document.addEventListener('click', function (e) {
+    try {
+      var bb = document.getElementById('sh-back');
+      if (!bb || !bb.contains(e.target) || !document.body.classList.contains('c-rest') || !inCourse()) return;
+      e.preventDefault(); e.stopPropagation(); ntRest();
+    } catch (x) {}
+  }, true);
 })();
 </script>
 <script>
