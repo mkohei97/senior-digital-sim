@@ -2931,6 +2931,12 @@ body.sh-guest #sh-homebar .sh-mem-only { display: none !important; }
 }
 .wz-say { max-width: 880px; }
 .wz-bub { max-width: 24em; text-wrap: balance; }
+/* ===== v2.15 番号と力の札の間をあける（2026-12-01 松田さん「数字と養う力、近くないですか」） ===== */
+.c2-lab, #sh-course .cs-step.c2 { grid-template-columns: 56px minmax(220px, 30%) minmax(0, 1fr); column-gap: 32px !important; }
+.c2-lab { padding: 0 28px; }
+#sh-course .cs-step.c2 { padding: 0 28px !important; }
+#sh-course .cs-step.c2 .cs-n { justify-self: center; }
+@media (max-width: 900px) { .c2-lab, #sh-course .cs-step.c2 { grid-template-columns: 44px minmax(170px, 32%) minmax(0, 1fr); column-gap: 20px !important; padding-left: 18px !important; padding-right: 18px !important; } }
 </style>
 </head>
 <body>
@@ -3267,7 +3273,7 @@ body.sh-guest #sh-homebar .sh-mem-only { display: none !important; }
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v2.14（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v2.15（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
