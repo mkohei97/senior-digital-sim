@@ -2937,6 +2937,23 @@ body.sh-guest #sh-homebar .sh-mem-only { display: none !important; }
 #sh-course .cs-step.c2 { padding: 0 28px !important; }
 #sh-course .cs-step.c2 .cs-n { justify-self: center; }
 @media (max-width: 900px) { .c2-lab, #sh-course .cs-step.c2 { grid-template-columns: 44px minmax(170px, 32%) minmax(0, 1fr); column-gap: 20px !important; padding-left: 18px !important; padding-right: 18px !important; } }
+/* ===== v2.16 プレイ中の上の帯：力・種目・レベルだけ（絵と会員の名前は出さない） ===== */
+body:has(#sh-pow[style*="inline-flex"]) #sh-who { display: none !important; }
+body:has(#sh-pow[style*="inline-flex"]) #sh-title .gimg { display: none !important; }
+body:has(.screen.active .mdc) #sh-prog { display: none !important; }
+/* 途中の画面：1つの面に、中央でそろえる */
+#hd-body:has(.mdc), #jk-body:has(.mdc) { display: flex !important; flex-direction: column; align-items: center; justify-content: center; width: 100%; }
+.mdc { box-sizing: border-box; width: 100%; max-width: 860px; margin: 0 auto; background: #FFFFFF; border-radius: 28px; box-shadow: 0 2px 14px rgba(20,40,34,.07); padding: 40px 48px 36px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.mdc-h { margin: 0; font-family: var(--f-disp); font-size: 42px; line-height: 1.3; color: #12261F; letter-spacing: .02em; word-break: keep-all; overflow-wrap: anywhere; }
+.mdc-s { margin: 14px 0 0; font-size: 26px; line-height: 1.6; color: #1F2A28; }
+.mdc .lvc { width: 100%; max-width: 640px; margin: 28px 0 0 !important; padding: 20px 0 0 !important; background: none !important; border: 0 !important; border-top: 1.5px solid rgba(0,0,0,.1) !important; border-radius: 0 !important; box-shadow: none !important; text-align: left; }
+.mdc .lvc h4 { margin: 0 0 10px !important; font-size: 22px !important; font-weight: 700 !important; color: var(--c) !important; letter-spacing: .08em; }
+.mdc .lvc ul { margin: 0 !important; padding: 0 !important; list-style: none; }
+.mdc .lvc li { font-size: 26px; line-height: 1.5; color: #1F2A28; }
+.mdc .mdc-b { margin: 30px 0 0 !important; padding: 16px 64px !important; font-size: 27px !important; min-width: 300px; }
+@media (max-height: 760px) and (orientation: landscape) { .mdc { padding: 26px 44px 24px; } .mdc-h { font-size: 38px; } .mdc .lvc { margin-top: 18px !important; padding-top: 14px !important; } .mdc .mdc-b { margin-top: 20px !important; } }
+.mdc .lvc { display: flex !important; flex-direction: column; align-items: center; }
+.mdc .lvc h4, .mdc .lvc ul { width: fit-content !important; max-width: 100%; }
 </style>
 </head>
 <body>
@@ -3273,7 +3290,7 @@ body.sh-guest #sh-homebar .sh-mem-only { display: none !important; }
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v2.15（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v2.16（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -24740,7 +24757,7 @@ window.nbFix = function (root) {
   }
   /* 力の説明の中で、いちばん大事な所（マーカーを引く） */
   var MK = { kiku: '内容と要点を正しくつかむ', yomu: '内容と要点を正しくつかむ', oboeru: '正確に覚えておく', mitsukeru: '必要なものに気づき、見つけ出す', kazu: '素早く正確に計算する', kotoba: '素早く思い出す', handan: '素早く正しく決める' };
-  function mark(h, k) { return k && h.indexOf(k) >= 0 ? h.replace(k, '<mark class="wz-mk">' + k + '</mark>') : h; }
+  function mark(h, k) { ['頭の中で', 'したことを'].forEach(function (w) { h = h.replace(w, '<span class="nb">' + w + '</span>'); }); return k && h.indexOf(k) >= 0 ? h.replace(k, '<mark class="wz-mk">' + k + '</mark>') : h; }
   function bullets(lines) { var a = []; lines.forEach(function (l) { String(l).split('。').forEach(function (x) { x = x.trim(); if (x) a.push(x + '。'); }); }); return a; }
   var wz = null;
   function title() { try { if (course && course.active) return '今日の脳トレ　' + Math.min(course.items.length, course.i + 1) + '／' + course.items.length; } catch (e) {} return 'トレーニングの説明'; }
@@ -24910,6 +24927,35 @@ window.nbFix = function (root) {
   }
   try { welcome(); bar(); var _hr = shHomeRender; window.shHomeRender = shHomeRender = function () { var r = _hr.apply(this, arguments); try { welcome(); bar(); } catch (e) {} return r; }; } catch (e) {}
   setTimeout(function () { try { welcome(); bar(); } catch (e) {} }, 300);
+})();
+</script>
+<script>
+/* ===== v2.16 途中の画面（レベルをクリアしたあと）を1つの面に：見出しは1文・次のレベルで変わること・ボタンを中央でそろえる／プレイ中の上の帯は 力・種目・レベル だけ（2026-12-01 松田さん） ===== */
+(function () {
+  function fix(scr) {
+    try {
+      var hdB = scr.querySelector('#hd-body'), jkM = scr.querySelector('.jk-mid'), root = null, head = '', sub = '';
+      if (jkM && !jkM.classList.contains('mdc')) { root = jkM; var b = jkM.querySelector(':scope > b'), s = jkM.querySelector(':scope > .lvm-sub'); head = b ? b.textContent : ''; sub = s ? s.textContent : ''; if (b) b.remove(); if (s) s.remove(); }
+      else if (hdB && !hdB.querySelector('.mdc') && hdB.querySelector(':scope > .kiki-done') && hdB.querySelector(':scope > [onclick="hdStart()"]')) {
+        var kd = hdB.querySelector(':scope > .kiki-done'), t = kd.textContent.replace(/​/g, ''), i = t.indexOf('。'); head = i >= 0 ? t.slice(0, i + 1) : t; sub = i >= 0 ? t.slice(i + 1) : ''; kd.remove();
+        root = document.createElement('div'); while (hdB.firstChild) root.appendChild(hdB.firstChild); hdB.appendChild(root);
+      }
+      if (!root) return;
+      var lvc = root.querySelector('.lvc');
+      head = head.replace(/​/g, '').replace(/（[^）]*）/g, '').replace(/。\s*$/, '').trim(); sub = sub.replace(/​/g, '').trim();
+      if (lvc && /^次はレベル\d+です。$/.test(sub)) sub = '';
+      var g = scr.id === 'scr-janken' ? 'janken' : 'handan', bb = ntB(brainOf(g));
+      root.classList.add('mdc'); root.style.setProperty('--c', bb.ink);
+      var h = document.createElement('h2'); h.className = 'mdc-h'; h.textContent = head; root.insertBefore(h, root.firstChild);
+      if (sub) { var p = document.createElement('p'); p.className = 'mdc-s'; p.textContent = sub; root.insertBefore(p, h.nextSibling); }
+      var btn = root.querySelector('.btn'); if (btn) { btn.removeAttribute('style'); btn.classList.add('mdc-b'); }
+      try { if (window.bxWrap) { /* 見出しは文節で折る */ if (customElements.get('budoux-ja')) h.innerHTML = '<budoux-ja>' + h.innerHTML + '</budoux-ja>'; } } catch (e) {}
+    } catch (e) {}
+  }
+  ['scr-handan', 'scr-janken'].forEach(function (id) {
+    var scr = document.getElementById(id); if (!scr) return; var t = 0;
+    try { new MutationObserver(function () { clearTimeout(t); t = setTimeout(function () { fix(scr); }, 0); }).observe(scr, { childList: true, subtree: true }); } catch (e) {}
+  });
 })();
 </script>
 <script>
