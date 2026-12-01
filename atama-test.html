@@ -2847,30 +2847,68 @@ body.wz-on #scr-explain .pad { padding: 18px 24px 0 !important; }
 #ex-body.wz-on .wz-bar .csh-in { width: 100% !important; max-width: 940px !important; box-sizing: border-box; }
 /* 最初の画面：スマホの練習の入口を外す */
 .sh-door[onclick="showQr()"] { display: none !important; }
-/* 最初の画面：今日の脳トレ＝上の段に力、下の段に種目 */
-#sh-course .cs-steps.c2s { display: grid !important; gap: 10px 10px !important; align-items: stretch !important; }
-.c2-lab { display: flex; flex-direction: column; gap: 10px; font-size: 20px; font-weight: 700; color: #12261F; padding-right: 4px; white-space: nowrap; }
-.c2-lab span:first-child { height: 50px; display: flex; align-items: center; }
-.c2-lab span:last-child { flex: 1; display: flex; align-items: center; }
-#sh-course .cs-step.c2 { padding: 0 !important; background: none !important; box-shadow: none !important; border: 0 !important; display: flex !important; flex-direction: column !important; align-items: stretch !important; justify-content: flex-start !important; gap: 10px !important; min-width: 0; }
-.c2-pw { height: 50px; display: flex; align-items: center; justify-content: center; min-width: 0; }
-.c2-pw .nt-lb { display: flex; justify-content: center; min-width: 0; }
-.c2-pw .nt-lb b { font-size: clamp(17px, 1.9vw, 21px) !important; }
-.c2-pw .nt-lb i { display: none; }
-.c2-gm { position: relative; flex: 1; min-width: 0; background: #F6F4EF; border-radius: 18px; border-top: 4px solid var(--k2, #0B4F42); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 18px 6px 16px; }
-#sh-course .cs-step.c2.done .c2-gm { background: rgba(227,242,238,.9); }
-#sh-course .cs-step.c2 .cs-n { position: absolute !important; left: 8px !important; top: 8px !important; margin: 0 !important; }
-.c2-g { display: block; font-family: var(--f-disp); font-size: clamp(18px, 1.75vw, 22px); font-weight: 700; line-height: 1.3; color: #12261F; text-align: center; word-break: keep-all; overflow-wrap: anywhere; min-height: 2.6em; padding: 0 2px; }
-.c2-gm .gimg { width: clamp(72px, 7.6vw, 96px) !important; height: clamp(72px, 7.6vw, 96px) !important; }
-@media (orientation: portrait) {
-  #sh-menu .sh-grid { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto auto !important; }
-  #sh-menu .sh-grid > * { grid-column: 1 !important; grid-row: auto !important; }
-  #sh-menu .sh-col { flex-direction: row !important; }
-  #sh-menu .sh-col .sh-door { flex: 1 1 0; min-width: 0; }
-  .c2-g { font-size: 22px; } .c2-pw .nt-lb b { font-size: 21px !important; } .c2-gm .gimg { width: 96px !important; height: 96px !important; }
-}
 .wz-mk { padding: 0; }
 #ex-body.wz-on .wz-pg.on { flex: 0 0 auto; max-height: none; min-height: min(560px, calc(100dvh - 106px - 124px - var(--sab, env(safe-area-inset-bottom, 0px)))); }
+/* ===== v2.13 最初の画面：今日の脳トレだけ。行＝順番 → 養う力 → トレーニング種目 ===== */
+#sh-menu .sh-grid { grid-template-columns: minmax(0, 1fr) !important; }
+#sh-menu .sh-grid > * { grid-column: 1 !important; }
+#sh-menu .sh-col { display: none !important; }
+#sh-course .course-card { max-width: 980px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+#sh-course .cs-steps.c2s { display: flex !important; flex-direction: column; gap: 8px !important; flex: 1 1 auto; justify-content: flex-start; }
+.c2-lab, #sh-course .cs-step.c2 { display: grid !important; grid-template-columns: 64px minmax(190px, 30%) minmax(0, 1fr); align-items: center; column-gap: 18px; }
+.c2-lab { padding: 0 20px 0 26px; font-size: 19px; font-weight: 700; color: #12261F; letter-spacing: .06em; }
+#sh-course .cs-step.c2 { position: relative; padding: 0 20px !important; min-height: clamp(52px, 8vh, 82px); background: #F6F4EF !important; border: 0 !important; border-left: 6px solid var(--k2, #0B4F42) !important; border-radius: 16px !important; box-shadow: none !important; text-align: left; gap: 0 !important; flex-direction: row !important; }
+#sh-course .cs-step.c2.done { background: rgba(227,242,238,.9) !important; }
+#sh-course .cs-step.c2 .cs-n { position: static !important; margin: 0 !important; width: 46px; height: 46px; font-size: 24px; display: flex; align-items: center; justify-content: center; }
+.c2-pw { display: flex; align-items: center; justify-content: flex-start; min-width: 0; }
+.c2-pw .nt-lb { display: flex; min-width: 0; }
+#sh-course .cs-step.c2 .c2-pw .nt-lb b { font-size: 24px !important; }
+.c2-pw .nt-lb i { display: none; }
+.c2-gm { display: flex; align-items: center; gap: 16px; min-width: 0; }
+#sh-course .cs-step.c2 .c2-gm .gimg { flex: 0 0 auto; width: clamp(46px, 6.8vh, 66px) !important; height: clamp(46px, 6.8vh, 66px) !important; }
+.c2-g { font-family: var(--f-disp); font-size: 27px; font-weight: 700; line-height: 1.3; color: #12261F; word-break: keep-all; overflow-wrap: anywhere; min-width: 0; }
+@media (max-width: 900px) { .c2-lab, #sh-course .cs-step.c2 { grid-template-columns: 52px minmax(150px, 30%) minmax(0, 1fr); column-gap: 12px; } #sh-course .cs-step.c2 .c2-pw .nt-lb b { font-size: 21px !important; } .c2-g { font-size: 23px; } }
+/* 下の帯 */
+#sh-homebar .c3-b { white-space: nowrap; }
+#sh-homebar #sh-hb-w { margin-left: auto; }
+/* モード・設定・会員証なしの確認 */
+#c3-ov { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 200; display: none; width: min(620px, calc(100vw - 48px)); max-height: calc(100dvh - 88px - 88px - 24px); overflow: auto; border-radius: 28px; box-shadow: 0 0 0 200vmax rgba(18,38,31,.42), 0 18px 60px rgba(0,0,0,.28); }
+#c3-ov.on { display: block; }
+.c3-sh { display: none; width: 100%; box-sizing: border-box; background: #FFFFFF; border-radius: 28px; padding: 28px 34px 24px; }
+.c3-sh.on { display: block; }
+.c3-sh h2 { margin: 0 0 20px; font-family: var(--f-disp); font-size: 32px; line-height: 1.3; color: #12261F; }
+.c3-list { display: flex; flex-direction: column; gap: 12px; }
+.c3-opt { display: flex; align-items: center; gap: 18px; width: 100%; min-height: 84px; padding: 10px 22px; border: 2px solid #DCE3E0; border-radius: 20px; background: #FFFFFF; font: inherit; color: #12261F; text-align: left; cursor: pointer; }
+.c3-opt.on { border-color: #0E766A; background: #EDF6F3; }
+.c3-opt .gimg { flex: 0 0 auto; width: 60px !important; height: 60px !important; }
+.c3-opt b { font-family: var(--f-disp); font-size: 26px; }
+.c3-rows { display: flex; flex-direction: column; }
+.c3-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; border-top: 1px solid rgba(0,0,0,.1); }
+.c3-row:last-child { border-bottom: 1px solid rgba(0,0,0,.1); }
+.c3-row > b { font-size: 24px; color: #12261F; }
+.c3-row .nt-howto { height: 54px !important; min-width: 150px; padding: 0 22px !important; margin: 0 !important; font-size: 20px !important; display: inline-flex !important; align-items: center; justify-content: center; gap: 6px; border-radius: 999px !important; }
+.c3-msg { margin: 0; font-size: 26px; line-height: 1.7; color: #1F2A28; }
+.c3-ft { margin-top: 24px; display: flex; justify-content: center; gap: 14px; }
+.c3-ft button { min-width: 180px; }
+/* 会員証をかざす画面：1つの面に */
+#sh-welcome { grid-template-columns: minmax(0, 1fr) !important; }
+#sh-welcome .sh-col { display: none !important; }
+#sh-welcome .sh-big { max-width: 980px; width: 100%; margin: 0 auto; box-sizing: border-box; justify-content: center !important; align-items: center !important; gap: 56px !important; }
+#sh-welcome .sh-big > div:first-child { flex: 0 1 auto !important; max-width: 24em; gap: 28px !important; }
+#sh-welcome .sh-big .sh-phone { order: -1; flex: 0 0 auto; }
+#sh-welcome .sh-big h1 { word-break: keep-all; overflow-wrap: anywhere; }
+body.sh-guest #sh-homebar .sh-mem-only { display: none !important; }
+@media (max-height: 700px) and (orientation: landscape) {
+  #sh-course .course-card { padding-top: 12px !important; padding-bottom: 12px !important; }
+  #sh-course .cs-hd b { font-size: 28px !important; }
+  #sh-course .cs-steps.c2s { gap: 6px !important; }
+  #sh-course .cs-step.c2 { min-height: 46px; }
+  #sh-course .cs-step.c2 .c2-gm .gimg { width: 38px !important; height: 38px !important; }
+  #sh-course .cs-step.c2 .cs-n { width: 36px; height: 36px; font-size: 20px; }
+  #sh-course .cs-step.c2 .c2-pw .nt-lb b { font-size: 21px !important; } .c2-g { font-size: 24px; } .c2-lab { font-size: 18px; }
+  #sh-course .cs-foot .btn { padding: 8px 50px !important; font-size: 22px !important; }
+  #sh-course .cs-foot { margin-top: 8px !important; }
+}
 </style>
 </head>
 <body>
@@ -3207,7 +3245,7 @@ body.wz-on #scr-explain .pad { padding: 18px 24px 0 !important; }
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v2.12（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v2.13（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -22467,7 +22505,7 @@ function shSync() {
   document.body.classList.toggle('sh-on-home', home);
   document.body.classList.toggle('sh-guest', !sessM());
   var t = SH_TITLE[id];
-  if (home) t = (sessM() || shStarted) ? '大人の脳活クラブ' : 'ここスマ 会員メニュー';
+  if (home) t = (sessM() || shStarted) ? '大人の脳活クラブ' : '大人の脳活クラブ';
   if (!t) { var at = scr.querySelector('.appbar .t'); t = at ? at.textContent.trim() : ''; }
   if (id === 'scr-explain') { var eb = scr.querySelector('.ex-hd b'); if (eb) t = eb.textContent.trim(); }
   shSet(document.getElementById('sh-title'), t, 1);
@@ -24781,12 +24819,12 @@ window.nbFix = function (root) {
       var b = lb.querySelector('b'), ink = b && (b.style.getPropertyValue('--pw-ink') || b.style.getPropertyValue('--k')); if (ink) st.style.setProperty('--k2', ink.trim());
       var nm = document.createElement('span'); nm.className = 'c2-g'; var tx = (g.textContent || '').replace(/\u200b/g, '').trim();
       if (window.customElements && customElements.get('budoux-ja')) { var bj = document.createElement('budoux-ja'); bj.textContent = tx; nm.appendChild(bj); } else nm.textContent = tx;
-      pw.appendChild(lb); if (n) gm.appendChild(n); if (pic) gm.appendChild(pic); gm.appendChild(nm); if (g.parentNode) g.parentNode.removeChild(g);
+      pw.appendChild(lb); if (pic) gm.appendChild(pic); gm.appendChild(nm); if (g.parentNode) g.parentNode.removeChild(g);
       if (stx && stx.parentNode) stx.parentNode.removeChild(stx);
       st.appendChild(pw); st.appendChild(gm); st.classList.add('c2');
     });
-    if (!steps.querySelector('.c2-lab')) { var l = document.createElement('div'); l.className = 'c2-lab'; l.innerHTML = '<span>力</span><span>種目</span>'; steps.insertBefore(l, steps.firstChild); }
-    steps.classList.add('c2s'); var w = 'auto repeat(' + list.length + ', minmax(0, 1fr))'; if (steps.style.getPropertyValue('grid-template-columns') !== w || steps.style.getPropertyPriority('grid-template-columns') !== 'important') steps.style.setProperty('grid-template-columns', w, 'important');
+    if (!steps.querySelector('.c2-lab')) { var l = document.createElement('div'); l.className = 'c2-lab'; l.innerHTML = '<span></span><span>養う力</span><span>トレーニング種目</span>'; steps.insertBefore(l, steps.firstChild); }
+    steps.classList.add('c2s');
   }
   try { fix(); var t = 0, sc = document.getElementById('sh-course'); if (sc) new MutationObserver(function () { clearTimeout(t); t = setTimeout(fix, 0); }).observe(sc, { childList: true, subtree: true }); } catch (e) {}
   /* 終わりの画面：下の帯の幅を、白い面の幅にそろえる */
@@ -24795,6 +24833,55 @@ window.nbFix = function (root) {
   try { var _ro = window.rzOpen; window.rzOpen = function () { var r = _ro.apply(this, arguments); barW(); setTimeout(barW, 60); return r; };
     var _r2 = window.rzStep2; if (_r2) window.rzStep2 = function () { var r = _r2.apply(this, arguments); barW(); setTimeout(barW, 60); return r; };
     window.addEventListener('resize', function () { setTimeout(barW, 50); }); } catch (e) {}
+})();
+</script>
+
+<script>
+/* ===== v2.13 最初の画面を今日の脳トレだけに（順番 → 養う力 → トレーニング種目の行）・下の帯に「モード切替」「設定」・会員証をかざす画面を1つの面に（2026-12-01 松田さん） ===== */
+(function () {
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  var ov = el('div'); ov.id = 'c3-ov';
+  ov.innerHTML =
+    '<div class="c3-sh" id="c3-mode" role="dialog" aria-label="モードを選ぶ"><h2>モードを選ぶ</h2><div class="c3-list">' +
+      '<button type="button" class="c3-opt on" onclick="c3Close()"><span class="gimg gi-handan" aria-hidden="true"></span><b>今日の脳トレ</b></button>' +
+      '<button type="button" class="c3-opt" onclick="c3Close();show(\'scr-cat-asobi\')"><span class="gimg gi-cards" aria-hidden="true"></span><b>好きな種目を選ぶ</b></button>' +
+      '<button type="button" class="c3-opt" onclick="c3Close();chkStart()"><span class="gimg gi-chk" aria-hidden="true"></span><b>力だめし</b></button>' +
+    '</div><div class="c3-ft"><button type="button" class="sh-sbtn" onclick="c3Close()">閉じる</button></div></div>' +
+    '<div class="c3-sh" id="c3-set" role="dialog" aria-label="設定"><h2>設定</h2><div class="c3-rows"><div class="c3-row" data-k="sfx"><b>効果音</b></div><div class="c3-row" data-k="bgm"><b>BGM</b></div><div class="c3-row" data-k="how"><b>使い方の説明</b></div></div>' +
+      '<div class="c3-ft"><button type="button" class="sh-sbtn" onclick="c3Close()">閉じる</button></div></div>' +
+    '<div class="c3-sh" id="c3-guest" role="dialog" aria-label="会員証なしで使う"><h2>会員証なしで使います</h2><p class="c3-msg">今日の記録は残りません。</p>' +
+      '<div class="c3-ft two"><button type="button" class="sh-sbtn" onclick="c3Close()">戻る</button><button type="button" class="sh-pbtn" onclick="c3Close();shStartGuest()">始める</button></div></div>';
+  document.body.appendChild(ov);
+  /* 開いている間は、外側を押すと閉じるだけ（下の部品は反応させない） */
+  document.addEventListener('click', function (e) { if (!ov.classList.contains('on') || ov.contains(e.target)) return; e.preventDefault(); e.stopPropagation(); c3Close(); }, true);
+  window.c3Open = function (k) { Array.prototype.forEach.call(ov.querySelectorAll('.c3-sh'), function (s) { s.classList.toggle('on', s.id === 'c3-' + k); }); ov.classList.add('on'); };
+  window.c3Close = function () { ov.classList.remove('on'); };
+  try { var _sh = show; window.show = show = function () { try { c3Close(); } catch (e) {} return _sh.apply(this, arguments); }; } catch (e) {}
+
+  /* 下の帯：使い方・音・BGMは「設定」の中へ。右側は 私の記録／モード切替／設定 */
+  function bar() {
+    var r = document.getElementById('sh-hb-r'), bx = document.getElementById('sh-homebar'); if (!r || !bx) return;
+    var how = null, sfx = r.querySelector('.sfx-btn'), bgm = r.querySelector('.bgm-btn');
+    Array.prototype.forEach.call(r.querySelectorAll('.nt-howto'), function (b) { if (!b.classList.contains('sfx-btn') && !b.classList.contains('bgm-btn') && !b.classList.contains('c3-b')) how = b; });
+    var put = function (k, n) { var row = ov.querySelector('.c3-row[data-k="' + k + '"]'); if (n && row && n.parentNode !== row) row.appendChild(n); };
+    put('sfx', sfx); put('bgm', bgm); put('how', how);
+    if (how && !how.getAttribute('data-c3')) { how.setAttribute('data-c3', '1'); how.textContent = '見る'; how.addEventListener('click', function () { c3Close(); }); }
+    if (!r.querySelector('.c3-b')) r.insertAdjacentHTML('beforeend',
+      '<div class="btn btn-white nt-howto c3-b sh-mem-only" onclick="showSeki()">私の記録</div><div class="btn btn-white nt-howto c3-b" onclick="c3Open(\'mode\')">モード切替</div><div class="btn btn-white nt-howto c3-b" onclick="c3Open(\'set\')">設定</div>');
+    var w = document.getElementById('sh-hb-w');
+    if (!w) { w = el('div', 'grp'); w.id = 'sh-hb-w'; w.innerHTML = '<div class="btn btn-white nt-howto" onclick="c3Open(\'guest\')">会員証なしで使う</div>'; bx.appendChild(w); }
+    var menu = false; try { menu = !!(sessM() || shStarted); } catch (e) {}
+    w.style.display = menu ? 'none' : 'flex';
+  }
+  /* 会員証をかざす画面：伝えることを1つに（かざして始める）。会員証なしは下の帯へ */
+  function welcome() {
+    var big = document.querySelector('#sh-welcome .sh-big'); if (!big || big.getAttribute('data-c3')) return; big.setAttribute('data-c3', '1');
+    var h = big.querySelector('h1'), p = big.querySelector('p'), b = big.querySelector('.sh-pbtn');
+    if (h) h.innerHTML = window.customElements && customElements.get('budoux-ja') ? '<budoux-ja>スマホの会員証を、カメラにかざして始めます</budoux-ja>' : 'スマホの会員証を、カメラにかざして始めます';
+    if (p && p.parentNode) p.parentNode.removeChild(p); if (b) b.textContent = 'カメラを開く';
+  }
+  try { welcome(); bar(); var _hr = shHomeRender; window.shHomeRender = shHomeRender = function () { var r = _hr.apply(this, arguments); try { welcome(); bar(); } catch (e) {} return r; }; } catch (e) {}
+  setTimeout(function () { try { welcome(); bar(); } catch (e) {} }, 300);
 })();
 </script>
 <script>
