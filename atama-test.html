@@ -975,7 +975,7 @@
     #scr-cat-asobi .cat-menu.nt-two em.abil { display: inline-block; margin: 0 0 0 8px; vertical-align: 1px; }
     #scr-brain .pad { padding-top: 16px; gap: 10px; } .br-right { gap: 6px; } .br-row { padding: 1px 12px; } .br-left .nt-radar { width: 350px; }
   }
-  /* --- 信号の早押し：赤は四角に×（色だけに頼らない） --- */
+  /* --- ○×ジャッジ：赤は四角に×（色だけに頼らない） --- */
   .hd-dot.r { border-radius: 22%; position: relative; }
   .hd-dot.r::before, .hd-dot.r::after { content: ''; position: absolute; left: 50%; top: 50%; width: 66%; height: 13%; background: #FFFFFF; border-radius: 4px; }
   .hd-dot.r::before { transform: translate(-50%, -50%) rotate(45deg); } .hd-dot.r::after { transform: translate(-50%, -50%) rotate(-45deg); }
@@ -2598,7 +2598,7 @@ body.rz-on #course-sheet { z-index: 61; }
 .kk-hint { color: #6E5512 !important; }
 #kiki-body div[style*="8B857A"], #kiki-body .kk-credit { color: #4A5350 !important; }
 #done-panel .done-row .nt-label-b, #done-panel .done-row .lbl small, #done-panel .done-row .lbl span { font-size: 18px !important; }
-/* 信号の早押し：上の帯の札をレベルとセットに（ほかの種目とそろえる） */
+/* ○×ジャッジ：上の帯の札をレベルとセットに（ほかの種目とそろえる） */
 #scr-handan .hd-count { display: none !important; }
 /* プレイ中の画面：問題と選択肢を画面の中ほどに大きく（横向き） */
 @media (orientation: landscape) {
@@ -2909,6 +2909,28 @@ body.sh-guest #sh-homebar .sh-mem-only { display: none !important; }
   #sh-course .cs-foot .btn { padding: 8px 50px !important; font-size: 22px !important; }
   #sh-course .cs-foot { margin-top: 8px !important; }
 }
+
+/* ===== v2.14 最初の画面の行：左の飾りをやめる・番号は丸をやめて数字だけ（力の札とぶつからない）・空いた高さを使って大きく（2026-12-01 松田さん） ===== */
+#sh-course .cs-steps.c2s { gap: 10px !important; }
+.c2-lab, #sh-course .cs-step.c2 { grid-template-columns: 56px minmax(220px, 32%) minmax(0, 1fr); column-gap: 20px; }
+.c2-lab { padding: 0 24px; font-size: 20px; }
+#sh-course .cs-step.c2 { border-left: 0 !important; padding: 0 24px !important; flex: 1 1 0; min-height: clamp(52px, 7.6vh, 82px); max-height: 108px; border-radius: 18px !important; }
+#sh-course .cs-step.c2 .cs-n { width: auto !important; height: auto !important; min-width: 1.2em; background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; color: #12261F !important; font-family: var(--f-disp); font-weight: 700; font-size: clamp(30px, 4.6vh, 44px) !important; line-height: 1; justify-content: center; }
+#sh-course .cs-step.c2.done .cs-n { color: #0E766A !important; }
+#sh-course .cs-step.c2 .c2-pw .nt-lb b { font-size: clamp(24px, 3.5vh, 31px) !important; }
+#sh-course .cs-step.c2 .c2-gm { gap: 20px; }
+#sh-course .cs-step.c2 .c2-gm .gimg { width: clamp(48px, 8.4vh, 84px) !important; height: clamp(48px, 8.4vh, 84px) !important; }
+.c2-g { font-size: clamp(27px, 4vh, 36px); }
+@media (max-width: 900px) { .c2-lab, #sh-course .cs-step.c2 { grid-template-columns: 44px minmax(170px, 34%) minmax(0, 1fr); column-gap: 12px; padding-left: 16px !important; padding-right: 16px !important; } #sh-course .cs-step.c2 .c2-pw .nt-lb b { font-size: 23px !important; } .c2-g { font-size: 25px; } }
+@media (max-height: 700px) and (orientation: landscape) {
+  #sh-course .cs-steps.c2s { gap: 6px !important; }
+  #sh-course .cs-step.c2 { min-height: 46px; }
+  #sh-course .cs-step.c2 .c2-gm .gimg { width: 40px !important; height: 40px !important; }
+  #sh-course .cs-step.c2 .cs-n { font-size: 28px !important; }
+  #sh-course .cs-step.c2 .c2-pw .nt-lb b { font-size: 22px !important; } .c2-g { font-size: 25px; }
+}
+.wz-say { max-width: 880px; }
+.wz-bub { max-width: 24em; text-wrap: balance; }
 </style>
 </head>
 <body>
@@ -3245,7 +3267,7 @@ body.sh-guest #sh-homebar .sh-mem-only { display: none !important; }
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v2.13（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v2.14（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -3397,7 +3419,7 @@ body.sh-guest #sh-homebar .sh-mem-only { display: none !important; }
       </div>
       <div class="gcard" onclick="startHandan()">
         <span class="gimg gi-handan" aria-hidden="true"></span>
-        <div class="tx"><b>信号の早押し</b><span>緑の丸は押す・赤い×は押さない<em class="abil">判断する力</em></span></div>
+        <div class="tx"><b>○×ジャッジ</b><span>緑の丸は押す・赤い×は押さない<em class="abil">判断する力</em></span></div>
         <span class="goa" style="background:#E3F2F0; color:#0B4F42;"><svg width="22" height="22" viewBox="0 0 24 24"><use href="#ic-arrow-go"></use></svg></span>
       </div>
       <div class="gcard" onclick="startJanken()">
@@ -3783,7 +3805,7 @@ body.sh-guest #sh-homebar .sh-mem-only { display: none !important; }
 </div>
 <div class="screen" id="scr-handan">
   <div class="pad">
-    <div class="appbar"><div class="left"><span class="icchip" style="background:#E3F2F0;color:#0B4F42;"><svg viewBox="0 0 24 24" style="width:34px;height:34px;"><use href="#ic-target"></use></svg></span><span class="t">信号の早押し</span></div><span class="badge">判断する力</span></div>
+    <div class="appbar"><div class="left"><span class="icchip" style="background:#E3F2F0;color:#0B4F42;"><svg viewBox="0 0 24 24" style="width:34px;height:34px;"><use href="#ic-target"></use></svg></span><span class="t">○×ジャッジ</span></div><span class="badge">判断する力</span></div>
     <div class="kiki-body" id="hd-body"></div>
     <div style="display:flex; justify-content:center;"><div class="btn btn-white" onclick="hdExit()">最初の画面に戻る</div></div>
   </div>
@@ -4547,7 +4569,7 @@ function loadSkill() {
 var ACT = {
   kiki: { n: '音読聞き取り', fn: 'startKiki', chip: '#FBE9D6', ink: '#B96A2C', ic: 'ic-ear', desc: '暮らしの会話・名作を聞く' },
   yomu: { n: '速読クイズ', fn: 'startYomu', chip: '#E6EEF9', ink: '#2F5E9E', ic: 'ic-book', desc: '声に出さずに読んで中身を答える' },
-  handan: { n: '信号の早押し', fn: 'startHandan', chip: '#E3F2F0', ink: '#0B4F42', ic: 'ic-target', desc: '緑の丸は押す・赤い×は押さない' },
+  handan: { n: '○×ジャッジ', fn: 'startHandan', chip: '#E3F2F0', ink: '#0B4F42', ic: 'ic-target', desc: '緑の丸は押す・赤い×は押さない' },
   kioku: { n: '光る順番', fn: 'startKioku', chip: '#DFF2FA', ink: '#1E7A9C', ic: 'ic-spark', desc: '光った順に押す' },
   cards: { n: '絵合わせ', fn: 'startCards', chip: '#E3EEF8', ink: '#2A6496', ic: 'ic-cards', desc: '同じ絵を探す' },
   tile: { n: '数字探し', fn: 'startNums', chip: '#FBE7EF', ink: '#C22E63', ic: 'ic-tile', desc: '数字を順に押す' },
@@ -4735,7 +4757,7 @@ function ntSaveReal(game, v) {
   if (session.t) sendResult(game, 'real', v);
 }
 
-/* ================= 見極める：信号の早押し ================= */
+/* ================= 見極める：○×ジャッジ ================= */
 var hd = null, HD_N = 20, HD_WIN = 1200;
 function startHandan() { gsMark('handan'); menuStartedGame = 'handan'; show('scr-handan'); hdIntro(); }
 function hdIntro() {
@@ -20285,7 +20307,7 @@ function ntGuideDone() { ntGuideMark(); if (ntGuideBack === 'scr-nt') showNt(); 
 })();
 
 
-/* ===== v1.41 レベル1〜10（体を動かす5種目：お釣り・数字探し・絵合わせ・信号の早押し・光る順番）＝19ya §15 ===== */
+/* ===== v1.41 レベル1〜10（体を動かす5種目：お釣り・数字探し・絵合わせ・○×ジャッジ・光る順番）＝19ya §15 ===== */
 var LV_GAMES = ['otsuri', 'tile', 'cards', 'handan'];
 var LVS = {}; // 種目ごとの今回の状態 { lv, before, best, active }
 function lvKey(g) { return 'kokosuma_lvl_' + (sessM() || 'guest') + '_' + g; }
@@ -20434,7 +20456,7 @@ cardRoundClear = function () {
   }
 };
 
-/* ================= 信号の早押し ================= */
+/* ================= ○×ジャッジ ================= */
 var HD_LV = [null, { w: 1400 }, { w: 1200 }, { w: 1050 }, { w: 950 }, { w: 850 },
   { w: 950, y: 1 }, { w: 850, y: 1 }, { w: 750, y: 1 }, { w: 800, y: 1, b: 1 }, { w: 680, y: 1, b: 1 }];
 var HD_BLOCK = 10, HD_BLOCKS = 3;
@@ -24234,7 +24256,7 @@ function shSync() {
   }
   var SHUF = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B5A48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4c4 0 6 10 10 10h4M17 13l4 4-4 4M3 17h4c1.5 0 2.7-1.4 3.7-3M14 9.5c.8-1.4 1.8-2.5 3-2.5h4M17 3l4 4-4 4"/></svg>';
   var CLOCK = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B5A48" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-  /* 信号の早押し */
+  /* ○×ジャッジ */
   window.hdChanges = function (p, c) {
     var a = [];
     if (c.b && !p.b) a.push({ ic: '<span class="hd-dot bl"></span>', t: '青い丸が加わります。青い丸も、すぐに押します。' });
@@ -24593,7 +24615,7 @@ window.nbFix = function (root) {
     };
   } catch (e) {}
 
-  /* ---- 信号の早押し：上の帯の札をレベルとセットに ---- */
+  /* ---- ○×ジャッジ：上の帯の札をレベルとセットに ---- */
   try {
     var _hn = hdNext;
     hdNext = function () { var r = _hn.apply(this, arguments); try { var bd = document.querySelector('#scr-handan .appbar .badge'); if (bd && hd && LVS.handan) bd.textContent = 'レベル' + LVS.handan.lv + '　' + (hd.block + 1) + 'セット目'; shSync(); } catch (e) {} return r; };
@@ -24686,7 +24708,7 @@ window.nbFix = function (root) {
 <script>
 /* ===== v2.10 始める前の説明を、1画面1メッセージの順送りに（力 → 種目 → 今日のレベル）（2026-12-01 松田さん） =====
    v2.12 ①説明にマーカー・ここクマの吹き出し ②「トレーニング種目」＋名前・「ルール」を箇条書き ③内訳の小さい字をやめる・帯と白い面の幅をそろえる
-   v2.11 各画面の見出しを文で言い切る（「判断する力を養います」「種目は、信号の早押しです」「レベル1から始めます」）。上に載せた灰色のラベルをやめる */
+   v2.11 各画面の見出しを文で言い切る（「判断する力を養います」「種目は、○×ジャッジです」「レベル1から始めます」）。上に載せた灰色のラベルをやめる */
 (function () {
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function bx(el) { try { if (window.nbFix) nbFix(el); if (window.customElements && customElements.get('budoux-ja') && !el.querySelector('budoux-ja')) el.innerHTML = '<budoux-ja>' + el.innerHTML + '</budoux-ja>'; } catch (e) {} }
@@ -24728,7 +24750,7 @@ window.nbFix = function (root) {
   function open(o) {
     var eb = document.getElementById('ex-body'), d = brainOf(o.g), b = ntB(d), pw = ntPower(b), ds = (typeof POW_SCENE !== 'undefined' && POW_SCENE[d]) || '';
     var P = [];
-    P.push('<section class="wz-pg" data-p="pow"><h2 class="wz-msg wz-a"><b>' + esc(pw) + '</b><span>を養います</span></h2>' + (ds ? '<div class="wz-say wz-a wz-a2"><span class="wz-kuma" aria-hidden="true"></span><p class="wz-bub">' + mark(esc(ds), MK[d]) + '</p></div>' : '') + '</section>');
+    P.push('<section class="wz-pg" data-p="pow"><h2 class="wz-msg wz-a"><b>' + esc(pw) + '</b><span>をトレーニング！</span></h2>' + (ds ? '<div class="wz-say wz-a wz-a2"><span class="wz-kuma" aria-hidden="true"></span><p class="wz-bub">' + esc(pw) + 'とは、' + mark(esc(ds), MK[d]) + '</p></div>' : '') + '</section>');
     P.push('<section class="wz-pg wz-gm" data-p="game"><div class="wz-pic wz-a">' + o.pic + '</div><div class="wz-col"><div class="wz-lab wz-a">トレーニング種目</div><h2 class="wz-h wz-nm2 wz-a wz-a2' + (String(o.name).length > 8 ? ' lg' : '') + '">' + esc(o.name) + '</h2>' +
       '<div class="wz-lab wz-lab2 wz-a wz-a3">ルール</div><ul class="wz-ul wz-a wz-a3">' + bullets(o.lines).concat(total(o.meta0)).map(function (l) { return '<li><span>' + l + '</span></li>'; }).join('') + '</ul><div class="wz-dm wz-a wz-a4"></div></div></section>');
     if (o.snd) P.push('<section class="wz-pg" data-p="snd"><h2 class="wz-h wz-a">音の大きさを確かめます</h2><p class="wz-ds wz-a wz-a2">聞こえにくいときは、iPadの横の音量ボタンで大きくします。</p><div class="wz-snd wz-a wz-a4"></div></section>');
