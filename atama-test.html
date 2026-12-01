@@ -3008,6 +3008,29 @@ body:not(.club-on) #course-bar { display: none !important; }
 /* ひと休みの画面：並ぶボタンは同じ大きさ・2行目は本文の色で文にする */
 .rest-btns .btn { min-width: 250px; height: 74px; padding: 0 32px !important; font-size: 26px !important; display: inline-flex !important; align-items: center; justify-content: center; box-sizing: border-box; }
 .rest-box > span { color: #1F2A28 !important; font-size: 24px !important; }
+
+/* ===== v2.20 上の帯と下の帯の役目を分ける ===== */
+/* 種目の画面：左から 力の札・種目名／右に レベル・やめる */
+body.tbg #sh-top { grid-template-columns: auto minmax(0, 1fr) auto !important; column-gap: 14px; }
+body.tbg #sh-top .c { text-align: left !important; justify-content: flex-start !important; overflow: hidden; text-overflow: ellipsis; }
+body.tbg #sh-pow { margin-left: 0 !important; }
+#sh-back.tb-quit { height: 52px; padding: 0 18px 0 14px; font-size: 20px; border-width: 2px; flex: 0 0 auto; }
+#sh-back.tb-quit svg { width: 20px; height: 20px; }
+/* 説明の画面：上の帯にボタンを置かない（左は日付）。「戻る」は下の帯の左・「次へ」は右 */
+body.wz-on #sh-top #sh-back { display: none !important; }
+body.wz-on #sh-top #sh-date { display: inline !important; }
+.wz-bar .csh-in.rz-nx { display: grid !important; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 16px; }
+.wz-bar .rz-nx > * { grid-row: 1; }
+.wz-bar .rz-nx > .wz-bk { grid-column: 1; justify-self: start; margin: 0 !important; min-width: 220px; text-align: center; justify-content: center; }
+.wz-bar .rz-nx > .rz-dots { grid-column: 2; }
+.wz-bar .rz-nx > .wz-next, .wz-bar .rz-nx > #ex-go { grid-column: 3; justify-self: end; }
+.wz-bar .rz-nx > .wz-bk, .wz-bar .rz-nx > .wz-next, .wz-bar .rz-nx > #ex-go { height: 64px !important; min-height: 64px !important; box-sizing: border-box; font-size: 22px !important; align-items: center; }
+/* 結果の1ページ目の下の帯も同じ並び（点は中央・「次へ」は右） */
+#rz-bar .csh-in.rz-nx { display: grid !important; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 16px; }
+#rz-bar .rz-nx > * { grid-row: 1; }
+#rz-bar .rz-nx > .rz-dots { grid-column: 2; }
+#rz-bar .rz-nx > .btn { grid-column: 3; justify-self: end; margin: 0 !important; min-width: 220px; height: 64px !important; min-height: 64px !important; font-size: 22px !important; box-sizing: border-box; justify-content: center; text-align: center; }
+#rz-bar .rz-fin .btn, #rz-bar .rz-fin .btn-outline { height: 64px !important; min-height: 64px !important; padding: 0 40px !important; font-size: 22px !important; box-sizing: border-box; display: inline-flex !important; align-items: center; justify-content: center; margin: 0 !important; }
 </style>
 </head>
 <body>
@@ -3344,7 +3367,7 @@ body:not(.club-on) #course-bar { display: none !important; }
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v2.19（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v2.20（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -24855,7 +24878,7 @@ window.nbFix = function (root) {
       '<div class="wz-ms wz-a wz-a3" style="display:contents">' + msCrit(o.g, o.lv) + '</div></section>');
     var dots = ''; for (var i = 0; i < P.length; i++) dots += '<i></i>';
     eb.innerHTML = '<div class="wz" style="--c:' + b.ink + '">' + P.join('') + '</div>' +
-      '<div class="rz-bar wz-bar" id="wz-bar"><div class="csh-in rz-nx"><span class="rz-dots" aria-hidden="true">' + dots + '</span><div class="btn btn-primary wz-next" onclick="wzNext()">次へ</div></div></div>' +
+      '<div class="rz-bar wz-bar" id="wz-bar"><div class="csh-in rz-nx"><div class="btn btn-white wz-bk" onclick="wzBack()">戻る</div><span class="rz-dots" aria-hidden="true">' + dots + '</span><div class="btn btn-primary wz-next" onclick="wzNext()">次へ</div></div></div>' +
       '<div class="ex-foot"><span class="ex-back" onclick="wzBack()">戻る</span></div>';
     eb.classList.add('wz-on'); document.body.classList.add('wz-on');
     var go = o.go; go.id = 'ex-go'; go.removeAttribute('style'); go.className = 'btn btn-primary'; eb.querySelector('.rz-nx').appendChild(go);
@@ -25177,6 +25200,30 @@ window.nbFix = function (root) {
       e.preventDefault(); e.stopPropagation(); ntRest();
     } catch (x) {}
   }, true);
+})();
+</script>
+
+<script>
+/* ===== v2.20 上の帯＝今どこにいるか（力の札・種目名を左から）。操作のボタンは左に置かない =====
+   ・説明の画面：「戻る」は下の帯へ（「次へ」と並べる）。上の帯の左は日付（最初の画面と同じ）
+   ・種目の画面（プレイ中・途中・結果）：左から 力の札・種目名。「やめる」「ひと休み」は下の帯が無いプレイ中だけ、上の帯の右端に小さく
+   （2026-12-01 松田さん「トップバーの左に戻るややめるがあるのが違和感。記憶する力 絵合わせがまず来るべき」） */
+(function () {
+  var _sy = shSync;
+  window.shSync = shSync = function () {
+    var r = _sy.apply(this, arguments);
+    try {
+      var top = document.getElementById('sh-top'), bb = document.getElementById('sh-back'), pow = document.getElementById('sh-pow');
+      var L = top.querySelector('.l'), R = top.querySelector('.r');
+      var flow = !!(pow && pow.style.display && pow.style.display !== 'none');
+      document.body.classList.toggle('tbg', flow);
+      var quit = flow && bb.style.display !== 'none' && /やめる|ひと休み/.test(bb.textContent);
+      if (quit) { if (bb.parentNode !== R || bb !== R.lastChild) R.appendChild(bb); }
+      else if (bb.parentNode !== L || bb !== L.firstChild) L.insertBefore(bb, L.firstChild);
+      bb.classList.toggle('tb-quit', quit);
+    } catch (e) {}
+    return r;
+  };
 })();
 </script>
 <script>
