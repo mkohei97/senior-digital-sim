@@ -2790,6 +2790,39 @@ body.wz-on #course-bar { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .wz-pg.go .wz-a { animation: none !important; } }
 /* かっこの直前・直後で行が分かれないように */
 .nb { white-space: nowrap; }
+/* ===== v2.11 見出しを文で言い切る（大事な言葉だけ大きく・残りは同じ色で小さめ） ===== */
+.wz-msg { margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; font-size: 38px; line-height: 1.3; font-weight: 700; color: #12261F; letter-spacing: .02em; }
+.wz-msg b { font-size: 58px; }
+.wz-msg + .wz-ds { margin-top: 34px; }
+.wz-h.wz-nm { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 28px; }
+.wz-h.wz-nm b { font-size: 44px; line-height: 1.25; margin: 0; color: #12261F; white-space: nowrap; }
+.wz-h.wz-nm.lg b { font-size: 34px; }
+@media (orientation: portrait) { .wz-h.wz-nm { justify-content: center; } }
+.wz-pg[data-p="lv"] .wz-h, .wz-pg[data-p="snd"] .wz-h { margin-top: 0; }
+.wz-gm .wz-pic .gimg { width: 200px !important; height: 200px !important; }
+@media (orientation: landscape) { .wz-gm { gap: 38px; } .wz-gm .wz-pic .gimg { width: 210px !important; height: 210px !important; } }
+/* ===== v2.11 下の帯を白い面に重ねない：帯を固定せず、白い面のすぐ下に置く（ホームボタンのないiPadは下に20pxの余白があり、固定した帯がその分せり上がって重なっていた） ===== */
+body.wz-on #scr-explain .pad { padding: 18px 24px 0 !important; }
+#ex-body.wz-on { display: flex !important; flex-direction: column; min-height: calc(100dvh - 106px) !important; }
+#ex-body.wz-on .wz { flex: 1 1 auto; min-height: 0; }
+#ex-body.wz-on .wz-pg.on { flex: 1 1 auto; min-height: auto; max-height: 600px; }
+#ex-body.wz-on .wz-bar { position: static !important; flex: 0 0 auto; padding: 4px 0 calc(12px + var(--sab, env(safe-area-inset-bottom, 0px))) !important; background: none !important; }
+/* 終わりの画面の帯も、下の余白の分だけ中身を上で止める */
+.rz-bar { padding-bottom: calc(12px + var(--sab, env(safe-area-inset-bottom, 0px))); }
+#scr-rz .pad { padding-bottom: calc(100px + var(--sab, env(safe-area-inset-bottom, 0px))) !important; }
+.rz1 { min-height: min(500px, calc(100dvh - 248px - var(--sab, env(safe-area-inset-bottom, 0px)))); }
+@media (max-height: 800px) and (orientation: landscape) {
+  .wz-pg { padding-top: 16px; padding-bottom: 16px; }
+  .wz-tx { margin-top: 12px; line-height: 1.58; }
+  .wz-tx p + p { margin-top: 8px; }
+  .wz-fx { margin-top: 12px; }
+  .wz .wz-demo { margin-top: 14px !important; }
+}
+@media (max-height: 800px) and (orientation: landscape) { .rz1 { padding-top: 22px; padding-bottom: 24px; } }
+/* ===== v2.11 灰色の補足を置かない：表の項目名・値の内訳・物差しの数字も本文と同じ濃さに ===== */
+.wz .rz-ms dt { color: #1F2A28; }
+.wz .rz-ms dd small { color: #12261F; font-size: 20px; font-weight: 700; }
+.wz-sc span { color: #1F2A28; }
 </style>
 </head>
 <body>
@@ -3126,7 +3159,7 @@ body.wz-on #course-bar { display: none !important; }
         今日はここまでにする
       </div>
     </div>
-    <div class="footer">試作版 v2.10（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
+    <div class="footer">試作版 v2.11（ここスマ 会員メニュー・共通の型＋中身の画面＋同じ形の結果＋ご褒美の整理＋スタンプ＝ご来店＋7つの力は大きな数字＋見た目の統一＋スマホの練習の整理＋呼び名の総点検＋iPadのSafari対応＋ひとことを外す＋デザインの仕上げ＋文字を減らす）<span id="fit-info"></span></div>
   </div>
 </div>
 
@@ -24565,7 +24598,8 @@ window.nbFix = function (root) {
 })();
 </script>
 <script>
-/* ===== v2.10 始める前の説明を、1画面1メッセージの順送りに（力 → 種目 → 今日のレベル）（2026-12-01 松田さん） ===== */
+/* ===== v2.10 始める前の説明を、1画面1メッセージの順送りに（力 → 種目 → 今日のレベル）（2026-12-01 松田さん） =====
+   v2.11 各画面の見出しを文で言い切る（「判断する力を養います」「種目は、とっさの判断です」「レベル1から始めます」）。上に載せた灰色のラベルをやめる */
 (function () {
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function bx(el) { try { if (window.nbFix) nbFix(el); if (window.customElements && customElements.get('budoux-ja') && !el.querySelector('budoux-ja')) el.innerHTML = '<budoux-ja>' + el.innerHTML + '</budoux-ja>'; } catch (e) {} }
@@ -24580,10 +24614,15 @@ window.nbFix = function (root) {
       else if (/[問題組]$/.test(p)) a.push(['問題の数', p]);
       else a.push(['回数', p]);
     });
-    if (CRIT[g]) a.push(CRIT[g]);
     return a.length ? '<dl class="wz-fx wz-a wz-a4">' + a.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>' : '';
   }
+  /* 回数と時間は、灰色の札にせず、やり方の最後の1文にする（灰色の補足を置かない＝2026-12-01 松田さん） */
+  function total(meta0) { var t = String(meta0 || '').trim(); return t ? ['全部で' + esc(t.replace(/・/g, '、')) + 'です。'] : []; }
   function scale(lv) { var h = '<span>1</span>'; for (var i = 1; i <= 10; i++) h += '<i class="' + (i < lv ? 'd' : (i === lv ? 'c' : '')) + '"></i>'; return '<div class="wz-sc wz-a wz-a2" aria-hidden="true">' + h + '<span>10</span></div>'; }
+  function msCrit(g, lv) {
+    var h = window.rzMsHtml ? rzMsHtml(g, lv) : '', c = CRIT[g], row = c ? '<div><dt>' + esc(c[0]) + '</dt><dd>' + esc(c[1]) + '</dd></div>' : '';
+    if (!row) return h; return h ? h.replace(/<\/dl>\s*$/, row + '</dl>') : '<dl class="rz-ms">' + row + '</dl>';
+  }
   var wz = null;
   function title() { try { if (course && course.active) return '今日の脳トレ　' + Math.min(course.items.length, course.i + 1) + '／' + course.items.length; } catch (e) {} return 'トレーニングの説明'; }
   function sync(anim) {
@@ -24598,13 +24637,12 @@ window.nbFix = function (root) {
   function open(o) {
     var eb = document.getElementById('ex-body'), d = brainOf(o.g), b = ntB(d), pw = ntPower(b), ds = (typeof POW_SCENE !== 'undefined' && POW_SCENE[d]) || '';
     var P = [];
-    P.push('<section class="wz-pg" data-p="pow"><div class="wz-eb wz-a">使う力</div><div class="wz-pw wz-a wz-a2"><b>' + esc(pw) + '</b></div>' + (ds ? '<p class="wz-ds wz-a wz-a3">' + esc(ds) + '</p>' : '') + '</section>');
-    P.push('<section class="wz-pg wz-gm" data-p="game"><div class="wz-pic wz-a">' + o.pic + '</div><div class="wz-col"><div class="wz-eb wz-a"><b>' + esc(pw) + '</b><span>のトレーニング</span></div>' +
-      '<h2 class="wz-h wz-a wz-a2">' + esc(o.name) + (o.sub ? '<small>' + esc(o.sub) + '</small>' : '') + '</h2>' +
-      '<div class="wz-tx wz-a wz-a3">' + o.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div>' + (o.lv ? '' : facts(o.g, o.meta0)) + '<div class="wz-dm wz-a wz-a4"></div></div></section>');
-    if (o.snd) P.push('<section class="wz-pg" data-p="snd"><div class="wz-eb wz-a">音の確認</div><h2 class="wz-h wz-a wz-a2">音の大きさを確かめます</h2><p class="wz-ds wz-a wz-a3">聞こえにくいときは、iPadの横の音量ボタンで大きくします。</p><div class="wz-snd wz-a wz-a4"></div></section>');
-    if (o.lv) P.push('<section class="wz-pg" data-p="lv"><div class="wz-eb wz-a">' + esc(o.name) + '</div><h2 class="wz-h wz-a wz-a2">レベル<b>' + o.lv + '</b>から始めます</h2>' + scale(o.lv) +
-      '<div class="wz-ms wz-a wz-a3" style="display:contents">' + (window.rzMsHtml ? rzMsHtml(o.g, o.lv) : '') + '</div>' + facts(o.g, o.meta0) + '</section>');
+    P.push('<section class="wz-pg" data-p="pow"><h2 class="wz-msg wz-a"><b>' + esc(pw) + '</b><span>を養います</span></h2>' + (ds ? '<p class="wz-ds wz-a wz-a2">' + esc(ds) + '</p>' : '') + '</section>');
+    P.push('<section class="wz-pg wz-gm" data-p="game"><div class="wz-pic wz-a">' + o.pic + '</div><div class="wz-col"><h2 class="wz-h wz-nm wz-a' + (String(o.name).length > 8 ? ' lg' : '') + '"><span>種目は、</span><b>' + esc(o.name) + '</b><span>です</span></h2>' +
+      '<div class="wz-tx wz-a wz-a2">' + o.lines.concat(total(o.meta0)).map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div><div class="wz-dm wz-a wz-a3"></div></div></section>');
+    if (o.snd) P.push('<section class="wz-pg" data-p="snd"><h2 class="wz-h wz-a">音の大きさを確かめます</h2><p class="wz-ds wz-a wz-a2">聞こえにくいときは、iPadの横の音量ボタンで大きくします。</p><div class="wz-snd wz-a wz-a4"></div></section>');
+    if (o.lv) P.push('<section class="wz-pg" data-p="lv"><h2 class="wz-h wz-a">レベル<b>' + o.lv + '</b>から始めます</h2>' + scale(o.lv) +
+      '<div class="wz-ms wz-a wz-a3" style="display:contents">' + msCrit(o.g, o.lv) + '</div></section>');
     var dots = ''; for (var i = 0; i < P.length; i++) dots += '<i></i>';
     eb.innerHTML = '<div class="wz" style="--c:' + b.ink + '">' + P.join('') + '</div>' +
       '<div class="rz-bar wz-bar" id="wz-bar"><div class="csh-in rz-nx"><span class="rz-dots" aria-hidden="true">' + dots + '</span><div class="btn btn-primary wz-next" onclick="wzNext()">次へ</div></div></div>' +
@@ -24650,7 +24688,7 @@ window.nbFix = function (root) {
         var body = document.getElementById('kiki-body'), s0 = body.querySelector('[onclick*="kkSoundTest"]'), snd = s0 ? s0.cloneNode(true) : null;
         var go = document.createElement('div'); go.textContent = '始める'; go.onclick = function () { wzOff(); show('scr-kiki'); kkStart(); };
         wzOff();
-        open({ g: 'kiki', name: ACT.kiki.n, sub: '暮らしの会話', pic: '<span class="gimg gi-talk" aria-hidden="true"></span>',
+        open({ g: 'kiki', name: ACT.kiki.n, pic: '<span class="gimg gi-talk" aria-hidden="true"></span>',
           lines: ['電話や駅のアナウンス、お店での会話など、暮らしの中の短い話が流れます。', '聞き終えたら、内容についての問題に答えます。'],
           meta0: '4題・約3分', lv: kkStartStep(), snd: snd, go: go, back: function () { startKiki(); } });
         show('scr-explain');
