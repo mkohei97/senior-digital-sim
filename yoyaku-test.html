@@ -208,6 +208,32 @@ html body { background: #FFFFFF !important; color: #1C003C; }
 <style>.shop.logo{gap:8px;letter-spacing:0}.shop.logo img{height:44px;width:auto;display:block}</style>
 <style>
 .testbar { background: #F5F4F0; color: #1C003C; font-size: 16px; font-weight: 700; text-align: center; padding: 8px 12px; line-height: 1.5; }
+
+/* ===== 月のカレンダー（2026-12-02 松田さん＝予約のときに1か月を見渡したい）：一覧と切り替える ===== */
+.vt{display:grid;grid-template-columns:1fr 1fr;margin:4px 0 16px;border:2px solid #1C003C;border-radius:8px;overflow:hidden}
+.vt button{min-height:52px;border:0;border-radius:0;background:#FFFFFF;color:#1C003C;font-family:inherit;font-size:20px;font-weight:800;line-height:1.4;cursor:pointer;padding:6px 8px;margin:0}
+.vt button.on{background:#1C003C;color:#FFFFFF}
+.mc-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+.mc-nav button{flex:none;min-width:86px;min-height:48px;border:1.5px solid #1C003C;border-radius:8px;background:#FFFFFF;color:#1C003C;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;padding:4px 8px;white-space:nowrap}
+.mc-nav button[disabled]{border-color:#E3DFD2;color:#6A6078;cursor:default}
+.mc-nav .ym{flex:1;min-width:0;text-align:center;font-size:22px;font-weight:800;white-space:nowrap}
+.mc-w,.mc-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mc-w span{text-align:center;font-size:16px;font-weight:700;color:#4B3B63;line-height:1.6}
+.mc-d{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;min-height:62px;margin:0;padding:7px 0 5px;border:0;border-radius:8px;background:#FFFFFF;color:#1C003C;font-family:inherit;box-sizing:border-box}
+button.mc-d{background:#F5F4F0;cursor:pointer}
+.mc-d .n{font-size:19px;font-weight:800;line-height:1.2}
+.mc-d.no .n{color:#6A6078;font-weight:700}
+.mc-d .mk{display:flex;gap:5px;align-items:center;justify-content:center;min-height:14px}
+button.mc-d.on{background:#1C003C;color:#FFFFFF}
+.mc-m{display:inline-block;flex:none;width:12px;height:12px;box-sizing:border-box;background:currentColor;border:2px solid currentColor}
+.mc-m.c{border-radius:50%}
+.mc-m.f{background:transparent}
+.mc-m.k{width:13px;height:8px;background:transparent;border:0;border-left:3px solid #008F6D;border-bottom:3px solid #008F6D;transform:rotate(-45deg) translate(1px,-2px)}
+button.mc-d.on .mc-m.k{border-color:#FFFFFF}
+.mc-lg{display:flex;flex-wrap:wrap;gap:2px 16px;margin:10px 0 16px;font-size:16px;font-weight:700;color:#1C003C;line-height:1.7}
+.mc-lg span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.mc-none{padding:16px 6px;font-size:20px;font-weight:700;color:#4B3B63}
+#mc .list, #mc .mc-rows{border-top:2px solid #1C003C}
 </style>
 </head>
 <body>
@@ -244,7 +270,7 @@ html body { background: #FFFFFF !important; color: #1C003C; }
     <button class="btn sub" onclick="go('s-card')">できることを見る</button>
   </div>
 
-  <div class="foot">ここスマ 会員ページ 試験版 v0.5i</div>
+  <div class="foot">ここスマ 会員ページ 試験版 v0.6</div>
 </section>
 
 <!-- ========== 予約の入口 ========== -->
@@ -261,7 +287,9 @@ html body { background: #FFFFFF !important; color: #1C003C; }
 <section id="s-bydate" class="screen">
   <div class="top"><button class="back" onclick="go('s-home')">戻る</button><div class="title">予約する</div></div>
   <div class="quota" id="d-quota"></div>
+  <div class="vt" id="vt" style="margin-top:14px"><button type="button" class="on" aria-pressed="true" onclick="mcView('list')">一覧</button><button type="button" aria-pressed="false" onclick="mcView('cal')">カレンダー</button></div>
   <div id="date-list" style="margin-top:8px"></div>
+  <div id="mc" hidden></div>
   <button class="btn sub" style="margin-top:14px" onclick="go('s-bycourse')">講座から選ぶ</button>
 </section>
 
@@ -408,6 +436,22 @@ function demoData(){
                 {id:6,held_on:dd[2],start_time:'13:00',course_id:204,title:'スマホの困りごと',remaining:3,mine:null,mine_id:null,mine_extra:false} ],
     learned: [101, 106], marked: [102] };
 }
+/* v0.6：月のカレンダーを確かめられるように、見本を約5週間ぶんに増やす */
+function demoMore(r){
+  var CS=[[201,'LINEの基本'],[202,'カメラと写真'],[203,'マップ'],[103,'怪しいメール・SMS','怪しいメール対策'],[204,'スマホの困りごと'],[101,'文字入力']], k=0, id=7;
+  var last=r.sessions[r.sessions.length-1].held_on.split('-'), d=new Date(+last[0],+last[1]-1,+last[2]+1), end=new Date(); end.setDate(end.getDate()+38);
+  function add(x,t,c,rem){ r.sessions.push({id:id++,held_on:x,start_time:t,course_id:c?c[0]:null,title:c?c[1]:'大人の脳活クラブ',short_title:c?c[2]:undefined,remaining:rem,mine:null,mine_id:null,mine_extra:false}); }
+  while(d<=end){
+    var w=d.getDay(), x=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+    var ny=(d.getMonth()===11&&d.getDate()>=29)||(d.getMonth()===0&&d.getDate()<=3);   /* 年末年始は見本に入れない */
+    if(ny){ }
+    else if(w===2||w===5||w===6){ add(x,'10:00',null,(d.getDate()%9===0)?0:4); add(x,'13:00',CS[k++%6],(d.getDate()%7===0)?0:3); }
+    else if(w===0){ add(x,'10:00',CS[k++%6],5); }
+    else if(w===1){ add(x,'13:00',CS[k++%6],2); }
+    d.setDate(d.getDate()+1);
+  }
+  return r;
+}
 function rpc(fn, body){
   if (fn === 'reserve') {
     FAKE.add[body.p_session] = true;
@@ -420,7 +464,7 @@ function rpc(fn, body){
   }
   if (fn === 'mark_can_do') { return Promise.resolve({ ok: true }); }
   var p = DEMO
-    ? Promise.resolve(fn === 'yoyaku_data' ? demoData() : { ok: true, practice: [ {theme_id:101,times:3}, {theme_id:104,times:1} ] })
+    ? Promise.resolve(fn === 'yoyaku_data' ? demoMore(demoData()) : { ok: true, practice: [ {theme_id:101,times:3}, {theme_id:104,times:1} ] })
     : rpcReal(fn, body);
   if (fn !== 'yoyaku_data') return p;
   return p.then(function(r){
@@ -627,13 +671,14 @@ function doCancel(){
 }
 
 /* ---------- 日にちから ---------- */
-function renderDates(){
-  var h = SESSIONS.length===0 ? '<div class="none" style="padding:14px 4px">現在、予約できる日程はありません。<br>次の日程が決まりましたらご案内します。</div>' : '';
-  h += SESSIONS.map(function(s,i){
+function dateRows(only){
+  var prev=null;
+  return SESSIONS.map(function(s,i){
+    if(only && s.heldOn!==only) return '';
     var mine = s.mine==='reserved';
     var dead = s.full && !mine;
     var tag = mine ? '<span class="tag mine">予約済</span>' : (s.full ? '<span class="tag full">満席</span>' : '<span class="tag open">空席</span>');
-    var head = (i===0 || SESSIONS[i-1].heldOn!==s.heldOn) ? '<h3 class="dayhead">'+dayLong(s.heldOn)+'</h3>' : '';
+    var head = (s.heldOn!==prev) ? '<h3 class="dayhead">'+dayLong(s.heldOn)+'</h3>' : ''; prev=s.heldOn;
     return head + '<button class="row slot '+(dead?'full':'')+(mine?' mine':'')+'" '
       + ((dead||mine)?'disabled':'onclick="pick('+i+',\'s-bydate\')"')+'>'
       + '<span class="tm">'+s.t+'</span>'
@@ -642,8 +687,63 @@ function renderDates(){
       + '<span class="arw">'+((dead||mine)?'':'›')+'</span>'
       + '</button>';
   }).join('');
-  document.getElementById('date-list').innerHTML = h;
+}
+function renderDates(){
+  var h = SESSIONS.length===0 ? '<div class="none" style="padding:14px 4px">現在、予約できる日程はありません。<br>次の日程が決まりましたらご案内します。</div>' : '';
+  document.getElementById('date-list').innerHTML = h + dateRows(null);
   document.getElementById('d-quota').innerHTML = quotaHTML(todayYm());
+  mcApply();
+}
+var MC_LIST='date-list';
+function mcSessions(){ return SESSIONS.map(function(s){ var mine=(s.mine==='reserved'); return {d:s.heldOn, t:s.t, n:(s.shortTitle||s.title||'教室'), club:/脳活/.test(s.title||''), full:(s.full&&!mine), mine:mine}; }); }
+function mcRows(d){ return '<div class="mc-rows">'+dateRows(d)+'</div>'; }
+
+/* ---------- 月のカレンダー（一覧と切り替える）。印＝●大人の脳活クラブ・■スマホ教室・白抜きは満席・チェックは予約済 ----------
+   日を押すと、その日の教室を下に一覧と同じ行で出す。月は、教室のある月の範囲だけ動かせる */
+var MC={view:'list',ym:null,sel:null,min:null,max:null};
+function mcP(n){ return ('0'+n).slice(-2); }
+function mcEsc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function mcFirst(ym){ var a=mcSessions().map(function(x){ return x.d; }).filter(function(d){ return d.slice(0,7)===ym; }).sort(); return a[0]||null; }
+function mcSetup(){
+  var a=mcSessions().map(function(x){ return x.d; }).sort();
+  if(!a.length){ MC.ym=MC.sel=MC.min=MC.max=null; return; }
+  MC.min=a[0].slice(0,7); MC.max=a[a.length-1].slice(0,7);
+  if(!MC.ym || MC.ym<MC.min || MC.ym>MC.max) MC.ym=MC.min;
+  if(!MC.sel || MC.sel.slice(0,7)!==MC.ym || a.indexOf(MC.sel)<0) MC.sel=mcFirst(MC.ym);
+}
+function mcMove(n){
+  var p=MC.ym.split('-'), d=new Date(+p[0],+p[1]-1+n,1), ym=d.getFullYear()+'-'+mcP(d.getMonth()+1);
+  if(ym<MC.min || ym>MC.max) return;
+  MC.ym=ym; MC.sel=mcFirst(ym); mcDraw();
+}
+function mcPick(s){ MC.sel=s; mcDraw(); }
+function mcDraw(){
+  var el=document.getElementById('mc'); if(!el) return;
+  if(!MC.ym){ el.innerHTML='<div class="mc-none">現在、予約できる日程はありません。</div>'; return; }
+  var p=MC.ym.split('-'), y=+p[0], m=+p[1], n=new Date(y,m,0).getDate(), off=(new Date(y,m-1,1).getDay()+6)%7, by={};
+  var WK=['月','火','水','木','金','土','日'], WF=['日','月','火','水','木','金','土'];
+  mcSessions().forEach(function(x){ (by[x.d]=by[x.d]||[]).push(x); });
+  var h='<div class="mc-nav"><button type="button" onclick="mcMove(-1)"'+(MC.ym<=MC.min?' disabled':'')+'>前の月</button><span class="ym">'+y+'年'+m+'月</span><button type="button" onclick="mcMove(1)"'+(MC.ym>=MC.max?' disabled':'')+'>次の月</button></div>';
+  h+='<div class="mc-w" aria-hidden="true">'+WK.map(function(w){ return '<span>'+w+'</span>'; }).join('')+'</div><div class="mc-g">';
+  for(var i=0;i<off;i++) h+='<span class="mc-d no" aria-hidden="true"></span>';
+  var anyMine=false;
+  for(var d=1;d<=n;d++){
+    var s=MC.ym+'-'+mcP(d), a=by[s];
+    if(!a){ h+='<span class="mc-d no"><span class="n">'+d+'</span></span>'; continue; }
+    var lab=m+'月'+d+'日 '+WF[new Date(y,m-1,d).getDay()]+'曜日 '+a.map(function(x){ return x.t+' '+x.n+(x.mine?' 予約済':(x.full?' 満席':'')); }).join('、');
+    h+='<button type="button" class="mc-d'+(s===MC.sel?' on':'')+'" aria-pressed="'+(s===MC.sel)+'" aria-label="'+mcEsc(lab)+'" onclick="mcPick(\''+s+'\')"><span class="n">'+d+'</span><span class="mk">'
+      +a.map(function(x){ if(x.mine){ anyMine=true; return '<i class="mc-m k"></i>'; } return '<i class="mc-m'+(x.club?' c':'')+(x.full?' f':'')+'"></i>'; }).join('')+'</span></button>';
+  }
+  h+='</div><div class="mc-lg"><span><i class="mc-m c"></i>大人の脳活クラブ</span><span><i class="mc-m"></i>スマホ教室</span><span><i class="mc-m c f"></i><i class="mc-m f"></i>満席</span><span><i class="mc-m k"></i>予約済</span></div>';
+  h+= MC.sel ? mcRows(MC.sel) : '';
+  el.innerHTML=h;
+}
+function mcView(v){ MC.view=v; mcApply(); }
+function mcApply(){
+  var cal=(MC.view==='cal'), L=document.getElementById(MC_LIST), C=document.getElementById('mc');
+  if(L) L.hidden=cal; if(C) C.hidden=!cal;
+  var b=document.querySelectorAll('#vt button'); if(b.length>1){ b[0].className=cal?'':'on'; b[0].setAttribute('aria-pressed',String(!cal)); b[1].className=cal?'on':''; b[1].setAttribute('aria-pressed',String(cal)); }
+  if(cal){ mcSetup(); mcDraw(); }
 }
 
 /* ---------- 講座から ---------- */
