@@ -271,7 +271,7 @@ html body { background: #FFFFFF !important; color: #1C003C; }
   </div>
 
 
-  <div class="foot">ここスマ 会員ページ 試験版 v0.8</div>
+  <div class="foot">ここスマ 会員ページ 試験版 v0.9</div>
 </section>
 
 <!-- ========== 予約の入口 ========== -->
@@ -340,14 +340,14 @@ html body { background: #FFFFFF !important; color: #1C003C; }
 <!-- ========== 講座の詳細シート ========== -->
 
 
-<!-- ========== 取消の確認シート ========== -->
+<!-- ========== キャンセルの確認シート（v0.9 2026-12-03：「取り消し」を「キャンセル」にそろえた＝神崎さんの赤入れ「すべてこれで統一」） ========== -->
 <div class="sheet" id="cxl" onclick="if(event.target.id==='cxl')closeCancel()">
   <div class="inner">
-    <h3>ご予約の取り消し</h3>
+    <h3>予約のキャンセル</h3>
     <div id="cx-when" style="font-size:23px;font-weight:800;color:var(--season-deep)"></div>
     <div id="cx-what" style="font-size:25px;font-weight:800;margin:4px 0 14px"></div>
     <div id="cx-err"></div>
-    <button class="btn" id="cx-btn" onclick="doCancel()">はい、取り消す</button>
+    <button class="btn" id="cx-btn" onclick="doCancel()">はい、キャンセルする</button>
     <button class="btn quiet" onclick="closeCancel()">戻る</button>
   </div>
 </div>
@@ -599,7 +599,7 @@ function renderHome(){
           + (s.mineExtra?'<span class="extra-chip">単発参加</span>':'')
           + '<div class="when"><span class="nb">'+s.d+'</span> <span class="nb">'+s.t+'</span></div>'
           + '<div class="what">'+esc(s.title||'教室')+'</div>'
-          + '<button class="btn quiet" style="min-height:56px;font-size:21px" onclick="openCancel('+s.id+')">取り消す</button>'
+          + '<button class="btn quiet" style="min-height:56px;font-size:21px" onclick="openCancel('+s.id+')">この予約をキャンセル</button>'
           + '</div>';
       }).join('');
 }
@@ -610,7 +610,7 @@ function openCancel(sid){
   cxTarget = SESSIONS.find(function(s){return s.id===sid;});
   if(!cxTarget) return;
   document.getElementById('cx-when').textContent = cxTarget.d+' '+cxTarget.t;
-  document.getElementById('cx-what').textContent = '「'+(cxTarget.title||'教室')+'」のご予約を取り消します。よろしいですか？';
+  document.getElementById('cx-what').textContent = '「'+(cxTarget.title||'教室')+'」の予約をキャンセルします。よろしいですか？';
   document.getElementById('cx-err').innerHTML='';
   document.getElementById('cx-btn').disabled=false;
   document.getElementById('cxl').classList.add('on');
@@ -625,7 +625,7 @@ function doCancel(){
       loadData().then(function(){ renderHome(); });
     }else{
       btn.disabled=false;
-      var msg = (r&&r.error==='too_late') ? 'この日程は開始時刻を過ぎたため取り消しできません。お店にお電話ください。'
+      var msg = (r&&r.error==='too_late') ? 'この日程は開始時刻を過ぎたため、キャンセルできません。お店にお電話ください。'
                                           : '処理できませんでした。もう一度お試しください。';
       document.getElementById('cx-err').innerHTML = '<div class="notice">'+msg+'</div>';
     }
