@@ -271,7 +271,7 @@ html body { background: #FFFFFF !important; color: #1C003C; }
   </div>
 
 
-  <div class="foot">ここスマ 会員ページ 試験版 v0.9</div>
+  <div class="foot">ここスマ 会員ページ 試験版 v0.10</div>
 </section>
 
 <!-- ========== 予約の入口 ========== -->
@@ -340,7 +340,7 @@ html body { background: #FFFFFF !important; color: #1C003C; }
 <!-- ========== 講座の詳細シート ========== -->
 
 
-<!-- ========== キャンセルの確認シート（v0.9 2026-12-03：「取り消し」を「キャンセル」にそろえた＝神崎さんの赤入れ「すべてこれで統一」） ========== -->
+<!-- ========== キャンセルの確認シート（v0.10 2026-12-03：1文だけの案内文は「。」を打たない〈松田さん〉。v0.9 2026-12-03：「取り消し」を「キャンセル」にそろえた＝神崎さんの赤入れ「すべてこれで統一」） ========== -->
 <div class="sheet" id="cxl" onclick="if(event.target.id==='cxl')closeCancel()">
   <div class="inner">
     <h3>予約のキャンセル</h3>
@@ -591,7 +591,7 @@ function renderHome(){
   document.getElementById('h-quota').innerHTML = quotaHTML(todayYm());
   var L=document.getElementById('resv-list');
   L.innerHTML = RESV.length===0
-    ? '<div class="none">ご予約はまだありません。</div>'
+    ? '<div class="none">ご予約はまだありません</div>'
     : RESV.map(function(s){
         var c=s.cid?C(s.cid):null;
         return '<div class="resv">'
@@ -683,7 +683,7 @@ function mcMove(n){
 }
 function mcDraw(keep){
   var el=document.getElementById('mc'); if(!el) return;
-  if(!MC.ym){ el.innerHTML='<div class="mc-none">現在、予約できる日程はありません。</div>'; return; }
+  if(!MC.ym){ el.innerHTML='<div class="mc-none">現在、予約できる日程はありません</div>'; return; }
   var box0=document.getElementById('zm'), sx=box0?box0.scrollLeft:0, sy=box0?box0.scrollTop:0;
   var p=MC.ym.split('-'), y=+p[0], m=+p[1], n=new Date(y,m,0).getDate(), off=(new Date(y,m-1,1).getDay()+6)%7, by={};
   var WK=['月','火','水','木','金','土','日'];
@@ -823,8 +823,8 @@ function doBook(){
       var e = r ? r.error : '';
       if(e==='full')          bookErr('申し訳ありません。先ほど<b>満席</b>になりました。ほかの日程をお選びください。');
       else if(e==='too_late') bookErr('この日程は受付を終了しました。ほかの日程をお選びください。');
-      else if(e==='already')  bookErr('この日程はすでにご予約済みです。');
-      else if(e==='not_open_yet') bookErr('この日程のご予約は<b>'+(r.opens_on?fmtDate(r.opens_on):'前の月の20日')+'</b> から受付します。');
+      else if(e==='already')  bookErr('この日程はすでにご予約済みです');
+      else if(e==='not_open_yet') bookErr('この日程のご予約は<b>'+(r.opens_on?fmtDate(r.opens_on):'前の月の20日')+'</b> から受付します');
       else if(e==='bad_token') bookErr('会員の確認ができませんでした。お店でお渡しした会員証（QRコード）からお開きください。');
       else bookErr('処理できませんでした。もう一度お試しください。');
     }
