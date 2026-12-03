@@ -271,7 +271,7 @@ html body { background: #FFFFFF !important; color: #1C003C; }
   </div>
 
 
-  <div class="foot">ここスマ 会員ページ 試験版 v0.10</div>
+  <div class="foot">ここスマ 会員ページ 試験版 v0.11</div>
 </section>
 
 <!-- ========== 予約の入口 ========== -->
@@ -326,7 +326,7 @@ html body { background: #FFFFFF !important; color: #1C003C; }
   </div>
   <div class="card">
     <div style="font-size:21px;line-height:1.7;margin-bottom:14px">
-      ご予約の日時は<b>スマホのカレンダーに登録</b>できます。登録方法はお店でご案内します。
+      ご予約の日時は<b>スマホのカレンダーに登録</b>できます。登録方法はお店でご案内します
     </div>
     <button class="btn sub" onclick="addToCalendar()">カレンダーに登録する</button>
     <button class="btn" onclick="go('s-home')">ホームに戻る</button>
@@ -340,7 +340,7 @@ html body { background: #FFFFFF !important; color: #1C003C; }
 <!-- ========== 講座の詳細シート ========== -->
 
 
-<!-- ========== キャンセルの確認シート（v0.10 2026-12-03：1文だけの案内文は「。」を打たない〈松田さん〉。v0.9 2026-12-03：「取り消し」を「キャンセル」にそろえた＝神崎さんの赤入れ「すべてこれで統一」） ========== -->
+<!-- ========== キャンセルの確認シート（v0.11 2026-12-03：案内の最後の文も「。」を打たない〈松田さん〉。v0.10 2026-12-03：1文だけの案内文は「。」を打たない〈松田さん〉。v0.9 2026-12-03：「取り消し」を「キャンセル」にそろえた＝神崎さんの赤入れ「すべてこれで統一」） ========== -->
 <div class="sheet" id="cxl" onclick="if(event.target.id==='cxl')closeCancel()">
   <div class="inner">
     <h3>予約のキャンセル</h3>
@@ -520,15 +520,15 @@ function showLoad(html){
 }
 function loadData(){
   if(!TOKEN){
-    showLoad('この画面は、ここスマの<b>会員様用</b>です。<br>お店でお渡しした<b>会員証（QRコード）</b>から<br>お開きください。<br><br><span style="font-size:19px">分からないときは、お店でお声がけください。<br>お電話でもご予約いただけます。</span>');
+    showLoad('この画面は、ここスマの<b>会員様用</b>です。<br>お店でお渡しした<b>会員証（QRコード）</b>から<br>お開きください。<br><br><span style="font-size:19px">分からないときは、お店でお声がけください。<br>お電話でもご予約いただけます</span>');
     return Promise.resolve(false);
   }
   return rpc('yoyaku_data', {p_token: TOKEN}).then(function(r){
     if(!r || !r.ok){
       if(r && r.error==='bad_token'){
-        showLoad('会員の確認ができませんでした。<br>お店でお渡しした<b>会員証（QRコード）</b>から<br>もう一度お開きください。<br><br><span style="font-size:19px">分からないときは、お店でお声がけください。</span>');
+        showLoad('会員の確認ができませんでした。<br>お店でお渡しした<b>会員証（QRコード）</b>から<br>もう一度お開きください。<br><br><span style="font-size:19px">分からないときは、お店でお声がけください</span>');
       }else{
-        showLoad('通信できませんでした。<br>電波の良い場所でもう一度お試しください。<br><br><button class="btn sub" onclick="boot()">もう一度</button>');
+        showLoad('通信できませんでした。<br>電波の良い場所でもう一度お試しください<br><br><button class="btn sub" onclick="boot()">もう一度</button>');
       }
       return false;
     }
@@ -547,7 +547,7 @@ function loadData(){
     MARKED  = r.marked || [];
     return true;
   }).catch(function(){
-    showLoad('通信できませんでした。<br>電波の良い場所でもう一度お試しください。<br><br><button class="btn sub" onclick="boot()">もう一度</button>');
+    showLoad('通信できませんでした。<br>電波の良い場所でもう一度お試しください<br><br><button class="btn sub" onclick="boot()">もう一度</button>');
     return false;
   });
 }
@@ -625,13 +625,13 @@ function doCancel(){
       loadData().then(function(){ renderHome(); });
     }else{
       btn.disabled=false;
-      var msg = (r&&r.error==='too_late') ? 'この日程は開始時刻を過ぎたため、キャンセルできません。お店にお電話ください。'
-                                          : '処理できませんでした。もう一度お試しください。';
+      var msg = (r&&r.error==='too_late') ? 'この日程は開始時刻を過ぎたため、キャンセルできません。お店にお電話ください'
+                                          : '処理できませんでした。もう一度お試しください';
       document.getElementById('cx-err').innerHTML = '<div class="notice">'+msg+'</div>';
     }
   }).catch(function(){
     btn.disabled=false;
-    document.getElementById('cx-err').innerHTML = '<div class="notice">通信できませんでした。もう一度お試しください。</div>';
+    document.getElementById('cx-err').innerHTML = '<div class="notice">通信できませんでした。もう一度お試しください</div>';
   });
 }
 
@@ -654,7 +654,7 @@ function dateRows(only){
   }).join('');
 }
 function renderDates(){
-  var h = SESSIONS.length===0 ? '<div class="none" style="padding:14px 4px">現在、予約できる日程はありません。<br>次の日程が決まりましたらご案内します。</div>' : '';
+  var h = SESSIONS.length===0 ? '<div class="none" style="padding:14px 4px">現在、予約できる日程はありません。<br>次の日程が決まりましたらご案内します</div>' : '';
   document.getElementById('date-list').innerHTML = h + dateRows(null);
   document.getElementById('d-quota').innerHTML = quotaHTML(todayYm());
   mcApply(true);
@@ -760,7 +760,7 @@ function mcApply(keep){
 function renderCourses(){
   var open = COURSES.filter(function(c){ return SESSIONS.some(function(s){return s.cid===c.id && !s.full && s.mine!=='reserved';}); });
   document.getElementById('course-list').innerHTML = open.length===0
-    ? '<div class="none" style="padding:14px 4px">現在、予約できる日程はありません。<br>次の日程が決まりましたらご案内します。</div>'
+    ? '<div class="none" style="padding:14px 4px">現在、予約できる日程はありません。<br>次の日程が決まりましたらご案内します</div>'
     : open.map(function(c){
     var idx = SESSIONS.findIndex(function(s){return s.cid===c.id && !s.full && s.mine!=='reserved';});
     var s = idx>=0 ? SESSIONS[idx] : null;
@@ -788,14 +788,14 @@ function pick(i,from){
   var n='';
   /* 推奨前提はかならず1行だけ(44の約束) */
   if(c && c.pre && stateOf(c.pre)===0 && C(c.pre)){
-    n += '<div class="notice">「<b>'+esc(C(c.pre).t)+'</b>」が未受講です。先に受講すると理解しやすくなりますが、<b>このままでも受講できます。</b></div>';
+    n += '<div class="notice">「<b>'+esc(C(c.pre).t)+'</b>」が未受講です。先に受講すると理解しやすくなりますが、<b>このままでも受講できます</b></div>';
   }
   /* 月の回数を超えた分＝単発参加(裁定①: 金額を明示。支払いはお店で) */
   var used = usedFor(pending.heldOn);
   if(used >= D.limit_month){
     n += '<div class="notice"><span class="nb">この月は <b>'+(used+1)+'回目</b>の</span><span class="nb">ご予約です。</span><br>'
        + '<span class="nb">月'+D.limit_month+'回を超えた分は</span> <span class="nb"><b>単発参加</b></span><span class="nb"><b>（1回 '+yen(D.extra_price)+'円）</b>です。</span><br>'
-       + '<span class="nb">お支払いは</span><span class="nb">店頭でお願いします。</span></div>';
+       + '<span class="nb">お支払いは</span><span class="nb">店頭でお願いします</span></div>';
   }
   document.getElementById('cf-notice').innerHTML = n;
   document.getElementById('cf-err').innerHTML = '';
@@ -817,18 +817,18 @@ function doBook(){
       document.getElementById('dn-when').textContent = pending.d+' '+pending.t;
       document.getElementById('dn-what').textContent = pending.title||'教室';
       document.getElementById('dn-extra').innerHTML = r.extra
-        ? '<div class="notice" style="text-align:left">この分は <b>単発参加（1回 '+yen(r.extra_price)+'円）</b> です。<br><span class="nb">お支払いは</span><span class="nb">店頭でお願いします。</span></div>' : '';
+        ? '<div class="notice" style="text-align:left">この分は <b>単発参加（1回 '+yen(r.extra_price)+'円）</b> です。<br><span class="nb">お支払いは</span><span class="nb">店頭でお願いします</span></div>' : '';
       loadData().then(function(){ go('s-done'); });
     }else{
       var e = r ? r.error : '';
-      if(e==='full')          bookErr('申し訳ありません。先ほど<b>満席</b>になりました。ほかの日程をお選びください。');
-      else if(e==='too_late') bookErr('この日程は受付を終了しました。ほかの日程をお選びください。');
+      if(e==='full')          bookErr('申し訳ありません。先ほど<b>満席</b>になりました。ほかの日程をお選びください');
+      else if(e==='too_late') bookErr('この日程は受付を終了しました。ほかの日程をお選びください');
       else if(e==='already')  bookErr('この日程はすでにご予約済みです');
       else if(e==='not_open_yet') bookErr('この日程のご予約は<b>'+(r.opens_on?fmtDate(r.opens_on):'前の月の20日')+'</b> から受付します');
-      else if(e==='bad_token') bookErr('会員の確認ができませんでした。お店でお渡しした会員証（QRコード）からお開きください。');
-      else bookErr('処理できませんでした。もう一度お試しください。');
+      else if(e==='bad_token') bookErr('会員の確認ができませんでした。お店でお渡しした会員証（QRコード）からお開きください');
+      else bookErr('処理できませんでした。もう一度お試しください');
     }
-  }).catch(function(){ bookErr('通信できませんでした。電波の良い場所でもう一度お試しください。'); });
+  }).catch(function(){ bookErr('通信できませんでした。電波の良い場所でもう一度お試しください'); });
 }
 
 /* ---------- カレンダー(.icsファイル) ---------- */
