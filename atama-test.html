@@ -6131,7 +6131,7 @@ function nextLineQ() {
 // ------- お題カード（v1.25・19k§5-2「お題カード」） -------
 // タブレットはお題を出すだけ。本番は自分のスマホ。「できました」は自己申告（19c§3-2の裁定どおり）。
 // 手順は機種で違うことがあるので、細かい操作はあえて書かず「迷ったらスタッフと一緒に」へつなぐ(=声かけ装置)。
-var YOYAKU_URL = 'https://mkohei97.github.io/senior-digital-sim/yoyaku.html';
+var YOYAKU_URL = 'https://my.cocosuma.jp/yoyaku.html';
 var ODAI = [
   { id: 'yoyaku', name: '教室を予約してみる', desc: '予約して、取り消すまで', icon: 'ic-bubble', chip: '#E3F2F8', ink: '#2A6E8F', member: true, qr: 'yoyaku',
     task: 'ご自分のスマホで教室をひとつ予約して、ホームの「これからのご予約」で確かめてから、取り消してみましょう。',
@@ -19727,8 +19727,8 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 </script>
 <script>
 /* ===== 会員セッション(v1.2) ===== */
-var PORTAL_URL = 'https://mkohei97.github.io/senior-digital-sim/p.html';
-var MOJI_URL = 'https://mkohei97.github.io/senior-digital-sim/moji.html';
+var PORTAL_URL = 'https://my.cocosuma.jp/p.html';
+var MOJI_URL = 'https://my.cocosuma.jp/moji.html';
 // 受講記録の自動送信（19f: カルテのスプレッドシートへ。moji.htmlと同じフォーム）
 var KIROKU_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfHrlELGXTZYcrv40UMES-UMGC5OYtBedqvhPvhjp_MMVVfxg/formResponse';
 var KIROKU_KEYS = { m: 'entry.576526930', course: 'entry.193744536', method: 'entry.711671760' };
@@ -22001,7 +22001,7 @@ DRL_RUN.kashira = function () {
 };
 /* ===== v1.49 力だめしの物差しを見直し（上限に届きやすい3つ）＋ダウンロードしたHTMLでも音声 ===== */
 /* 1) 端末に保存したHTML（file://）から開いたときは、公開サイトの音声を使う */
-if (location.protocol === 'file:') KK_DIR = 'https://mkohei97.github.io/senior-digital-sim/kiki_audio/';
+if (location.protocol === 'file:') KK_DIR = 'https://my.cocosuma.jp/kiki_audio/';
 /* 2) 今日の脳トレの帯は、力だめし・準備運動・しくみの画面では出さない */
 (function () {
   var NO_BAR = ['scr-chk', 'scr-drill', 'scr-drl', 'scr-guide'];
@@ -22174,7 +22174,7 @@ function sfxSync() {
   sfxSync();
 })();
 /* ===== v1.51 使い方を動画で（約75秒・声と字幕つき）。「文字で見る」でいままでの3枚 ===== */
-var GV_SRC = (location.protocol === 'file:' ? 'https://mkohei97.github.io/senior-digital-sim/' : '') + 'shikumi.mp4';
+var GV_SRC = (location.protocol === 'file:' ? 'https://my.cocosuma.jp/' : '') + 'shikumi.mp4';
 var gvBack = 'scr-nt';
 function gvEl() { return document.getElementById('gv-video'); }
 function gvOpen(back) {
@@ -22311,7 +22311,7 @@ DEMO.janken = function () {
 /* ---------- BGM（主張しない音楽。場面で3曲を切り替える） ---------- */
 var BGM = { on: true, vol: 0.16, buf: {}, loading: {}, cur: null, want: null, src: null, g: null, duck: false };
 try { BGM.on = storeGet('kokosuma_bgm') !== '0'; } catch (e) {}
-var BGM_DIR = location.protocol === 'file:' ? 'https://mkohei97.github.io/senior-digital-sim/' : '';
+var BGM_DIR = location.protocol === 'file:' ? 'https://my.cocosuma.jp/' : '';
 var BGM_FILE = { home: 'bgm_home.mp3', train: 'bgm_train.mp3', review: 'bgm_review.mp3' };
 /* 場面ごとの曲。null＝流さない（聞き取り・動画・力だめしの「聞く」など、声を聞く場面） */
 var BGM_TRAIN = ['scr-quiz', 'scr-kotoba', 'scr-kami', 'scr-cards', 'scr-nums', 'scr-otsuri', 'scr-kioku', 'scr-handan', 'scr-yomu', 'scr-janken', 'scr-drl', 'scr-chk'];

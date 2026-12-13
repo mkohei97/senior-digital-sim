@@ -316,7 +316,7 @@ var WADAI = null, WADAI_OFF = false;
 /* v0.3: 作った日から7日を過ぎた週は出さない（古い話題を映さない＝`04` 2026-11-10） */
 function wadaiOld(j) { try { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(j && j.made || ''); if (!m) return false; var made = new Date(+m[1], +m[2] - 1, +m[3]); var t = new Date(); t = new Date(t.getFullYear(), t.getMonth(), t.getDate()); return (t - made) / 86400000 > 7; } catch (e) { return false; } }
 (function () {
-  var base = location.protocol === 'file:' ? 'https://mkohei97.github.io/senior-digital-sim/' : '';
+  var base = location.protocol === 'file:' ? 'https://my.cocosuma.jp/' : '';
   fetch(base + 'wadai.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { if (wadaiOld(j)) { WADAI = null; WADAI_OFF = true; } else WADAI = j; if (!cur) render(); else if (cur.k === 'wadai') { cur.slides = NETA.wadai.make(); render(); } }).catch(function () {});
 })();
 
@@ -342,7 +342,7 @@ function render() {
   document.getElementById('prog').textContent = N.list ? (cur.i + 1) + ' / ' + cur.slides.length : (cur.k === 'stamp' ? '' : cur.n + '問目');
   if (N.after) N.after();
 }
-function open1(k) { if (NETA[k].link) { location.href = (location.protocol === 'file:' ? 'https://mkohei97.github.io/senior-digital-sim/' : '') + NETA[k].link; return; }
+function open1(k) { if (NETA[k].link) { location.href = (location.protocol === 'file:' ? 'https://my.cocosuma.jp/' : '') + NETA[k].link; return; }
   openNeta(k); }
 function openNeta(k) { clockStart(); cur = { k: k, slides: NETA[k].make(), i: 0, n: 1 }; render(); }
 function setLv(i) { LV[cur.k] = i; storeSet('minna_lv', JSON.stringify(LV)); cur.slides = NETA[cur.k].make(); cur.i = 0; render(); }
@@ -391,7 +391,7 @@ document.addEventListener('keydown', function (e) {
 });
 
 /* ---------- スタンプのQR（スタッフ画面と同じパスコードをこの端末が覚えているときだけ） ---------- */
-var SUPA_URL = 'https://kravngifhbxywmpoydur.supabase.co', SUPA_KEY = 'sb_publishable_kxqrgfxUIyZk-pQmU8Jpbw_r9lmxb1E', PORTAL_URL = 'https://mkohei97.github.io/senior-digital-sim/p.html';
+var SUPA_URL = 'https://kravngifhbxywmpoydur.supabase.co', SUPA_KEY = 'sb_publishable_kxqrgfxUIyZk-pQmU8Jpbw_r9lmxb1E', PORTAL_URL = 'https://my.cocosuma.jp/p.html';
 function stampQr() {
   var box = document.getElementById('qrbox'), pass = storeGet('kokosuma_staff_pass') || '', by = storeGet('kokosuma_stamp_by') || '神崎';
   if (!pass) { box.innerHTML = 'この端末では、スタンプのQRを出せません。<br>スタッフ画面にいちど入ると、ここでも出せるようになります。'; return; }

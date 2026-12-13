@@ -185,7 +185,7 @@ h1{margin:10px 0 18px;font-size:28px;font-weight:800;line-height:1.5}
 .telb .no{font-size:22px;font-weight:800;letter-spacing:.02em}
 .telnote a.telb{font-size:inherit}
 
-/* 本番 v1.0 */
+/* 本番 v1.0・v1.1＝予約の受け口につないだ（2026-12-14） */
 .bk .nn{font-size:18px;font-weight:700;line-height:1.5}
 #l-find{margin-top:22px}
 .btn[disabled]{opacity:.6;cursor:default}
@@ -198,7 +198,7 @@ h1{margin:10px 0 18px;font-size:28px;font-weight:800;line-height:1.5}
   <div id="e-doors"></div>
   <div class="gap"></div>
   <button type="button" class="btn sub" onclick="go('s-list')"><span class="nb">予約の確認・</span><span class="nb">キャンセル</span></button>
-  <div class="foot">ここスマ ご予約 v1.0</div>
+  <div class="foot">ここスマ ご予約 v1.1</div>
 </section>
 
 <section id="s-trial" class="screen">
@@ -320,7 +320,7 @@ h1{margin:10px 0 18px;font-size:28px;font-weight:800;line-height:1.5}
 /* ===== ここスマ ご予約 本番 v1.0（2026-12-13）：試作 v0.21 の画面のまま、本物のデータにつないだ ===== */
 var SUPA_URL = 'https://kravngifhbxywmpoydur.supabase.co';
 var SUPA_KEY = 'sb_publishable_kxqrgfxUIyZk-pQmU8Jpbw_r9lmxb1E';
-var RECV_URL = '';   /* 予約の受け口（69h）。空のあいだ、会員でない方のネットのご予約は受けない（お電話） */
+var RECV_URL = 'https://script.google.com/macros/s/AKfycbzeXc5u016x5OJ-E3v-7dh9yU5mfJpkczc3NRSRib4jE1BCwRGzad5IKyDca4SM4pXaUg/exec';   /* 予約の受け口（69h）。空のあいだ、会員でない方のネットのご予約は受けない（お電話） */
 var TEL_LINK = '09050859749', TEL_SHOW = '090-5085-9749';   /* 12/17に光電話 072-959-4615 へ（04 12/3） */
 var memStore={};
 function storeGet(k){ try{ var v=localStorage.getItem(k); return v!==null?v:(memStore[k]||null); }catch(e){ return memStore[k]||null; } }
