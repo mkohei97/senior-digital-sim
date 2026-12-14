@@ -141,7 +141,7 @@
   <!-- パスコード -->
   <div class="card" id="gate">
     <label>お店のパスコード</label>
-    <input type="password" id="gate-pass" maxlength="12" placeholder="パスコード" autocomplete="off">
+    <input type="password" id="gate-pass" maxlength="64" placeholder="パスコード" autocomplete="off">
     <div class="row right" style="margin-top:12px;">
       <button class="btn" onclick="gateIn()">はじめる</button>
     </div>
@@ -2688,7 +2688,19 @@ function sbRpc(fn, args) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY },
     body: JSON.stringify(args || {})
-  }).then(function (r) { return r.json(); });
+  }).then(function (r) { return r.json(); }).then(function (r) {
+    /* 開いたあとにパスコードが変わったとき：覚えている値を消して入口へ戻す（同じ値を送り続けてロックがかからないように。2026-12-14） */
+    if (r && r.error === 'bad_pass' && args && args.p_pass !== undefined && !document.getElementById('main').classList.contains('hidden')) backToGate();
+    return r;
+  });
+}
+function backToGate() {
+  storeSet('kokosuma_staff_pass', '');
+  document.querySelectorAll('.ovl').forEach(function (o) { o.classList.remove('on'); });
+  document.getElementById('main').classList.add('hidden');
+  document.getElementById('gate').classList.remove('hidden');
+  document.getElementById('gate-pass').value = '';
+  document.getElementById('gate-msg').textContent = 'パスコードが変わっています。新しいパスコードを入力してください。';
 }
 var memStore = {};
 function storeGet(k) { try { var v = localStorage.getItem(k); return v !== null ? v : (memStore[k] || null); } catch (e) { return memStore[k] || null; } }
@@ -2716,6 +2728,7 @@ function gateIn() {
     if (r && r.ok) {
       storeSet('kokosuma_staff_pass', p);
       enter(r);
+      var on = document.querySelector('.tabs .tab.on'); if (on) switchTab(on.id.replace('tab-', '')); /* 入り直したとき、開いていたタブを読み直す */
     } else {
       document.getElementById('gate-msg').textContent = errText(r && r.error);
     }
