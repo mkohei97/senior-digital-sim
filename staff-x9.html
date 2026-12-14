@@ -89,6 +89,7 @@
                background: #fff; border: 1.5px solid var(--line); color: var(--sub); cursor: pointer; }
   .tabs .tab.on { background: var(--deep); color: #fff; border-color: var(--deep); }
   @media (max-width: 480px) { .tabs { gap: 4px; } .tabs .tab { font-size: 12.5px; padding: 10px 2px; white-space: nowrap; } }
+  .formgrid.sa-grid { grid-template-columns: repeat(2, 1fr); } @media (min-width: 700px) { .formgrid.sa-grid { grid-template-columns: repeat(4, 1fr); } }
   .rrow.sd-off b, .rrow.sd-off span { color: #6B6B6B !important; } .rrow.sd-off .sd-time { text-decoration: line-through; }
   /* コマカード */
   .srow { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-top: 10px; background: #fff; }
@@ -200,6 +201,18 @@
         <div id="sd-list"></div>
         <div class="msg" id="sd-msg"></div>
       </div>
+      <div class="card">
+        <b style="font-size:17px;">予約を入れる（電話・店頭）</b>
+        <div class="formgrid sa-grid" style="margin-top:10px;">
+          <div><label>日付</label><input type="date" id="sa-date" onchange="sdTimes()"></div>
+          <div><label>開始時刻</label><select id="sa-time"></select></div>
+          <div style="grid-column: span 2;"><label>ご用件</label><select id="sa-svc"></select></div>
+          <div><label>会員番号</label><input type="number" id="sa-mem" placeholder="会員の方" min="1" max="9999"></div>
+          <div><label>呼び名</label><input type="text" id="sa-label" maxlength="10" placeholder="会員でない方" autocomplete="off"></div>
+          <div style="grid-column: span 2; display:flex; justify-content:flex-end; align-items:flex-end;"><button class="btn" onclick="sdAdd()">この内容で予約を入れる</button></div>
+        </div>
+        <div class="msg" id="sa-msg"></div>
+      </div>
       <div class="note">会員でない方のお名前と電話番号は、<b>顧客台帳の<span style="white-space:nowrap;">「予約の連絡先」</span></b>で予約番号から引けます。<a id="sd-daicho" href="#" target="_blank" rel="noopener" style="color:var(--deep);font-weight:700;white-space:nowrap;display:inline-block;">顧客台帳を開く</a></div>
     </div>
 
@@ -258,6 +271,7 @@
         <div class="lk-item"><div><b>みんなで脳活（教室の大画面）</b><small>クラブの最初の10分に、テレビに映して掛け合いで。今週の話題・ご当地クイズ・スタンプのQRも</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/kyoshitsu-x12.html" target="_blank" rel="noopener">開く</a></div>
 <div class="lk-item"><div><b>脳活クラブの進行（講師の画面）</b><small>今週の力を選んでクラブを始める・各タブレットの進み具合を見る・終える</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/club-x15.html" target="_blank" rel="noopener">開く</a></div>
 <div class="lk-item"><div><b>教室の予定（だれでも見られるページ）</b><small>今月と来月の時刻・講座名・空きあり／満席。お客様への案内に</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/calendar.html" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>プロモーションツール</b><small>店で印刷する掲示物・案内カード・配布物。内部サイトの「印刷するもの」から開く</small></div><a class="btn small ghost" href="https://kokosuma-internal.mk0907.workers.dev/" target="_blank" rel="noopener">開く</a></div>
         <div class="lk-item"><div><b>教材ボード</b><small>出張教室の単元・カリキュラム・テキストの状態。編集はclaude.aiで</small></div><a class="btn small ghost" href="https://claude.ai/code/artifact/c1c6a17a-3773-4063-9e9d-aa8001c6a9a7" target="_blank" rel="noopener">開く</a></div>
         <div class="lk-item"><div><b>営業リスト（電話台帳）</b><small>出張教室の営業先5市。記録は端末内→区切りで書き出す</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/eigyo-x6.html" target="_blank" rel="noopener">開く</a></div>
         <div class="lk-item"><div><b>思い出ムービー・検品</b><small>預かった写真と動画の確認。試作</small></div><a class="btn small ghost" href="https://omoide-movie.mk0907.workers.dev/admin.html" target="_blank" rel="noopener">開く</a></div>
@@ -3189,6 +3203,8 @@ function loadSodan() {
   var dl = document.getElementById('daicho-link'), sl = document.getElementById('sd-daicho'); if (dl && sl) sl.href = dl.href;
   sbRpc('staff_appt_list', { p_pass: pass(), p_from: t, p_to: plusDays(SD_DAYS) }).then(function (r) {
     if (!(r && r.ok)) { msg.textContent = errText(r && r.error); return; }
+    sdHours = r.hours || []; sdSvcs = (r.services || []).filter(function (x) { return x.active !== false; });
+    sdForm();
     var list = r.appts || [];
     if (!list.length) { el.innerHTML = '<div style="padding:14px 4px; color:var(--sub);">予約はありません。</div>'; return; }
     var html = '', day = '', open = false;
@@ -3213,6 +3229,46 @@ function loadSodan() {
     });
     if (open) html += '</div>';
     el.innerHTML = html;
+  }).catch(function () { msg.textContent = errText(); });
+}
+var sdHours = [], sdSvcs = [];
+function sdHm(m) { return Math.floor(m / 60) + ':' + ('0' + (m % 60)).slice(-2); }
+function sdForm() {
+  var d = document.getElementById('sa-date'), sv = document.getElementById('sa-svc');
+  if (!d.value) d.value = todayStr();
+  if (!sv.options.length) sv.innerHTML = sdSvcs.map(function (x) { return '<option value="' + esc(x.key) + '">' + esc(x.name) + '（' + x.minutes + '分）</option>'; }).join('');
+  sdTimes();
+}
+function sdTimes() {
+  var d = document.getElementById('sa-date').value, sel = document.getElementById('sa-time'), keep = sel.value, html = '';
+  var dow = d ? new Date(d + 'T12:00:00').getDay() : -1, h = null;
+  sdHours.forEach(function (x) { if (x.dow === dow) h = x; });
+  if (h && h.is_open === false) html = '<option value="">定休日</option>';
+  else { var a = h ? h.start_min : 600, b = h ? h.end_min : 1080; for (var m = a; m + 30 <= b; m += 30) html += '<option value="' + sdHm(m) + '">' + sdHm(m) + '</option>'; }
+  sel.innerHTML = html; if (keep) sel.value = keep; if (!sel.value && sel.options.length) sel.selectedIndex = 0;
+}
+function sdErr(e) {
+  if (e === 'closed') return 'その日は定休日です。';
+  if (e === 'out_of_hours') return '営業時間に収まりません。開始時刻を早めてください。';
+  if (e === 'taken') return 'その時間は、ほかの予約か教室で埋まっています。';
+  if (e === 'bad_time') return '日付と開始時刻を選び直してください。';
+  if (e === 'no_service') return 'ご用件を選び直してください。';
+  if (e === 'too_long') return '呼び名は10文字までにしてください。';
+  return errText(e);
+}
+function sdAdd() {
+  var msg = document.getElementById('sa-msg'), d = document.getElementById('sa-date').value, t = document.getElementById('sa-time').value;
+  var mem = document.getElementById('sa-mem').value.trim(), label = document.getElementById('sa-label').value.trim();
+  msg.className = 'msg';
+  if (!d || !t) { msg.textContent = '日付と開始時刻を選んでください。'; return; }
+  if (!mem && !label) { msg.textContent = '会員番号か呼び名のどちらかを入力してください。'; return; }
+  var args = { p_pass: pass(), p_service: document.getElementById('sa-svc').value, p_start: d + 'T' + (t.length < 5 ? '0' + t : t) + ':00+09:00', p_member: mem ? parseInt(mem, 10) : null, p_label: mem ? '' : label };
+  msg.textContent = '予約を入れています…';
+  sbRpc('staff_appt_add', args).then(function (r) {
+    if (!(r && r.ok)) { msg.textContent = sdErr(r && r.error); return; }
+    msg.className = 'msg ok-msg'; msg.textContent = '予約を入れました。予約番号 ' + r.no;
+    document.getElementById('sa-mem').value = ''; document.getElementById('sa-label').value = '';
+    loadSodan();
   }).catch(function () { msg.textContent = errText(); });
 }
 function sdSet(no, st) {
