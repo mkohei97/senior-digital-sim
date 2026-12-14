@@ -88,6 +88,8 @@
   .tabs .tab { flex: 1; text-align: center; padding: 10px 6px; border-radius: 12px; font-size: 15.5px; font-weight: 700;
                background: #fff; border: 1.5px solid var(--line); color: var(--sub); cursor: pointer; }
   .tabs .tab.on { background: var(--deep); color: #fff; border-color: var(--deep); }
+  @media (max-width: 480px) { .tabs { gap: 4px; } .tabs .tab { font-size: 12.5px; padding: 10px 2px; white-space: nowrap; } }
+  .rrow.sd-off b, .rrow.sd-off span { color: #6B6B6B !important; } .rrow.sd-off .sd-time { text-decoration: line-through; }
   /* コマカード */
   .srow { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-top: 10px; background: #fff; }
   .srow .head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
@@ -151,6 +153,7 @@
     <div class="tabs">
       <div class="tab on" id="tab-kaiin" onclick="switchTab('kaiin')">会員</div>
       <div class="tab" id="tab-kyoshitsu" onclick="switchTab('kyoshitsu')">今日の教室</div>
+      <div class="tab" id="tab-sodan" onclick="switchTab('sodan')">相談の予約</div>
       <div class="tab" id="tab-yotei" onclick="switchTab('yotei')">開催予定</div>
       <div class="tab" id="tab-link" onclick="switchTab('link')">リンク</div>
     </div>
@@ -188,6 +191,16 @@
         <div class="msg" id="ky-msg"></div>
       </div>
       <div class="note">出席の確定は<b>当日中だけ</b>できます(翌日以降は直せません)。飛び入り・電話の会員は「番号で追加」、<b>体験・単発の方</b>は「体験・単発を入れる」でどうぞ(会員より後・残席があるときだけ)。無断欠席(取消なしの欠席)も1回分の消化として数えます。</div>
+    </div>
+
+    <!-- 相談の予約（スマホ相談。2026-12-14） -->
+    <div id="pane-sodan" class="hidden">
+      <div class="card">
+        <div class="row"><b style="font-size:18px;">スマホ相談の予約</b><span style="font-size:14px;color:var(--sub);margin-left:8px;" id="sd-range"></span><button class="btn small" style="margin-left:auto;" onclick="loadSodan()">更新</button></div>
+        <div id="sd-list"></div>
+        <div class="msg" id="sd-msg"></div>
+      </div>
+      <div class="note">会員でない方のお名前と電話番号は、<b>顧客台帳の<span style="white-space:nowrap;">「予約の連絡先」</span></b>で予約番号から引けます。<a id="sd-daicho" href="#" target="_blank" rel="noopener" style="color:var(--deep);font-weight:700;white-space:nowrap;display:inline-block;">顧客台帳を開く</a></div>
     </div>
 
     <!-- 開催予定 -->
@@ -3087,11 +3100,12 @@ document.getElementById('gate-pass').addEventListener('keydown', function (e) { 
 
 /* ---- タブ ---- */
 function switchTab(t) {
-  ['kaiin', 'kyoshitsu', 'yotei', 'link'].forEach(function (k) {
+  ['kaiin', 'kyoshitsu', 'sodan', 'yotei', 'link'].forEach(function (k) {
     document.getElementById('tab-' + k).classList.toggle('on', k === t);
     document.getElementById('pane-' + k).classList.toggle('hidden', k !== t);
   });
   if (t === 'kyoshitsu') loadKyoshitsu();
+  if (t === 'sodan') loadSodan();
   if (t === 'yotei') loadYotei();
 }
 function todayStr() {
@@ -3134,7 +3148,7 @@ function loadKyoshitsu() {
       (s.walkins || []).forEach(function (w) {
         html += '<div class="rrow"><b>' + (w.label ? esc(w.label) + 'さん' : KIND_NAME[w.kind] + 'の方') + '</b>' +
           '<span class="chip wk">' + KIND_NAME[w.kind] + '</span>' +
-          '<span style="color:var(--sub); font-size:13px;">' + (w.source === 'phone' ? '電話' : '店頭') + '</span>' +
+          '<span style="color:var(--sub); font-size:13px;">' + (w.source === 'phone' ? '電話' : w.source === 'web' ? 'ネット' : '店頭') + '</span>' +
           '<span class="st">' +
           '<button class="btn small ghost' + (w.status === 'attended' ? ' on' : '') + '" onclick="doWalkin(' + w.walkin_id + ', \'attended\', \'ky\')">出席</button>' +
           '<button class="btn small ghost' + (w.status === 'absent' ? ' on ab' : '') + '" onclick="doWalkin(' + w.walkin_id + ', \'absent\', \'ky\')">欠席</button>' +
@@ -3149,6 +3163,52 @@ function loadKyoshitsu() {
     });
     el.innerHTML = html;
   }).catch(function () { document.getElementById('ky-msg').textContent = errText(); });
+}
+/* ---- 相談の予約（スマホ相談の一覧。読むのは staff_appt_list・取消は staff_appt_set。2026-12-14） ---- */
+var SD_DAYS = 45, sdAsk = '';
+var SD_WD = ['日', '月', '火', '水', '木', '金', '土'];
+function sdJst(ts) { var d = new Date(new Date(ts).getTime() + 9 * 3600000); return { ymd: d.toISOString().slice(0, 10), md: (d.getUTCMonth() + 1) + '月' + d.getUTCDate() + '日（' + SD_WD[d.getUTCDay()] + '）', hm: d.getUTCHours() + ':' + ('0' + d.getUTCMinutes()).slice(-2) }; }
+function sdEnd(ts, min) { return sdJst(new Date(new Date(ts).getTime() + (min || 0) * 60000).toISOString()).hm; }
+function loadSodan() {
+  var t = todayStr(), msg = document.getElementById('sd-msg'), el = document.getElementById('sd-list');
+  msg.textContent = '';
+  document.getElementById('sd-range').textContent = '今日から' + SD_DAYS + '日先まで';
+  var dl = document.getElementById('daicho-link'), sl = document.getElementById('sd-daicho'); if (dl && sl) sl.href = dl.href;
+  sbRpc('staff_appt_list', { p_pass: pass(), p_from: t, p_to: plusDays(SD_DAYS) }).then(function (r) {
+    if (!(r && r.ok)) { msg.textContent = errText(r && r.error); return; }
+    var list = r.appts || [];
+    if (!list.length) { el.innerHTML = '<div style="padding:14px 4px; color:var(--sub);">予約はありません。</div>'; return; }
+    var html = '', day = '', open = false;
+    list.forEach(function (a) {
+      var j = sdJst(a.starts_at), off = a.status === 'cancelled';
+      if (j.ymd !== day) {
+        if (open) html += '</div>';
+        var n = list.filter(function (x) { return sdJst(x.starts_at).ymd === j.ymd && x.status !== 'cancelled'; }).length;
+        html += '<div class="srow"><div class="head"><b>' + j.md + '</b>' + (j.ymd === t ? '<span class="chip today">今日</span>' : '') + '<span class="cap">' + n + '件</span></div>';
+        day = j.ymd; open = true;
+      }
+      var who = a.member_id ? '<b>' + esc(a.nickname || '') + 'さん</b><span style="color:var(--sub); font-size:13px;">No.' + pad4(a.member_id) + '</span>'
+        : '<b>' + (a.label ? esc(a.label) + 'さん' : '会員でない方') + '</b>';
+      html += '<div class="rrow' + (off ? ' sd-off' : '') + '" style="flex-wrap:wrap;">' +
+        '<b class="sd-time" style="min-width:108px;">' + j.hm + '〜' + sdEnd(a.starts_at, a.minutes) + '</b>' +
+        '<span style="color:var(--deep);font-weight:700;">' + esc(a.service) + '</span>' + who +
+        '<span style="color:var(--sub); font-size:13px;">予約番号 ' + esc(a.no) + '・' + (a.source === 'staff' ? '店で受付' : 'ネット') + '</span>' +
+        (off ? '<span class="chip left" style="color:#555 !important;">取消</span>' : a.status === 'done' ? '<span class="chip c">来店済み</span>' : a.status === 'noshow' ? '<span class="chip paused">来店なし</span>' : '') +
+        '<span class="st">' + (off ? ''
+          : '<button class="btn small ghost' + (sdAsk === a.no ? ' on ab' : '') + '" onclick="sdSet(\'' + esc(a.no) + '\', \'cancelled\')">' + (sdAsk === a.no ? 'もう一度押すと取消' : '取消') + '</button>') +
+        '</span></div>';
+    });
+    if (open) html += '</div>';
+    el.innerHTML = html;
+  }).catch(function () { msg.textContent = errText(); });
+}
+function sdSet(no, st) {
+  if (st === 'cancelled' && sdAsk !== no) { sdAsk = no; loadSodan(); return; }
+  sdAsk = '';
+  sbRpc('staff_appt_set', { p_pass: pass(), p_no: no, p_status: st }).then(function (r) {
+    if (!(r && r.ok)) { document.getElementById('sd-msg').textContent = errText(r && r.error); return; }
+    loadSodan();
+  }).catch(function () { document.getElementById('sd-msg').textContent = errText(); });
 }
 function doAttend(rid, st) {
   sbRpc('staff_attend', { p_pass: pass(), p_reservation: rid, p_status: st }).then(function (r) {
@@ -3238,7 +3298,7 @@ function loadYotei() {
         wks.map(function (w) {
           return '<div class="rrow" onclick="event.stopPropagation()"><b>' + (w.label ? esc(w.label) + 'さん' : KIND_NAME[w.kind] + 'の方') + '</b>' +
             '<span class="chip wk">' + KIND_NAME[w.kind] + '</span>' +
-            '<span style="color:var(--sub); font-size:13px;">' + (w.source === 'phone' ? '電話' : '店頭') + '</span>' +
+            '<span style="color:var(--sub); font-size:13px;">' + (w.source === 'phone' ? '電話' : w.source === 'web' ? 'ネット' : '店頭') + '</span>' +
             '<span class="st"><button class="btn small ghost" onclick="doWalkin(' + w.walkin_id + ', \'cancelled\', \'yt\')">取消</button></span></div>';
         }).join('') +
         (s.status === 'cancelled' ? '' : '<div onclick="event.stopPropagation()">' + walkinForm(s.id, 'yt') + '</div>') +
