@@ -103,7 +103,7 @@
   .rrow .st .btn.on { background: var(--deep); color: #fff; border: none; box-shadow: 0 2px 0 #06382E; }
   .rrow .st .btn.on.ab { background: #8A6D1F; box-shadow: 0 2px 0 #6B540F; }
   .addrow { display: flex; gap: 8px; align-items: center; padding-top: 10px; border-top: 1px dashed var(--line); margin-top: 4px; }
-  /* 自習のようす */
+  /* 自習の様子 */
   .jhd { font-size: 15px; font-weight: 700; margin-bottom: 4px; color: var(--ink, #222); }
   .jrow { display: flex; align-items: center; gap: 10px; font-size: 15px; padding: 3px 0; }
   .jrow > b { width: 150px; white-space: nowrap; }
@@ -137,14 +137,14 @@
 <body>
 <div class="wrap">
   <h1>ここスマ <span class="badge">スタッフ画面</span></h1>
-  <div class="sub">会員の一覧・登録・変更・代替打刻。本名はここには出ません(顧客台帳と番号で結びます)。</div>
+  <div class="sub">会員・教室・スマホ相談の予約を扱う画面。本名と電話番号は入力しません（顧客リストで管理）</div>
 
   <!-- パスコード -->
   <div class="card" id="gate">
     <label>お店のパスコード</label>
     <input type="password" id="gate-pass" maxlength="64" placeholder="パスコード" autocomplete="off">
     <div class="row right" style="margin-top:12px;">
-      <button class="btn" onclick="gateIn()">はじめる</button>
+      <button class="btn" onclick="gateIn()">開く</button>
     </div>
     <div class="msg" id="gate-msg"></div>
   </div>
@@ -154,18 +154,18 @@
     <div class="tabs">
       <div class="tab on" id="tab-kaiin" onclick="switchTab('kaiin')">会員</div>
       <div class="tab" id="tab-kyoshitsu" onclick="switchTab('kyoshitsu')">今日の教室</div>
-      <div class="tab" id="tab-sodan" onclick="switchTab('sodan')">相談の予約</div>
+      <div class="tab" id="tab-sodan" onclick="switchTab('sodan')">スマホ相談</div>
       <div class="tab" id="tab-yotei" onclick="switchTab('yotei')">開催予定</div>
       <div class="tab" id="tab-link" onclick="switchTab('link')">リンク</div>
     </div>
     <div id="pane-kaiin">
     <div class="toolbar">
-      <input type="text" id="q" placeholder="番号・呼び名でしぼり込み" oninput="renderList()">
+      <input type="text" id="q" placeholder="会員番号・呼び名で絞り込み" oninput="renderList()">
       <button class="btn small" onclick="loadList()">更新</button>
       <button class="btn small ghost" onclick="openRegister()">＋新規登録</button>
-      <a class="btn small ghost" id="daicho-link" href="#" target="_blank" rel="noopener">顧客台帳</a>
-      <a class="btn small ghost" id="tenpo-link" href="#" target="_blank" rel="noopener">店舗画面</a>
-      <a class="btn small ghost" id="uketsuke-link" href="https://script.google.com/a/macros/cocosuma.jp/s/AKfycbwJdP6fZbUAtamQUjhKTSkWVkEUo6OGB34jk53EhoSMg2OyJ0KcwC86JiDl_W5sarALIg/exec" target="_blank" rel="noopener">受付</a>
+      <a class="btn small ghost" id="daicho-link" href="#" target="_blank" rel="noopener">顧客リスト</a>
+      <a class="btn small ghost" id="tenpo-link" href="#" target="_blank" rel="noopener">来店・自習の控え</a>
+      <a class="btn small ghost" id="uketsuke-link" href="https://script.google.com/a/macros/cocosuma.jp/s/AKfycbwJdP6fZbUAtamQUjhKTSkWVkEUo6OGB34jk53EhoSMg2OyJ0KcwC86JiDl_W5sarALIg/exec" target="_blank" rel="noopener">受付・記録</a>
     </div>
     <div class="card hidden" id="bd-card" style="padding: 10px 14px;">
       <b style="font-size:16px;">近いお誕生日（2週間以内）</b><span style="font-size:13px;color:var(--sub);margin-left:8px;">お祝いの声かけに</span>
@@ -175,15 +175,15 @@
       <div id="list"></div>
       <div class="count" id="count"></div>
     </div>
-    <div class="note">状態の意味 — <b>在籍</b>: ふだんの会員/<b>休会</b>: お休み中(記録は残る)/<b>退会</b>: 退会済み(退会日が会員数の推移に反映)。パスコードを間違え続けると15分間ロックされます。</div>
+    <div class="note"><b>在籍</b>＝利用中／<b>休会</b>＝休止中（記録は残る）／<b>退会</b>＝退会した方（退会日を記録）</div>
     </div>
 
-    <!-- 今日の教室(講師画面) -->
+    <!-- 今日の教室（講師画面） -->
     <div id="pane-kyoshitsu" class="hidden">
       <div class="card">
-        <b style="font-size:18px;">スタンプのQR（教室で）</b><span style="font-size:14px;color:var(--sub);margin-left:8px;">会員証で読み取ると、スタンプが1つ押されます（お店に来た日に1日1つ。タブレットでかざした日と同じ1つ）</span>
-        <div class="row" style="margin-top:10px;"><span style="font-size:14px;color:var(--sub);">押す人</span><span class="row" id="stp-names"></span><input type="text" id="stp-by" maxlength="8" placeholder="名前" style="max-width:150px;"></div>
-        <div class="row right" style="margin-top:10px;"><button class="btn" onclick="stampQrShow()">スタンプのQRを出す</button></div>
+        <b style="font-size:18px;">スタンプのQR（教室で）</b><span style="font-size:14px;color:var(--sub);margin-left:8px;">会員証ページの「スタンプを押す」で読み取ると、スタンプが1つ押されます（来店1日につき1つ）</span>
+        <div class="row" style="margin-top:10px;"><span style="font-size:14px;color:var(--sub);">担当</span><span class="row" id="stp-names"></span><input type="text" id="stp-by" maxlength="8" placeholder="名前" style="max-width:150px;"></div>
+        <div class="row right" style="margin-top:10px;"><button class="btn" onclick="stampQrShow()">スタンプのQRを表示する</button></div>
         <div class="msg" id="stp-msg"></div>
       </div>
       <div class="card">
@@ -191,7 +191,7 @@
         <div id="ky-list"></div>
         <div class="msg" id="ky-msg"></div>
       </div>
-      <div class="note">出席の確定は<b>当日中だけ</b>できます(翌日以降は直せません)。飛び入り・電話の会員は「番号で追加」、<b>体験・単発の方</b>は「体験・単発を入れる」でどうぞ(会員より後・残席があるときだけ)。無断欠席(取消なしの欠席)も1回分の消化として数えます。</div>
+      <div class="note">出席・欠席の確定は<b>当日中のみ</b>（翌日以降は変更不可）。予約なし・電話の会員は「会員番号で追加」、<b>体験・単発の方</b>は「体験・単発を追加」（会員の予約が優先・残席があるときのみ）。連絡のない欠席も1回分として数えます</div>
     </div>
 
     <!-- 相談の予約（スマホ相談。2026-12-14） -->
@@ -202,29 +202,29 @@
         <div class="msg" id="sd-msg"></div>
       </div>
       <div class="card">
-        <b style="font-size:17px;">予約を入れる（電話・店頭）</b>
+        <b style="font-size:17px;">電話・店頭の予約登録</b>
         <div class="formgrid sa-grid" style="margin-top:10px;">
           <div><label>日付</label><input type="date" id="sa-date" onchange="sdTimes()"></div>
           <div><label>開始時刻</label><select id="sa-time"></select></div>
           <div style="grid-column: span 2;"><label>ご用件</label><select id="sa-svc"></select></div>
           <div><label>会員番号</label><input type="number" id="sa-mem" placeholder="会員の方" min="1" max="9999"></div>
           <div><label>呼び名</label><input type="text" id="sa-label" maxlength="10" placeholder="会員でない方" autocomplete="off"></div>
-          <div style="grid-column: span 2; display:flex; justify-content:flex-end; align-items:flex-end;"><button class="btn" onclick="sdAdd()">この内容で予約を入れる</button></div>
+          <div style="grid-column: span 2; display:flex; justify-content:flex-end; align-items:flex-end;"><button class="btn" onclick="sdAdd()">この内容で予約を登録</button></div>
         </div>
         <div class="msg" id="sa-msg"></div>
       </div>
-      <div class="note">会員でない方のお名前と電話番号は、<b>顧客台帳の<span style="white-space:nowrap;">「予約の連絡先」</span></b>で予約番号から引けます。<a id="sd-daicho" href="#" target="_blank" rel="noopener" style="color:var(--deep);font-weight:700;white-space:nowrap;display:inline-block;">顧客台帳を開く</a></div>
+      <div class="note">会員でない方のお名前と電話番号は、<b>顧客リストの<span style="white-space:nowrap;">「予約の連絡先」</span></b>で予約番号から確認できます <a id="sd-daicho" href="#" target="_blank" rel="noopener" style="color:var(--deep);font-weight:700;white-space:nowrap;display:inline-block;">顧客リストを開く</a></div>
     </div>
 
     <!-- 開催予定 -->
     <div id="pane-yotei" class="hidden">
       <div class="card">
-        <div class="row"><b style="font-size:18px;">これからの開催予定(60日先まで)</b><button class="btn small" style="margin-left:auto;" onclick="loadYotei()">更新</button></div>
+        <div class="row"><b style="font-size:18px;">これからの開催予定（60日先まで）</b><button class="btn small" style="margin-left:auto;" onclick="loadYotei()">更新</button></div>
         <div id="yt-list"></div>
       </div>
       <div class="card">
-        <b style="font-size:17px;">コマを作る・直す</b>
-        <div class="slotq"><span style="font-size:14px; color:var(--sub); align-self:center;">時間帯:</span><button class="btn small ghost" onclick="quickSlot('朝', '10:00')">朝 10:00</button><button class="btn small ghost" onclick="quickSlot('昼', '13:00')">昼 13:00</button><span style="font-size:13px; color:var(--sub); align-self:center;">(お客さまに見せる時刻。講座は60分、後ろ20分は質問の時間)</span></div>
+        <b style="font-size:17px;">開催予定の登録・変更</b>
+        <div class="slotq"><span style="font-size:14px; color:var(--sub); align-self:center;">時間帯:</span><button class="btn small ghost" onclick="quickSlot('朝', '10:00')">朝 10:00</button><button class="btn small ghost" onclick="quickSlot('昼', '13:00')">昼 13:00</button><span style="font-size:13px; color:var(--sub); align-self:center;">（お客様に表示する時刻。講座は60分、後ろ20分は質問の時間）</span></div>
         <div class="formgrid" style="margin-top:10px;">
           <div><label>日付</label><input type="date" id="yt-date"></div>
           <div><label>時間帯の名前</label><input type="text" id="yt-slot" placeholder="朝" maxlength="8"></div>
@@ -239,58 +239,58 @@
       <div class="card">
         <b style="font-size:17px;">講座の登録</b>
         <div class="formgrid" style="margin-top:10px;">
-          <div><label>講座ID(101,201…使い回さない)</label><input type="number" id="co-id" placeholder="101"></div>
+          <div><label>講座ID（例：101。一度使った番号は再利用しない）</label><input type="number" id="co-id" placeholder="101"></div>
           <div style="grid-column: span 2;"><label>講座名</label><input type="text" id="co-title" placeholder="文字入力の基本" maxlength="30"></div>
         </div>
         <div class="row right" style="margin-top:12px;"><button class="btn ghost" onclick="saveCourse()">講座を登録</button></div>
         <div class="msg" id="co-msg"></div>
         <div id="co-list" style="font-size:14px; color:var(--sub); margin-top:8px;"></div>
-        <b style="font-size:17px; display:block; margin-top:18px;">画面に出す短い名前</b>
+        <b style="font-size:17px; display:block; margin-top:18px;">画面に表示する短い名前</b>
         <div class="formgrid" style="margin-top:10px;">
           <div style="grid-column: span 2;"><label>講座</label><select id="cs-id" onchange="fillShort()"></select></div>
-          <div><label>短い名前(全角8文字まで)</label><input type="text" id="cs-short" maxlength="12" placeholder="例: 文字入力" autocomplete="off"></div>
+          <div><label>短い名前（全角8文字まで）</label><input type="text" id="cs-short" maxlength="12" placeholder="例: 文字入力" autocomplete="off"></div>
         </div>
-        <div class="row right" style="margin-top:12px;"><button class="btn small ghost" onclick="saveShort(true)">消す</button><button class="btn ghost" onclick="saveShort()">短い名前を保存</button></div>
+        <div class="row right" style="margin-top:12px;"><button class="btn small ghost" onclick="saveShort(true)">削除</button><button class="btn ghost" onclick="saveShort()">短い名前を保存</button></div>
         <div class="msg" id="cs-msg"></div>
       </div>
     </div>
 
-    <!-- リンク(全画面の入り口・チェック用) -->
+    <!-- リンク（全画面の入り口・チェック用） -->
     <div id="pane-link" class="hidden">
       <div class="card lk">
-        <div class="lk-head"><span class="chip today">お客さま</span><b>お客さまが見る画面</b><span class="hint">動作チェック用。お客さまはQRやホーム画面のアイコンから開く</span></div>
-        <div class="lk-item"><div><b>会員証・玄関ページ</b><small>会員の入口。予約・練習もここから</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/p.html" target="_blank" rel="noopener">開く</a></div>
-        <div class="lk-item"><div><b>ここスマ 会員メニュー（店内タブレット）</b><small>店内タブレット用。スマホ習得と脳トレ（文字入力の練習を含む）</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/atama.html" target="_blank" rel="noopener">開く</a></div>
-        <div class="lk-item"><div><b>思い出ムービー・受付</b><small>お客さまが写真を送る画面。試作（課金なし）</small></div><a class="btn small ghost" href="https://omoide-movie.mk0907.workers.dev" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-head"><span class="chip today">お客様</span><b>お客様が見る画面</b><span class="hint">動作の確認用。お客様はQRやホーム画面のアイコンから開く</span></div>
+        <div class="lk-item"><div><b>会員証ページ</b><small>会員の入口。予約・練習もここから</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/p.html" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>ここスマ 会員メニュー（店内タブレット）</b><small>店内タブレット用。スマホの練習と脳トレ（文字入力の練習を含む）</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/atama.html" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>思い出ムービー・受付</b><small>お客様が写真を送る画面。試作（課金なし）</small></div><a class="btn small ghost" href="https://omoide-movie.mk0907.workers.dev" target="_blank" rel="noopener">開く</a></div>
       </div>
       <div class="card lk">
-        <div class="lk-head"><span class="chip c">接客</span><b>接客で使う道具</b><span class="hint">スタッフがお客さまの前で開くもの</span></div>
-        <div class="lk-item"><div><b>受付・記録</b><small>受付・予約・進行中・お客さまの記録・ひかえ印刷（v3.0）。@cocosuma.jp でログイン</small></div><a class="btn small ghost" href="https://script.google.com/a/macros/cocosuma.jp/s/AKfycbwJdP6fZbUAtamQUjhKTSkWVkEUo6OGB34jk53EhoSMg2OyJ0KcwC86JiDl_W5sarALIg/exec" target="_blank" rel="noopener">開く</a></div>
-        <div class="lk-item"><div><b>サービスのご案内（タブレット）</b><small>メニューと料金。申込み前にお客様と一緒に見る</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/annai-x11.html" target="_blank" rel="noopener">開く</a></div>
-        <div class="lk-item"><div><b>料金シミュレーション</b><small>プラン・買い方・総費用をならべる。印刷でお渡し1枚</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/ryokin-sim-x7.html" target="_blank" rel="noopener">開く</a></div>
-        <div class="lk-item"><div><b>みんなで脳活（教室の大画面）</b><small>クラブの最初の10分に、テレビに映して掛け合いで。今週の話題・ご当地クイズ・スタンプのQRも</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/kyoshitsu-x12.html" target="_blank" rel="noopener">開く</a></div>
-<div class="lk-item"><div><b>脳活クラブの進行（講師の画面）</b><small>今週の力を選んでクラブを始める・各タブレットの進み具合を見る・終える</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/club-x15.html" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-head"><span class="chip c">接客</span><b>接客で使う道具</b><span class="hint">スタッフがお客様の前で開くもの</span></div>
+        <div class="lk-item"><div><b>受付・記録</b><small>受付・予約・応対中・お客様の記録・お客様控えの印刷。@cocosuma.jp でログイン</small></div><a class="btn small ghost" href="https://script.google.com/a/macros/cocosuma.jp/s/AKfycbwJdP6fZbUAtamQUjhKTSkWVkEUo6OGB34jk53EhoSMg2OyJ0KcwC86JiDl_W5sarALIg/exec" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>サービスのご案内（タブレット）</b><small>メニューと料金。申し込み前にお客様と一緒に見る</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/annai-x11.html" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>料金シミュレーション</b><small>プラン・買い方・総費用を並べる。1枚に印刷してお渡しできる</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/ryokin-sim-x7.html" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>みんなで脳活（教室の大画面）</b><small>クラブの最初の10分にテレビに映して使う。今週の話題・ご当地クイズ・スタンプのQRも</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/kyoshitsu-x12.html" target="_blank" rel="noopener">開く</a></div>
+<div class="lk-item"><div><b>大人の脳活クラブの進行（講師の画面）</b><small>今週の力を選んでクラブを開始・各タブレットの進み具合の確認・終了</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/club-x15.html" target="_blank" rel="noopener">開く</a></div>
 <div class="lk-item"><div><b>教室の予定（だれでも見られるページ）</b><small>今月と来月の時刻・講座名・空きあり／満席。お客様への案内に</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/calendar.html" target="_blank" rel="noopener">開く</a></div>
         <div class="lk-item"><div><b>プロモーションツール</b><small>店で印刷する掲示物・案内カード・配布物。内部サイトの「印刷するもの」から開く</small></div><a class="btn small ghost" href="https://kokosuma-internal.mk0907.workers.dev/" target="_blank" rel="noopener">開く</a></div>
         <div class="lk-item"><div><b>教材ボード</b><small>出張教室の単元・カリキュラム・テキストの状態。編集はclaude.aiで</small></div><a class="btn small ghost" href="https://claude.ai/code/artifact/c1c6a17a-3773-4063-9e9d-aa8001c6a9a7" target="_blank" rel="noopener">開く</a></div>
-        <div class="lk-item"><div><b>営業リスト（電話台帳）</b><small>出張教室の営業先5市。記録は端末内→区切りで書き出す</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/eigyo-x6.html" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>営業リスト</b><small>出張教室の営業先5市。記録は端末の中に保存（区切りごとに書き出す）</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/eigyo-x6.html" target="_blank" rel="noopener">開く</a></div>
         <div class="lk-item"><div><b>思い出ムービー・検品</b><small>預かった写真と動画の確認。試作</small></div><a class="btn small ghost" href="https://omoide-movie.mk0907.workers.dev/admin.html" target="_blank" rel="noopener">開く</a></div>
       </div>
       <div class="card lk">
-        <div class="lk-head"><span class="chip paused">記録</span><b>店の記録</b><span class="hint">ふだんは受付から書く。直接開くのは訂正と点検のとき</span></div>
-        <div class="lk-item"><div><b>顧客台帳</b><small>本名・連絡先はここだけ（番号で結ぶ2層式）</small></div><a class="btn small ghost" href="https://docs.google.com/spreadsheets/d/1L25RGC8GvbW5ULgsDrWxgkpoAzOtg5IS6Zr1xpdbVpc/edit" target="_blank" rel="noopener">開く</a></div>
-        <div class="lk-item"><div><b>記録ブック</b><small>回線・端末・サポート記録。IDだけで本名なし</small></div><a class="btn small ghost" href="https://docs.google.com/spreadsheets/d/1wphJkAto5GR0aisWjKBahZP7jypnnJseXG3ITFaZG24/edit" target="_blank" rel="noopener">開く</a></div>
-        <div class="lk-item"><div><b>店舗画面</b><small>来店・自習の自動控え（15分おき）。書き込まない</small></div><a class="btn small ghost" href="https://docs.google.com/spreadsheets/d/1xoi8ODDGZ4jOUmJMGU9kXWB0KjpHA6CVpOFkLeEQs68/edit" target="_blank" rel="noopener">開く</a></div>
-        <div class="lk-item"><div><b>データ移行体制</b><small>帳票4点と作業台帳（Googleドライブ）</small></div><a class="btn small ghost" href="https://drive.google.com/drive/folders/1sMT2BdEtbJXZB_F0zaH3Lc3KkLakuFl8" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-head"><span class="chip paused">記録</span><b>店の記録</b><span class="hint">普段は受付・記録から入力する。直接開くのは訂正と点検のとき</span></div>
+        <div class="lk-item"><div><b>顧客リスト</b><small>本名・連絡先はここだけ（ほかの記録とは番号で対応）</small></div><a class="btn small ghost" href="https://docs.google.com/spreadsheets/d/1L25RGC8GvbW5ULgsDrWxgkpoAzOtg5IS6Zr1xpdbVpc/edit" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>記録ブック</b><small>回線・端末・サポートの記録。番号のみで本名なし</small></div><a class="btn small ghost" href="https://docs.google.com/spreadsheets/d/1wphJkAto5GR0aisWjKBahZP7jypnnJseXG3ITFaZG24/edit" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>来店・自習の控え</b><small>来店と自習の記録の写し（15分おきに自動）。直接は書き込まない</small></div><a class="btn small ghost" href="https://docs.google.com/spreadsheets/d/1xoi8ODDGZ4jOUmJMGU9kXWB0KjpHA6CVpOFkLeEQs68/edit" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>データ移行体制</b><small>帳票4点と作業リスト（Googleドライブ）</small></div><a class="btn small ghost" href="https://drive.google.com/drive/folders/1sMT2BdEtbJXZB_F0zaH3Lc3KkLakuFl8" target="_blank" rel="noopener">開く</a></div>
       </div>
       <div class="card lk">
-        <div class="lk-head"><span class="chip left">管理</span><b>管理（ふだんは開かない）</b></div>
-        <div class="lk-item"><div><b>内部サイト</b><small>内部用HTMLの一覧。鍵つき・毎日自動更新</small></div><a class="btn small ghost" href="https://kokosuma-internal.mk0907.workers.dev/" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-head"><span class="chip left">管理</span><b>管理（普段は開かない）</b></div>
+        <div class="lk-item"><div><b>内部サイト</b><small>店の内側のページの一覧。鍵つき・毎日自動更新</small></div><a class="btn small ghost" href="https://kokosuma-internal.mk0907.workers.dev/" target="_blank" rel="noopener">開く</a></div>
         <div class="lk-item"><div><b>LINE公式 管理画面</b><small>配信・応答・友だち。配信は未開始</small></div><a class="btn small ghost" href="https://manager.line.biz/" target="_blank" rel="noopener">開く</a></div>
         <div class="lk-item"><div><b>公式ホームページ</b><small>公開中（cocosuma.jp）。お知らせ・教室の予定・お問い合わせ</small></div><a class="btn small ghost" href="https://cocosuma.jp/?staff=1" target="_blank" rel="noopener">開く</a></div>
-        <div class="lk-item"><div><b>Supabase</b><small>障害時とDB変更時だけ。屋号Googleでログイン</small></div><a class="btn small ghost" href="https://supabase.com/dashboard/project/kravngifhbxywmpoydur" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>Supabase</b><small>障害のときと、データベースを変更するときのみ。店のGoogleアカウントでログイン</small></div><a class="btn small ghost" href="https://supabase.com/dashboard/project/kravngifhbxywmpoydur" target="_blank" rel="noopener">開く</a></div>
       </div>
-      <div class="note" style="margin-top:14px;">この一覧の正本は 00_全体管理「08_成果物とURLの地図」。新しい画面を作ったら08の注記とここの両方に足す。このスタッフ画面のURLは公開ページに載せない。</div>
+      <div class="note" style="margin-top:14px;"><!-- この一覧の正本は 00_全体管理「08_成果物とURLの地図」。新しい画面を作ったら08の注記とここの両方に足す -->このスタッフ画面のURLは、公開ページに載せない</div>
     </div>
   </div>
 </div>
@@ -303,7 +303,7 @@
     <div class="msg" id="d-msg"></div>
 
     <div class="sec" id="d-jishu">
-      <div class="t">自習のようす(声かけの材料・ご本人には点数を見せない)</div>
+      <div class="t">自習の様子（声かけの材料・ご本人には点数を見せない）</div>
       <div id="j-body" style="font-size:15px;color:var(--sub);">読み込んでいます…</div>
     </div>
 
@@ -313,37 +313,37 @@
     </div>
 
     <div class="sec">
-      <div class="t">今日の打刻(かざし忘れの代替。当日中だけ・翌日以降は打てません)</div>
-      <button class="btn ghost" id="d-checkin" onclick="doCheckin()">今日の来店として打刻する</button>
+      <div class="t">今日の来店の記録（会員証をかざし忘れたとき。当日中のみ）</div>
+      <button class="btn ghost" id="d-checkin" onclick="doCheckin()">今日の来店を記録する</button>
     </div>
 
     <div class="sec">
-      <div class="t">スタンプカード（お店に来た日に1日1つ・10こで1枚・東海道五十三次の旅）</div>
+      <div class="t">スタンプカード（来店1日につき1つ・10個で1枚・東海道五十三次の旅）</div>
       <div id="d-stamp" style="font-size:15px;margin-bottom:8px;"></div>
       <button class="btn ghost" id="d-stampbtn" onclick="doStamp()">今日のスタンプを押す（読み取れないとき）</button>
     </div>
 
     <div class="sec">
-      <div class="t">お誕生日（月日だけ・お祝いの声かけ用）<span id="d-bnow" style="font-weight:400;margin-left:8px;"></span></div>
+      <div class="t">お誕生日（月日のみ・お祝いの声かけ用）<span id="d-bnow" style="font-weight:400;margin-left:8px;"></span></div>
       <div class="bdsel"><select id="d-bm"></select>月<select id="d-bd"></select>日
         <button class="btn small" onclick="saveBirth()">保存</button><button class="btn small ghost" onclick="saveBirth(true)">消す</button></div>
     </div>
 
     <div class="sec">
-      <div class="t">会員証(QRと会員カード)</div>
+      <div class="t">会員証（QRと会員カード）</div>
       <div class="row">
         <button class="btn ghost" onclick="showQr()">QRを表示する</button>
         <button class="btn ghost" id="d-card" onclick="printCard()">会員カードを印刷</button>
       </div>
       <div id="qrbox"></div>
       <div id="d-reissue" hidden style="margin-top:14px;">
-        <div class="t">QRの作り直し(会員カードをなくしたとき。今のQRと会員カードは使えなくなります)</div>
-        <button class="btn small warn" onclick="reissueQr()">QRを作り直す</button>
+        <div class="t">QRの再発行（会員カードを紛失したとき。今のQRと会員カードは使えなくなります）</div>
+        <button class="btn small warn" onclick="reissueQr()">QRを再発行する</button>
       </div>
     </div>
 
     <div class="sec">
-      <div class="t">会員番号でのログイン(電話番号の下4桁)<span id="d-tel4now" style="font-weight:400;margin-left:8px;"></span></div>
+      <div class="t">会員番号でログインするときの確認（電話番号の下4桁）<span id="d-tel4now" style="font-weight:400;margin-left:8px;"></span></div>
       <div class="bdsel">
         <input type="text" id="d-tel4" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="例: 1234" autocomplete="off" style="width:130px;">
         <button class="btn small" onclick="saveTel4()">保存</button><button class="btn small ghost" onclick="saveTel4(true)">消す</button>
@@ -361,29 +361,29 @@
 <div class="ovl" id="ovl-stq" onclick="stampQrHide()">
   <div class="t1">スタンプカード</div>
   <div id="stq-img"></div>
-  <div class="t2">会員証の「スタンプを押す」で、読み取ってください</div>
+  <div class="t2">会員証ページの「スタンプを押す」で読み取ってください</div>
   <div class="t2" id="stq-by"></div>
   <div class="t3" id="stq-day"></div>
-  <button class="btn ghost" onclick="stampQrHide()">とじる</button>
+  <button class="btn ghost" onclick="stampQrHide()">閉じる</button>
 </div>
 
 <!-- 新規登録 -->
 <div class="ovl" id="ovl-reg">
   <div class="sheet">
     <h2>新規登録<button class="close" onclick="closeOvl('ovl-reg')">閉じる ✕</button></h2>
-    <div class="note" style="margin:0 0 12px;">先に受付で、この方を探してください(電話の下4桁)。台帳の行に<b>会員番号がもう入っていれば、新規登録はしません</b>(会員証の出し直しは、一覧からその方を開いて「QRを表示する」)。</div>
-    <label>会員番号(次の番号が自動で入っています。ふだんは変えません)</label>
+    <div class="note" style="margin:0 0 12px;">先に受付・記録でこの方を探してください（電話番号の下4桁）。すでに<b>会員番号が登録されていれば、新規登録はしません</b>（会員証の再表示は、一覧からその方を開いて「QRを表示する」）</div>
+    <label>会員番号（次の番号が自動で入力されています。普段は変更しません）</label>
     <input type="number" id="r-id" min="1" max="9999" placeholder="例: 1">
-    <label>呼び名(カタカナなど・本名でなくてよい)</label>
+    <label>呼び名（カタカナなど・本名でなくてよい）</label>
     <input type="text" id="r-name" maxlength="10" placeholder="ハナ" autocomplete="off">
     <label>コース</label>
     <div class="row coursebtns" id="r-courses"></div>
     <div class="row right" style="margin-top:16px;">
-      <button class="btn" id="r-go" onclick="doRegister()">登録してQRを出す</button>
+      <button class="btn" id="r-go" onclick="doRegister()">登録してQRを表示する</button>
     </div>
     <div class="msg" id="r-msg"></div>
     <div id="r-qrbox"></div>
-    <div class="note">登録したら: ①この画面のQRをご本人のスマホで読み取り ②玄関ページの「ホーム画面に追加」を一緒に実施 ③<b>顧客台帳のその方の行に、この会員番号</b>と本名・連絡先を記入(台帳の番号とこの番号は必ず同じにする)。</div>
+    <div class="note">登録のあと：①この画面のQRをご本人のスマホで読み取り ②会員証ページの「ホーム画面に追加」を一緒に実施 ③<b>顧客リストのその方の行に、この会員番号</b>と本名・連絡先を記入（顧客リストの番号とこの番号は必ず同じにする）</div>
   </div>
 </div>
 
@@ -2694,8 +2694,8 @@ var SUPA_URL = 'https://kravngifhbxywmpoydur.supabase.co';
 var SUPA_KEY = 'sb_publishable_kxqrgfxUIyZk-pQmU8Jpbw_r9lmxb1E';
 var PORTAL_URL = 'https://my.cocosuma.jp/p.html';
 var DAICHO_URL = 'https://docs.google.com/spreadsheets/d/1L25RGC8GvbW5ULgsDrWxgkpoAzOtg5IS6Zr1xpdbVpc/edit'; // ここスマ顧客台帳(19u)
-var TENPO_URL = 'https://docs.google.com/spreadsheets/d/1xoi8ODDGZ4jOUmJMGU9kXWB0KjpHA6CVpOFkLeEQs68/edit'; // ここスマ店舗画面(ミラーの控え・19t)
-var COURSE_NAME = { c1: '月1回', c2: '月2回', c3: '月3回', c4: '月4回' }; // 2026-09-22: 40 v1.13の改定(月8回は廃止)
+var TENPO_URL = 'https://docs.google.com/spreadsheets/d/1xoi8ODDGZ4jOUmJMGU9kXWB0KjpHA6CVpOFkLeEQs68/edit'; // ここスマ店舗画面（ミラーの控え・19t)
+var COURSE_NAME = { c1: '月1回', c2: '月2回', c3: '月3回', c4: '月4回' }; // 2026-09-22: 40 v1.13の改定（月8回は廃止）
 
 function sbRpc(fn, args) {
   return fetch(SUPA_URL + '/rest/v1/rpc/' + fn, {
@@ -2714,7 +2714,7 @@ function backToGate() {
   document.getElementById('main').classList.add('hidden');
   document.getElementById('gate').classList.remove('hidden');
   document.getElementById('gate-pass').value = '';
-  document.getElementById('gate-msg').textContent = 'パスコードが変わっています。新しいパスコードを入力してください。';
+  document.getElementById('gate-msg').textContent = 'パスコードが変わっています。新しいパスコードを入力してください';
 }
 var memStore = {};
 function storeGet(k) { try { var v = localStorage.getItem(k); return v !== null ? v : (memStore[k] || null); } catch (e) { return memStore[k] || null; } }
@@ -2722,21 +2722,21 @@ function storeSet(k, v) { memStore[k] = v; try { localStorage.setItem(k, v); } c
 function pass() { return storeGet('kokosuma_staff_pass') || ''; }
 function pad4(n) { return ('0000' + n).slice(-4); }
 function errText(e) {
-  if (e === 'locked') return '間違いが続いたため、15分ほど休んでからもう一度お試しください。';
-  if (e === 'bad_pass') return 'パスコードが違います。';
-  if (e === 'not_found') return 'その番号の会員が見つかりません。';
-  if (e === 'id_taken') return 'その番号は、たった今ほかの端末で使われました。一覧を更新したので、もう一度「登録してQRを出す」を押してください(番号は自動で入れ直します)。';
-  if (e === 'bad_course') return 'コースを選び直してください。';
-  if (e === 'bad_tel4') return '数字4桁で入れてください。';
-  if (e === 'too_long') return '短い名前は全角8文字までにしてください。';
-  if (e === 'no_course') return 'その講座が見つかりません。';
-  return '通信できませんでした。電波を確かめて「更新」を押してください。';
+  if (e === 'locked') return '間違いが続いたため、15分ほどおいてからもう一度お試しください';
+  if (e === 'bad_pass') return 'パスコードが違います';
+  if (e === 'not_found') return 'その番号の会員が見つかりません';
+  if (e === 'id_taken') return 'その番号は、たった今ほかの端末で使われました。一覧を更新したので、もう一度「登録してQRを表示する」を押してください（番号は自動で入れ直します）';
+  if (e === 'bad_course') return 'コースを選び直してください';
+  if (e === 'bad_tel4') return '数字4桁で入力してください';
+  if (e === 'too_long') return '短い名前は全角8文字までにしてください';
+  if (e === 'no_course') return 'その講座が見つかりません';
+  return '通信できませんでした。電波を確認して「更新」を押してください';
 }
 
 /* ---- 入口 ---- */
 function gateIn() {
   var p = document.getElementById('gate-pass').value.trim();
-  if (!p) { document.getElementById('gate-msg').textContent = 'パスコードを入れてください。'; return; }
+  if (!p) { document.getElementById('gate-msg').textContent = 'パスコードを入力してください'; return; }
   document.getElementById('gate-msg').textContent = '確認しています…';
   sbRpc('staff_list', { p_pass: p }).then(function (r) {
     if (r && r.ok) {
@@ -2762,7 +2762,7 @@ function enter(listResult) {
 /* ---- 一覧 ---- */
 var members = [];
 function loadList() {
-  document.getElementById('count').textContent = '読み込み中…';
+  document.getElementById('count').textContent = '読み込んでいます…';
   sbRpc('staff_list', { p_pass: pass() }).then(function (r) {
     if (r && r.ok) { members = r.members; renderList(); }
     else if (r && (r.error === 'bad_pass' || r.error === 'locked')) {
@@ -2796,7 +2796,7 @@ function renderList() {
       '<span class="meta"><span class="chip c">' + (COURSE_NAME[m.course] || m.course) + '</span><br>' +
       '今月 来店' + m.month_visits + '・自習' + (Math.round(m.month_minutes / 6) / 10) + 'h/通算' + m.total_visits + '</span></div>';
   });
-  el.innerHTML = html || '<div style="padding:18px 6px; color:var(--sub);">該当する会員がいません。</div>';
+  el.innerHTML = html || '<div style="padding:18px 6px; color:var(--sub);">該当する会員がいません</div>';
   var act = members.filter(function (m) { return m.status === 'active'; }).length;
   document.getElementById('count').textContent = '在籍 ' + act + '名/全 ' + members.length + '名';
 }
@@ -2807,7 +2807,7 @@ var cur = null;
 function openDetail(id) {
   cur = members.find(function (m) { return m.id === id; });
   if (!cur) return;
-  document.getElementById('d-name').textContent = cur.nickname + 'さん(No.' + pad4(cur.id) + ')';
+  document.getElementById('d-name').textContent = cur.nickname + 'さん（No.' + pad4(cur.id) + '）';
   document.getElementById('d-course').textContent = COURSE_NAME[cur.course] || cur.course;
   document.getElementById('d-kv').innerHTML =
     '<span>入会 <b>' + (cur.joined_on || '—') + '</b></span>' +
@@ -2830,31 +2830,31 @@ function openDetail(id) {
     var b = document.createElement('button');
     b.className = 'btn small ghost' + (cur.course === c ? ' sel' : '');
     b.textContent = COURSE_NAME[c];
-    b.onclick = function () { doUpdate({ p_course: c }, COURSE_NAME[c] + 'に変更しました。'); };
+    b.onclick = function () { doUpdate({ p_course: c }, COURSE_NAME[c] + 'に変更しました'); };
     cb.appendChild(b);
   });
   /* 打刻ボタン */
   var ck = document.getElementById('d-checkin');
   ck.disabled = !!cur.visited_today || cur.status !== 'active';
-  ck.textContent = cur.visited_today ? '今日はもう打刻済みです' : '今日の来店として打刻する';
+  ck.textContent = cur.visited_today ? '今日の来店は記録済みです' : '今日の来店を記録する';
   /* 状態 */
   var st = document.getElementById('d-status');
   st.innerHTML = '';
   if (cur.status !== 'active') {
-    addBtn(st, '在籍に戻す', 'ghost', function () { doUpdate({ p_status: 'active' }, '在籍に戻しました。'); });
+    addBtn(st, '在籍に戻す', 'ghost', function () { doUpdate({ p_status: 'active' }, '在籍に戻しました'); });
   }
   if (cur.status === 'active') {
-    addBtn(st, '休会にする', 'ghost', function () { doUpdate({ p_status: 'paused' }, '休会にしました。'); });
+    addBtn(st, '休会にする', 'ghost', function () { doUpdate({ p_status: 'paused' }, '休会にしました'); });
   }
   if (cur.status !== 'left') {
     addBtn(st, '退会にする', 'warn', function () {
       if (!window.__leftConfirm || window.__leftConfirm !== cur.id) {
         window.__leftConfirm = cur.id;
-        setDMsg('もう一度「退会にする」を押すと確定します(記録は消えません)。', false);
+        setDMsg('もう一度「退会にする」を押すと確定します（記録は消えません）', false);
         return;
       }
       window.__leftConfirm = null;
-      doUpdate({ p_status: 'left' }, '退会として記録しました(退会日=今日)。');
+      doUpdate({ p_status: 'left' }, '退会として記録しました（退会日：今日）');
     });
   }
   openOvl('ovl-detail');
@@ -2883,11 +2883,11 @@ function doUpdate(fields, okText) {
   }).catch(function () { setDMsg(errText(), false); });
 }
 function doCheckin() {
-  setDMsg('打刻しています…', true);
+  setDMsg('記録しています…', true);
   sbRpc('staff_checkin', { p_pass: pass(), p_id: cur.id }).then(function (r) {
     if (r && r.ok) {
-      setDMsg(r.new_today ? '打刻しました(今日で' + r.visit_count + '回目のご来店)。' +
-              (r.milestone ? ' ★' + r.milestone + '回の節目です!' : '') : '今日はすでに打刻済みでした。', true);
+      setDMsg(r.new_today ? '来店を記録しました（今日で' + r.visit_count + '回目のご来店）' +
+              (r.milestone ? ' ★' + r.milestone + '回の節目です！' : '') : '今日の来店は記録済みでした', true);
       refreshAndReopen(cur.id);
     } else setDMsg(errText(r && r.error), false);
   }).catch(function () { setDMsg(errText(), false); });
@@ -2912,13 +2912,13 @@ function showQr() {
   setDMsg('発行しています…', true);
   sbRpc('member_register', { p_pass: pass(), p_id: cur.id, p_nickname: '' }).then(function (r) {
     if (r && r.ok) {
-      setDMsg('ご本人のスマホで読み取ってください。', true);
+      setDMsg('ご本人のスマホで読み取ってください', true);
       renderQrInto('qrbox', r.member_id, r.nickname, r.token);
     } else setDMsg(errText(r && r.error), false);
   }).catch(function () { setDMsg(errText(), false); });
 }
-/* ---- 会員カード・QRの作り直し・電話番号の下4桁(2026-11-14) ---- */
-var CARD_URL = 'kaiin-card-x16.html'; /* 印刷のページ(69l)。値は # の後ろで渡す＝サーバーへ送られない */
+/* ---- 会員カード・QRの作り直し・電話番号の下4桁（2026-11-14) ---- */
+var CARD_URL = 'kaiin-card-x16.html'; /* 印刷のページ（69l）。値は # の後ろで渡す＝サーバーへ送られない */
 function portalUrl(id, name, token) {
   return PORTAL_URL + '?m=' + id + '&n=' + encodeURIComponent(name === ('No.' + id) ? '' : name) + '&t=' + token;
 }
@@ -2929,18 +2929,18 @@ function cardUrl(r) {
     '&url=' + encodeURIComponent(portalUrl(r.member_id, r.nickname, r.token)) + (since ? '&since=' + encodeURIComponent(since) : '');
 }
 function printCard() {
-  if (!cur || cur.status !== 'active') { setDMsg('在籍の会員だけ印刷できます。', false); return; }
+  if (!cur || cur.status !== 'active') { setDMsg('在籍の会員のみ印刷できます', false); return; }
   var w = null;
   try { w = window.open('', '_blank'); } catch (e) {}
   setDMsg('印刷のページを開いています…', true);
   sbRpc('member_register', { p_pass: pass(), p_id: cur.id, p_nickname: '' }).then(function (r) {
     if (r && r.ok) {
       var u = cardUrl(r);
-      if (w && !w.closed) { w.location.replace(u); setDMsg('印刷のページを開きました。', true); }
+      if (w && !w.closed) { w.location.replace(u); setDMsg('印刷のページを開きました', true); }
       else {
         document.getElementById('qrbox').innerHTML = '<a class="btn" id="d-cardlink" target="_blank" rel="noopener" style="margin-top:12px;text-decoration:none;">印刷のページを開く</a>';
         document.getElementById('d-cardlink').href = u;
-        setDMsg('下のボタンから印刷のページを開いてください。', true);
+        setDMsg('下のボタンから印刷のページを開いてください', true);
       }
     } else { if (w) w.close(); setDMsg(errText(r && r.error), false); }
   }).catch(function () { if (w) w.close(); setDMsg(errText(), false); });
@@ -2964,7 +2964,7 @@ function saveTel4(clear) {
   sbRpc('staff_tel4_set', { p_pass: pass(), p_member: id, p_tel4: v }).then(function (r) {
     if (r && r.ok) {
       el.value = '';
-      setDMsg(r.has_tel4 ? '電話番号の下4桁を保存しました。' : '電話番号の下4桁を消しました。', true);
+      setDMsg(r.has_tel4 ? '電話番号の下4桁を保存しました' : '電話番号の下4桁を削除しました', true);
       if (cur && cur.id === id) document.getElementById('d-tel4now').textContent = r.has_tel4 ? '登録済み' : '未登録';
     } else setDMsg(errText(r && r.error), false);
   }).catch(function () { setDMsg(errText(), false); });
@@ -2972,14 +2972,14 @@ function saveTel4(clear) {
 function reissueQr() {
   if (window.__reissueConfirm !== cur.id) {
     window.__reissueConfirm = cur.id;
-    setDMsg('もう一度「QRを作り直す」を押すと確定します。今のQRと会員カードは使えなくなります。', false);
+    setDMsg('もう一度「QRを再発行する」を押すと確定します。今のQRと会員カードは使えなくなります', false);
     return;
   }
   window.__reissueConfirm = null;
-  setDMsg('作り直しています…', true);
+  setDMsg('再発行しています…', true);
   sbRpc('staff_token_reissue', { p_pass: pass(), p_member: cur.id }).then(function (r) {
     if (r && r.ok) {
-      setDMsg('新しいQRを出しました。ご本人のスマホで読み取り、会員カードも印刷し直してください。', true);
+      setDMsg('新しいQRを表示しました。ご本人のスマホで読み取り、会員カードも印刷し直してください', true);
       renderQrInto('qrbox', r.member_id, r.nickname, r.token);
     } else setDMsg(errText(r && r.error), false);
   }).catch(function () { setDMsg(errText(), false); });
@@ -2994,16 +2994,16 @@ function renderQrInto(boxId, id, name, token) {
 }
 
 
-/* ---- 自習のようす(2026-09-25・patch13・19ya) ---- */
+/* ---- 自習の様子（2026-09-25・patch13・19ya) ---- */
 /* v1.36(19ya v0.3§5c): 7分野＝動詞＋熟語 */
 var J_DOM = [['kiku', '聞き取る力', 'kiki', '音読聞き取り'], ['yomu', '読み解く力', 'yomu', '文章読み取り'], ['oboeru', '記憶する力', 'kioku', '順番記憶'], ['mitsukeru', '注意する力', 'tile', '数字探し'], ['kazu', '計算する力', 'otsuri', 'お釣り暗算'], ['kotoba', '思い出す力', 'kotowaza', 'ことわざクイズ'], ['handan', '判断する力', 'handan', 'とっさの判断']];
-var J_ACTS = [['', '(おすすめなし)'], ['kiki', '音読聞き取り'], ['yomu', '文章読み取り'], ['handan', 'とっさの判断'], ['kioku', '順番記憶'], ['cards', '絵合わせ'], ['tile', '数字探し'], ['otsuri', 'お釣り暗算'], ['kotowaza', 'ことわざクイズ'], ['kofun', 'ふるさとクイズ'], ['kami', '百人一首'], ['line', 'LINEの練習'], ['sagi', '怪しいメッセージを見分ける'], ['odai', 'お題カード']];
+var J_ACTS = [['', '（おすすめなし）'], ['kiki', '音読聞き取り'], ['yomu', '文章読み取り'], ['handan', 'とっさの判断'], ['kioku', '順番記憶'], ['cards', '絵合わせ'], ['tile', '数字探し'], ['otsuri', 'お釣り暗算'], ['kotowaza', 'ことわざクイズ'], ['kofun', 'ふるさとクイズ'], ['kami', '百人一首'], ['line', 'LINEの練習'], ['sagi', '怪しいメッセージを見分ける'], ['odai', 'お題カード']];
 function jDays(d) { if (!d) return 999; return Math.round((new Date(todayStr() + 'T00:00:00') - new Date(String(d).slice(0, 10) + 'T00:00:00')) / 86400000); }
 function loadJishu(id) {
   var el = document.getElementById('j-body');
   el.textContent = '読み込んでいます…';
   sbRpc('staff_skill', { p_pass: pass(), p_member: id }).then(function (r) {
-    if (!r || !r.ok) { el.textContent = (r && r.code === 'PGRST202') ? 'まだ使えません(データベースの準備=patch13の前です)。' : '記録を読めませんでした。'; return; }
+    if (!r || !r.ok) { el.textContent = (r && r.code === 'PGRST202') ? 'この機能は準備中です' : '記録を読めませんでした'; return; }
     var dm = {}; (r.domains || []).forEach(function (x) { dm[x.d] = x; });
     var rows = J_DOM.map(function (d) {
       var x = dm[d[0]];
@@ -3014,39 +3014,39 @@ function loadJishu(id) {
     }).join('');
     var pr = r.practice || [], learned = r.learned || [], marked = r.marked || [];
     var sumaho = '<div class="jsum">スマホ習得：練習したテーマ <b>' + pr.length + '</b>・講座で習った <b>' + learned.length + '</b>・ご本人が「できる」を押した <b>' + marked.length + '</b></div>';
-    /* 声かけの一言(候補) */
+    /* 声かけの一言（候補） */
     var tips = [];
     var ups = J_DOM.map(function (d) { var x = dm[d[0]]; return x && x.dan > x.first && jDays(x.last_on) <= 30 ? { d: d, x: x } : null; }).filter(Boolean)
       .sort(function (a, b) { return (b.x.dan - b.x.first) - (a.x.dan - a.x.first); });
-    if (ups[0]) tips.push('「' + ups[0].d[3] + '、上達していますね」(' + ups[0].d[1] + ' はじめ レベル' + ups[0].x.first + '→いま レベル' + ups[0].x.dan + ')');
+    if (ups[0]) tips.push('「' + ups[0].d[3] + '、上達していますね」（' + ups[0].d[1] + ' 開始時 レベル' + ups[0].x.first + '→現在 レベル' + ups[0].x.dan + ')');
     var low = J_DOM.map(function (d) { return { d: d, dan: dm[d[0]] ? dm[d[0]].dan : 0 }; }).sort(function (a, b) { return a.dan - b.dan; })[0];
-    if (low) tips.push('「次は“' + low.d[3] + '”をやってみませんか」' + (low.dan ? '(' + low.d[1] + 'がいちばん伸ばしどころ)' : '(まだ手つかず)'));
+    if (low) tips.push('「次は『' + low.d[3] + '』をやってみませんか」' + (low.dan ? '(' + low.d[1] + 'が一番の伸ばしどころ）' : '（まだ手つかず）'));
     var notPr = learned.filter(function (c) { return !pr.some(function (p) { return p.theme_id === c; }); });
-    if (notPr.length) tips.push('「講座でやったところ、タブレットでも復習できますよ」(習ったのに未練習のテーマ ' + notPr.length + ')');
+    if (notPr.length) tips.push('「講座でやったところ、タブレットでも復習できますよ」（習ったのに未練習のテーマ ' + notPr.length + ')');
     var slump = J_DOM.filter(function (d) { var x = dm[d[0]]; return x && x.recent < x.dan - 1; });
-    if (slump.length) tips.push('(スタッフだけ)' + slump.map(function (d) { return d[1]; }).join('・') + 'は最近いつもより苦戦中。ほめる所から入る');
-    var tipHtml = tips.length ? '<div class="jtips"><b>声かけの一言(候補)</b>' + tips.map(function (t) { return '<div>・' + esc(t) + '</div>'; }).join('') + '</div>' : '';
+    if (slump.length) tips.push('（スタッフだけ）' + slump.map(function (d) { return d[1]; }).join('・') + 'は最近いつもより苦戦中。褒めるところから始める');
+    var tipHtml = tips.length ? '<div class="jtips"><b>声かけの一言（候補）</b>' + tips.map(function (t) { return '<div>・' + esc(t) + '</div>'; }).join('') + '</div>' : '';
     var pick = r.pick;
     var sel = '<select id="j-pick" style="width:auto;font-size:15px;padding:7px 8px;">' + J_ACTS.map(function (a) { return '<option value="' + a[0] + '"' + (pick && pick.game === a[0] ? ' selected' : '') + '>' + a[1] + '</option>'; }).join('') + '</select>';
     var pickHtml = '<div class="jpick"><b>次回の「今日のメニュー」に1つ入れる</b><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:6px;">' + sel +
-      '<input type="text" id="j-note" maxlength="30" placeholder="ひとこと(任意・画面に出ます)" value="' + esc(pick ? pick.note : '') + '" style="max-width:260px;font-size:15px;padding:7px 10px;">' +
+      '<input type="text" id="j-note" maxlength="30" placeholder="ひとこと（任意・画面に表示されます）" value="' + esc(pick ? pick.note : '') + '" style="max-width:260px;font-size:15px;padding:7px 10px;">' +
       '<button class="btn small ghost" onclick="saveJPick()">入れる</button></div>' +
-      (pick ? '<div style="font-size:14px;color:var(--sub);margin-top:4px;">いま入っています(' + String(pick.on).slice(5, 10).replace('-', '/') + ')。ご本人がその種目をやると、メニューから外れます。</div>' : '') + '</div>';
-    el.innerHTML = '<div class="jhd">脳トレのレベル(はじめ→いま・下がらない)　今月 ' + (r.month_sessions || 0) + '回</div>' + rows + sumaho + tipHtml + pickHtml;
-  }).catch(function () { el.textContent = '記録を読めませんでした。'; });
+      (pick ? '<div style="font-size:14px;color:var(--sub);margin-top:4px;">現在設定されています（' + String(pick.on).slice(5, 10).replace('-', '/') + '）。ご本人がその種目に取り組むと、メニューから外れます</div>' : '') + '</div>';
+    el.innerHTML = '<div class="jhd">脳トレのレベル（開始時→現在・下がらない）　今月 ' + (r.month_sessions || 0) + '回</div>' + rows + sumaho + tipHtml + pickHtml;
+  }).catch(function () { el.textContent = '記録を読めませんでした'; });
 }
 function saveJPick() {
   var g = document.getElementById('j-pick').value, n = (document.getElementById('j-note').value || '').trim();
   sbRpc('staff_pick', { p_pass: pass(), p_member: cur.id, p_game: g, p_note: n }).then(function (r) {
-    if (r && r.ok) { setDMsg(g ? '次回のメニューに入れました。' : 'おすすめを外しました。', true); loadJishu(cur.id); }
+    if (r && r.ok) { setDMsg(g ? '次回のメニューに入れました' : 'おすすめを外しました', true); loadJishu(cur.id); }
     else setDMsg(errText(r && r.error), false);
   }).catch(function () { setDMsg(errText(), false); });
 }
 
 /* ---- 新規登録 ---- */
-var regCourse = 'c1'; // 2026-09-22: 契約席の50%が月1回(40 v1.13 §2)
+var regCourse = 'c1'; // 2026-09-22: 契約席の50%が月1回（40 v1.13 §2)
 function nextMemberId() {
-  // テスト用の9000番台を除いた最大＋1(退会・休会の番号も使い回さない)
+  // テスト用の9000番台を除いた最大＋1（退会・休会の番号も使い回さない）
   var max = 0;
   members.forEach(function (m) { if (m.id < 9000 && m.id > max) max = m.id; });
   return max + 1;
@@ -3076,11 +3076,11 @@ function doRegister() {
   var name = (document.getElementById('r-name').value || '').trim().slice(0, 10);
   var msg = document.getElementById('r-msg');
   msg.className = 'msg';
-  if (!id || id < 1 || id > 9999) { msg.textContent = '会員番号(1〜9999)を入れてください。'; return; }
-  // 2026-09-24: 新規登録では、使っている番号を通さない(以前は2回押すと上書きできた＝別の方の会員証を渡してしまう)
+  if (!id || id < 1 || id > 9999) { msg.textContent = '会員番号（1〜9999）を入力してください'; return; }
+  // 2026-09-24: 新規登録では、使っている番号を通さない（以前は2回押すと上書きできた＝別の方の会員証を渡してしまう）
   var exists = members.find(function (m) { return m.id === id; });
   if (exists) {
-    msg.textContent = 'No.' + pad4(id) + '(' + exists.nickname + 'さん)はもう使われています。新しい方には No.' + pad4(nextMemberId()) + ' を使ってください。会員証の出し直しは、一覧からその方を開いて「QRを表示する」。';
+    msg.textContent = 'No.' + pad4(id) + '（' + exists.nickname + 'さん）はもう使われています。新しい方には No.' + pad4(nextMemberId()) + ' を使ってください。会員証の再表示は、一覧からその方を開いて「QRを表示する」';
     document.getElementById('r-id').value = String(nextMemberId());
     return;
   }
@@ -3089,7 +3089,7 @@ function doRegister() {
   msg.textContent = '登録しています…';
   var done = function (r, nm) {
     go.disabled = false;
-    msg.textContent = '登録しました(No.' + pad4(r.member_id) + ')。ご本人のスマホでQRを読み取ってください。';
+    msg.textContent = '登録しました（No.' + pad4(r.member_id) + '）。ご本人のスマホでQRを読み取ってください';
     msg.className = 'msg ok-msg';
     renderQrInto('r-qrbox', r.member_id, nm || r.nickname, r.token);
     loadList();
@@ -3106,7 +3106,7 @@ function doRegister() {
       } else fail(r.error);
       return;
     }
-    // member_create がまだ無い(patch11の前)＝これまでの登録口へ。使っている番号は上で止めている
+    // member_create がまだ無い（patch11の前）＝これまでの登録口へ。使っている番号は上で止めている
     sbRpc('member_register', { p_pass: pass(), p_id: id, p_nickname: name }).then(function (r2) {
       if (!(r2 && r2.ok)) { fail(r2 && r2.error); return; }
       if (regCourse !== r2.course) {
@@ -3146,7 +3146,7 @@ function plusDays(n) {
 var courses = [];
 var STATUS_JA = { reserved: '予約', attended: '出席', absent: '欠席' };
 
-/* ---- 今日の教室(講師画面) ---- */
+/* ---- 今日の教室（講師画面） ---- */
 function loadKyoshitsu() {
   var t = todayStr();
   document.getElementById('ky-date').textContent = t.replace(/-/g, '/') + ' の教室';
@@ -3155,12 +3155,12 @@ function loadKyoshitsu() {
     if (!(r && r.ok)) { document.getElementById('ky-msg').textContent = errText(r && r.error); return; }
     courses = r.courses || [];
     var el = document.getElementById('ky-list');
-    if (!r.sessions.length) { el.innerHTML = '<div style="padding:14px 4px; color:var(--sub);">今日の開催予定はありません。</div>'; return; }
+    if (!r.sessions.length) { el.innerHTML = '<div style="padding:14px 4px; color:var(--sub);">今日の開催予定はありません</div>'; return; }
     var html = '';
     r.sessions.forEach(function (s) {
       var taken = takenOf(s);
       html += '<div class="srow"><div class="head"><b>' + s.start_time + '</b><span>' + esc(s.slot) + '</span>' +
-        '<span class="tt">' + esc(s.title || '(講座未定)') + '</span>' +
+        '<span class="tt">' + esc(s.title || '（講座未定）') + '</span>' +
         (s.status === 'cancelled' ? '<span class="chip left">中止</span>' : '') +
         '<span class="cap">' + taken + '/' + s.capacity + '名</span></div>';
       s.roster.forEach(function (x) {
@@ -3180,11 +3180,11 @@ function loadKyoshitsu() {
           '<button class="btn small ghost' + (w.status === 'attended' ? ' on' : '') + '" onclick="doWalkin(' + w.walkin_id + ', \'attended\', \'ky\')">出席</button>' +
           '<button class="btn small ghost' + (w.status === 'absent' ? ' on ab' : '') + '" onclick="doWalkin(' + w.walkin_id + ', \'absent\', \'ky\')">欠席</button>' +
           (w.status !== 'reserved' ? '<button class="btn small ghost" onclick="doWalkin(' + w.walkin_id + ', \'reserved\', \'ky\')">戻す</button>' : '') +
-          '<button class="btn small ghost" onclick="doWalkin(' + w.walkin_id + ', \'cancelled\', \'ky\')">取消</button>' +
+          '<button class="btn small ghost" onclick="doWalkin(' + w.walkin_id + ', \'cancelled\', \'ky\')">キャンセル</button>' +
           '</span></div>';
       });
       html += '<div class="addrow"><input type="number" id="ky-add-' + s.id + '" placeholder="会員番号" min="1" max="9999">' +
-        '<button class="btn small ghost" onclick="doStaffReserve(' + s.id + ')">番号で追加(飛び入り・電話)</button></div>';
+        '<button class="btn small ghost" onclick="doStaffReserve(' + s.id + ')">会員番号で追加（予約なし・電話）</button></div>';
       html += walkinForm(s.id, 'ky');
       html += '</div>';
     });
@@ -3206,7 +3206,7 @@ function loadSodan() {
     sdHours = r.hours || []; sdSvcs = (r.services || []).filter(function (x) { return x.active !== false; });
     sdForm();
     var list = r.appts || [];
-    if (!list.length) { el.innerHTML = '<div style="padding:14px 4px; color:var(--sub);">予約はありません。</div>'; return; }
+    if (!list.length) { el.innerHTML = '<div style="padding:14px 4px; color:var(--sub);">予約はありません</div>'; return; }
     var html = '', day = '', open = false;
     list.forEach(function (a) {
       var j = sdJst(a.starts_at), off = a.status === 'cancelled';
@@ -3222,9 +3222,9 @@ function loadSodan() {
         '<b class="sd-time" style="min-width:108px;">' + j.hm + '〜' + sdEnd(a.starts_at, a.minutes) + '</b>' +
         '<span style="color:var(--deep);font-weight:700;">' + esc(a.service) + '</span>' + who +
         '<span style="color:var(--sub); font-size:13px;">予約番号 ' + esc(a.no) + '・' + (a.source === 'staff' ? '店で受付' : 'ネット') + '</span>' +
-        (off ? '<span class="chip left" style="color:#555 !important;">取消</span>' : a.status === 'done' ? '<span class="chip c">来店済み</span>' : a.status === 'noshow' ? '<span class="chip paused">来店なし</span>' : '') +
+        (off ? '<span class="chip left" style="color:#555 !important;">キャンセル済み</span>' : a.status === 'done' ? '<span class="chip c">来店済み</span>' : a.status === 'noshow' ? '<span class="chip paused">来店なし</span>' : '') +
         '<span class="st">' + (off ? ''
-          : '<button class="btn small ghost' + (sdAsk === a.no ? ' on ab' : '') + '" onclick="sdSet(\'' + esc(a.no) + '\', \'cancelled\')">' + (sdAsk === a.no ? 'もう一度押すと取消' : '取消') + '</button>') +
+          : '<button class="btn small ghost' + (sdAsk === a.no ? ' on ab' : '') + '" onclick="sdSet(\'' + esc(a.no) + '\', \'cancelled\')">' + (sdAsk === a.no ? 'もう一度押すとキャンセル' : 'キャンセル') + '</button>') +
         '</span></div>';
     });
     if (open) html += '</div>';
@@ -3248,25 +3248,25 @@ function sdTimes() {
   sel.innerHTML = html; if (keep) sel.value = keep; if (!sel.value && sel.options.length) sel.selectedIndex = 0;
 }
 function sdErr(e) {
-  if (e === 'closed') return 'その日は定休日です。';
-  if (e === 'out_of_hours') return '営業時間に収まりません。開始時刻を早めてください。';
-  if (e === 'taken') return 'その時間は、ほかの予約か教室で埋まっています。';
-  if (e === 'bad_time') return '日付と開始時刻を選び直してください。';
-  if (e === 'no_service') return 'ご用件を選び直してください。';
-  if (e === 'too_long') return '呼び名は10文字までにしてください。';
+  if (e === 'closed') return 'その日は定休日です';
+  if (e === 'out_of_hours') return '営業時間に収まりません。開始時刻を早めてください';
+  if (e === 'taken') return 'その時間は、ほかの予約か教室で埋まっています';
+  if (e === 'bad_time') return '日付と開始時刻を選び直してください';
+  if (e === 'no_service') return 'ご用件を選び直してください';
+  if (e === 'too_long') return '呼び名は10文字までにしてください';
   return errText(e);
 }
 function sdAdd() {
   var msg = document.getElementById('sa-msg'), d = document.getElementById('sa-date').value, t = document.getElementById('sa-time').value;
   var mem = document.getElementById('sa-mem').value.trim(), label = document.getElementById('sa-label').value.trim();
   msg.className = 'msg';
-  if (!d || !t) { msg.textContent = '日付と開始時刻を選んでください。'; return; }
-  if (!mem && !label) { msg.textContent = '会員番号か呼び名のどちらかを入力してください。'; return; }
+  if (!d || !t) { msg.textContent = '日付と開始時刻を選んでください'; return; }
+  if (!mem && !label) { msg.textContent = '会員番号か呼び名のどちらかを入力してください'; return; }
   var args = { p_pass: pass(), p_service: document.getElementById('sa-svc').value, p_start: d + 'T' + (t.length < 5 ? '0' + t : t) + ':00+09:00', p_member: mem ? parseInt(mem, 10) : null, p_label: mem ? '' : label };
-  msg.textContent = '予約を入れています…';
+  msg.textContent = '予約を登録しています…';
   sbRpc('staff_appt_add', args).then(function (r) {
     if (!(r && r.ok)) { msg.textContent = sdErr(r && r.error); return; }
-    msg.className = 'msg ok-msg'; msg.textContent = '予約を入れました。予約番号 ' + r.no;
+    msg.className = 'msg ok-msg'; msg.textContent = '予約を登録しました。予約番号 ' + r.no;
     document.getElementById('sa-mem').value = ''; document.getElementById('sa-label').value = '';
     loadSodan();
   }).catch(function () { msg.textContent = errText(); });
@@ -3282,25 +3282,25 @@ function sdSet(no, st) {
 function doAttend(rid, st) {
   sbRpc('staff_attend', { p_pass: pass(), p_reservation: rid, p_status: st }).then(function (r) {
     if (r && r.ok) loadKyoshitsu();
-    else document.getElementById('ky-msg').textContent = r && r.error === 'not_today' ? '出席の確定は当日中だけです。' : errText(r && r.error);
+    else document.getElementById('ky-msg').textContent = r && r.error === 'not_today' ? '出席・欠席の確定は当日中のみです' : errText(r && r.error);
   }).catch(function () { document.getElementById('ky-msg').textContent = errText(); });
 }
 function doStaffReserve(sid) {
   var el = document.getElementById('ky-add-' + sid);
   var id = parseInt(el.value, 10);
-  if (!id) { document.getElementById('ky-msg').textContent = '会員番号を入れてください。'; return; }
+  if (!id) { document.getElementById('ky-msg').textContent = '会員番号を入力してください'; return; }
   sbRpc('staff_reserve', { p_pass: pass(), p_session: sid, p_member: id, p_source: 'store' }).then(function (r) {
     if (r && r.ok) {
       document.getElementById('ky-msg').textContent = '';
       loadKyoshitsu();
     } else {
-      var t = { full: '満席です。', not_found: 'その番号の会員が見つかりません。', already: 'すでに入っています。' }[r && r.error];
+      var t = { full: '満席です', not_found: 'その番号の会員が見つかりません', already: 'すでに登録されています' }[r && r.error];
       document.getElementById('ky-msg').textContent = t || errText(r && r.error);
     }
   }).catch(function () { document.getElementById('ky-msg').textContent = errText(); });
 }
 
-/* ---- 体験・単発の方の席(2026-09-24・patch12・`41b`) ---- */
+/* ---- 体験・単発の方の席（2026-09-24・patch12・`41b`) ---- */
 var KIND_NAME = { trial: '体験', single: '単発' };
 var wkKind = {};
 function takenOf(s) {
@@ -3313,9 +3313,9 @@ function walkinForm(sid, where) {
   return '<div class="addrow wk"><span class="kind">' +
     '<button class="btn small ghost' + (k === 'trial' ? ' sel' : '') + '" onclick="setWkKind(' + sid + ', \'trial\', \'' + where + '\')">体験</button> ' +
     '<button class="btn small ghost' + (k === 'single' ? ' sel' : '') + '" onclick="setWkKind(' + sid + ', \'single\', \'' + where + '\')">単発</button></span>' +
-    '<input type="text" id="wk-name-' + where + '-' + sid + '" placeholder="呼び名(任意)" maxlength="10" style="max-width:150px;">' +
+    '<input type="text" id="wk-name-' + where + '-' + sid + '" placeholder="呼び名（任意）" maxlength="10" style="max-width:150px;">' +
     '<select id="wk-src-' + where + '-' + sid + '" style="width:auto; font-size:14px; padding:7px 8px;"><option value="phone">電話</option><option value="store">店頭</option></select>' +
-    '<button class="btn small ghost" onclick="doWalkinAdd(' + sid + ', \'' + where + '\')">体験・単発を入れる</button></div>';
+    '<button class="btn small ghost" onclick="doWalkinAdd(' + sid + ', \'' + where + '\')">体験・単発を追加</button></div>';
 }
 function setWkKind(sid, k, where) {
   wkKind[sid] = k;
@@ -3329,15 +3329,15 @@ function doWalkinAdd(sid, where) {
   var src = document.getElementById('wk-src-' + where + '-' + sid).value;
   sbRpc('staff_walkin_add', { p_pass: pass(), p_session: sid, p_kind: wkKind[sid] || 'trial', p_label: name, p_source: src }).then(function (r) {
     if (r && r.ok) { wkMsg(where, ''); wkReload(where); return; }
-    if (r && r.code === 'PGRST202') { wkMsg(where, 'まだ使えません(データベースの準備=patch12の前です)。'); return; }
-    var t = { full: '満席です。体験・単発の方は、会員の予約より後・残席があるときだけお受けします。', past: '過ぎた日のコマには入れられません。', no_session: '中止のコマには入れられません。' }[r && r.error];
+    if (r && r.code === 'PGRST202') { wkMsg(where, 'この機能は準備中です'); return; }
+    var t = { full: '満席です。体験・単発の方は、会員の予約が優先で、残席があるときのみお受けします', past: '過ぎた日の開催予定には追加できません', no_session: '中止の開催予定には追加できません' }[r && r.error];
     wkMsg(where, t || errText(r && r.error));
   }).catch(function () { wkMsg(where, errText()); });
 }
 function doWalkin(wid, st, where) {
   sbRpc('staff_walkin_set', { p_pass: pass(), p_walkin: wid, p_status: st }).then(function (r) {
     if (r && r.ok) { wkMsg(where, ''); wkReload(where); }
-    else wkMsg(where, r && r.error === 'not_today' ? '出席・欠席の確定は当日中だけです。' : errText(r && r.error));
+    else wkMsg(where, r && r.error === 'not_today' ? '出席・欠席の確定は当日中のみです' : errText(r && r.error));
   }).catch(function () { wkMsg(where, errText()); });
 }
 function quickSlot(name, time) {
@@ -3354,21 +3354,21 @@ function loadYotei() {
     renderCourseList();
     loadShorts();
     var el = document.getElementById('yt-list');
-    if (!r.sessions.length) { el.innerHTML = '<div style="padding:14px 4px; color:var(--sub);">開催予定がまだありません。下のフォームから作れます。</div>'; return; }
+    if (!r.sessions.length) { el.innerHTML = '<div style="padding:14px 4px; color:var(--sub);">開催予定がまだありません。下の入力欄から登録できます</div>'; return; }
     var html = '';
     r.sessions.forEach(function (s) {
       var taken = takenOf(s);
       var wks = (s.walkins || []).filter(function (w) { return w.status !== 'absent'; });
       html += '<div class="srow" style="cursor:pointer;" onclick="fillSession(\'' + s.held_on + '\', \'' + esc(s.slot) + '\', \'' + s.start_time + '\', ' + (s.course_id || 'null') + ', ' + s.capacity + ', \'' + s.status + '\')">' +
         '<div class="head"><b>' + s.held_on.slice(5).replace('-', '/') + '</b><span>' + s.start_time + '</span><span>' + esc(s.slot) + '</span>' +
-        '<span class="tt">' + esc(s.title || '(講座未定)') + '</span>' +
+        '<span class="tt">' + esc(s.title || '（講座未定）') + '</span>' +
         (s.status === 'cancelled' ? '<span class="chip left">中止</span>' : '') +
-        '<span class="cap">予約' + taken + '/' + s.capacity + (wks.length ? '(うち体験・単発' + wks.length + ')' : '') + '</span></div>' +
+        '<span class="cap">予約' + taken + '/' + s.capacity + (wks.length ? '（うち体験・単発' + wks.length + '）' : '') + '</span></div>' +
         wks.map(function (w) {
           return '<div class="rrow" onclick="event.stopPropagation()"><b>' + (w.label ? esc(w.label) + 'さん' : KIND_NAME[w.kind] + 'の方') + '</b>' +
             '<span class="chip wk">' + KIND_NAME[w.kind] + '</span>' +
             '<span style="color:var(--sub); font-size:13px;">' + (w.source === 'phone' ? '電話' : w.source === 'web' ? 'ネット' : '店頭') + '</span>' +
-            '<span class="st"><button class="btn small ghost" onclick="doWalkin(' + w.walkin_id + ', \'cancelled\', \'yt\')">取消</button></span></div>';
+            '<span class="st"><button class="btn small ghost" onclick="doWalkin(' + w.walkin_id + ', \'cancelled\', \'yt\')">キャンセル</button></span></div>';
         }).join('') +
         (s.status === 'cancelled' ? '' : '<div onclick="event.stopPropagation()">' + walkinForm(s.id, 'yt') + '</div>') +
         '</div>';
@@ -3378,14 +3378,14 @@ function loadYotei() {
 }
 function renderCourseSelect() {
   var sel = document.getElementById('yt-course');
-  sel.innerHTML = '<option value="">(講座未定)</option>' + courses.filter(function (c) { return c.active; })
+  sel.innerHTML = '<option value="">（講座未定）</option>' + courses.filter(function (c) { return c.active; })
     .map(function (c) { return '<option value="' + c.id + '">' + c.id + ' ' + esc(c.title) + '</option>'; }).join('');
 }
-var shortOf = null; /* 講座ID→短い名前。staff_courses が無い間は null(今の値は出せない) */
+var shortOf = null; /* 講座ID→短い名前。staff_courses が無い間は null（今の値は出せない） */
 function renderCourseList() {
   document.getElementById('co-list').textContent = courses.length
-    ? '登録済み: ' + courses.map(function (c) {
-        return c.id + ' ' + c.title + (shortOf && shortOf[c.id] ? '(短い名前: ' + shortOf[c.id] + ')' : '');
+    ? '登録済み：' + courses.map(function (c) {
+        return c.id + ' ' + c.title + (shortOf && shortOf[c.id] ? '（短い名前：' + shortOf[c.id] + '）' : '');
       }).join('/')
     : '';
   var sel = document.getElementById('cs-id'), keep = sel.value;
@@ -3416,15 +3416,15 @@ function saveShort(clear) {
   var t = clear ? '' : (document.getElementById('cs-short').value || '').trim();
   var msg = document.getElementById('cs-msg');
   msg.className = 'msg';
-  if (!id) { msg.textContent = '講座を選んでください。'; return; }
-  if (!clear && !t) { msg.textContent = '短い名前を入れてください。'; return; }
+  if (!id) { msg.textContent = '講座を選んでください'; return; }
+  if (!clear && !t) { msg.textContent = '短い名前を入力してください'; return; }
   if (zenLen(t) > 8) { msg.textContent = errText('too_long'); return; }
   msg.textContent = '保存しています…';
   sbRpc('staff_course_short', { p_pass: pass(), p_id: id, p_short: t }).then(function (r) {
     if (r && r.ok) {
       if (!shortOf) shortOf = {};
       if (r.short_title) shortOf[id] = r.short_title; else delete shortOf[id];
-      msg.textContent = r.short_title ? '短い名前を保存しました。' : '短い名前を消しました。';
+      msg.textContent = r.short_title ? '短い名前を保存しました' : '短い名前を削除しました';
       msg.className = 'msg ok-msg';
       renderCourseList();
     } else msg.textContent = errText(r && r.error);
@@ -3437,7 +3437,7 @@ function fillSession(d, slot, start, courseId, cap, status) {
   document.getElementById('yt-course').value = courseId || '';
   document.getElementById('yt-cap').value = cap;
   document.getElementById('yt-status').value = status === 'cancelled' ? 'cancelled' : 'open';
-  document.getElementById('yt-msg').textContent = 'この行を読み込みました。直して「保存」を押してください。';
+  document.getElementById('yt-msg').textContent = 'この開催予定を読み込みました。修正して「この内容で保存」を押してください';
   document.getElementById('yt-msg').className = 'msg ok-msg';
 }
 function saveSession() {
@@ -3449,10 +3449,10 @@ function saveSession() {
   var status = document.getElementById('yt-status').value;
   var msg = document.getElementById('yt-msg');
   msg.className = 'msg';
-  if (!d || !slot || !start) { msg.textContent = '日付・時間帯の名前・開始時刻を入れてください。'; return; }
+  if (!d || !slot || !start) { msg.textContent = '日付・時間帯の名前・開始時刻を入力してください'; return; }
   msg.textContent = '保存しています…';
   sbRpc('staff_session_upsert', { p_pass: pass(), p_held_on: d, p_slot: slot, p_start: start, p_course: courseId, p_capacity: cap, p_status: status }).then(function (r) {
-    if (r && r.ok) { msg.textContent = '保存しました。'; msg.className = 'msg ok-msg'; loadYotei(); }
+    if (r && r.ok) { msg.textContent = '保存しました'; msg.className = 'msg ok-msg'; loadYotei(); }
     else msg.textContent = errText(r && r.error);
   }).catch(function () { msg.textContent = errText(); });
 }
@@ -3460,11 +3460,11 @@ function saveCourse() {
   var id = parseInt(document.getElementById('co-id').value, 10);
   var title = (document.getElementById('co-title').value || '').trim();
   var msg = document.getElementById('co-msg');
-  if (!id || !title) { msg.textContent = '講座IDと講座名を入れてください。'; return; }
+  if (!id || !title) { msg.textContent = '講座IDと講座名を入力してください'; return; }
   msg.textContent = '登録しています…';
   sbRpc('staff_course_upsert', { p_pass: pass(), p_id: id, p_title: title }).then(function (r) {
     if (r && r.ok) {
-      msg.textContent = '登録しました。';
+      msg.textContent = '登録しました';
       msg.className = 'msg ok-msg';
       document.getElementById('co-id').value = '';
       document.getElementById('co-title').value = '';
@@ -3570,7 +3570,7 @@ function stampQrShow() {
   if (by) storeSet('kokosuma_stamp_by', by);
   var msg = document.getElementById('stp-msg'); msg.className = 'msg ok-msg'; msg.textContent = '用意しています…';
   sbRpc('staff_stamp_code', { p_pass: pass() }).then(function (r) {
-    if (!(r && r.ok)) { msg.className = 'msg'; msg.textContent = (r && r.code === 'PGRST202') ? 'まだ使えません(データベースの準備=patch15の前です)。' : errText(r && r.error); return; }
+    if (!(r && r.ok)) { msg.className = 'msg'; msg.textContent = (r && r.code === 'PGRST202') ? 'この機能は準備中です' : errText(r && r.error); return; }
     msg.textContent = '';
     var url = PORTAL_URL + '?stamp=' + r.code + (by ? '&by=' + encodeURIComponent(by) : '');
     var qr = qrcode(0, 'M'); qr.addData(url); qr.make();
@@ -3586,7 +3586,7 @@ function stampQrHide() { document.getElementById('ovl-stq').classList.remove('on
 function stpDetail() {
   var el = document.getElementById('d-stamp'), b = document.getElementById('d-stampbtn');
   if (!el || !cur) return;
-  if (typeof cur.stamp_total === 'undefined') { el.textContent = 'まだ使えません(データベースの準備=patch15の前です)。'; b.disabled = true; bdSelect(null); return; }
+  if (typeof cur.stamp_total === 'undefined') { el.textContent = 'この機能は準備中です'; b.disabled = true; bdSelect(null); return; }
   var n = cur.stamp_total, a = tabiAt(n);
   var cc = tabiCard(n);
   el.textContent = '通算 ' + n + 'こ（' + cc.k + '枚目のカード ' + cc.got + '/10・たまったカード ' + cc.full + '枚）・' + (n === 0 ? 'まだ日本橋（スタート前）' : (a.done ? '京都に到着ずみ' : 'いまは ' + tabiLabel(a.i) + '（' + TABI[0].pts[a.i][2] + '）')) + (n > 0 && !a.done ? '・' + tabiNextText(n) : '');
@@ -3597,7 +3597,7 @@ function stpDetail() {
 function doStamp() {
   setDMsg('押しています…', true);
   sbRpc('staff_stamp', { p_pass: pass(), p_member: cur.id, p_by: stpBy() }).then(function (r) {
-    if (r && r.ok) { var o = tabiPonText(r.total); setDMsg(r.new_today ? 'スタンプを押しました（' + o.n + '・' + o.t + '）。' : '今日はもう押してありました。', true); refreshAndReopen(cur.id); }
+    if (r && r.ok) { var o = tabiPonText(r.total); setDMsg(r.new_today ? 'スタンプを押しました（' + o.n + '・' + o.t + '）' : '今日のスタンプは押してあります', true); refreshAndReopen(cur.id); }
     else setDMsg(errText(r && r.error), false);
   }).catch(function () { setDMsg(errText(), false); });
 }
@@ -3610,15 +3610,15 @@ function bdSelect(md) {
   }
   var p = md ? md.split('-') : ['', ''];
   m.value = p[0]; d.value = p[1];
-  document.getElementById('d-bnow').textContent = md ? '登録：' + parseInt(p[0], 10) + '月' + parseInt(p[1], 10) + '日' : 'まだ入っていません';
+  document.getElementById('d-bnow').textContent = md ? '登録：' + parseInt(p[0], 10) + '月' + parseInt(p[1], 10) + '日' : '未登録';
 }
 function saveBirth(clear) {
   var m = document.getElementById('d-bm').value, d = document.getElementById('d-bd').value;
-  if (!clear && !(m && d)) { setDMsg('月と日を選んでください。', false); return; }
+  if (!clear && !(m && d)) { setDMsg('月と日を選んでください', false); return; }
   var md = clear ? '' : m + '-' + d;
   sbRpc('staff_birth_set', { p_pass: pass(), p_member: cur.id, p_md: md }).then(function (r) {
-    if (r && r.ok) { setDMsg(clear ? 'お誕生日を消しました。' : 'お誕生日を保存しました。', true); refreshAndReopen(cur.id); }
-    else setDMsg(r && r.error === 'bad_date' ? 'その日付は入れられません。' : errText(r && r.error), false);
+    if (r && r.ok) { setDMsg(clear ? 'お誕生日を削除しました' : 'お誕生日を保存しました', true); refreshAndReopen(cur.id); }
+    else setDMsg(r && r.error === 'bad_date' ? 'その日付は登録できません' : errText(r && r.error), false);
   }).catch(function () { setDMsg(errText(), false); });
 }
 /* 誕生日まであと何日（今日=0） */
