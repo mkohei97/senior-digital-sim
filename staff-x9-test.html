@@ -1,0 +1,3808 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="ver" content="2026-11-14a">
+<title>ここスマ 店舗メニュー</title>
+<style>
+  :root {
+    --brand: #11866D; --brand-edge: #0A6350; --deep: #0B4F42;
+    --ink: #333A38; --sub: #555555; --line: #D9E4E0; --pale: #E5F2EE;
+    --bg: #F4F8F6; --card: #FFFFFF; --warn: #B4402F; --warn-pale: #F9E9E5;
+    --blue: #0071E3; --blue-pale: #E4F0FC;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+         background: var(--bg); color: var(--ink); font-size: 17px; line-height: 1.6; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 18px 16px 60px; }
+  h1 { font-size: 21px; display: flex; align-items: center; gap: 10px; }
+  h1 .badge { font-size: 13px; background: var(--deep); color: #fff; border-radius: 999px; padding: 3px 12px; font-weight: 600; }
+  .sub { color: var(--sub); font-size: 14px; margin-top: 2px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-top: 14px;
+          box-shadow: 0 2px 8px rgba(20, 40, 35, 0.05); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: none; cursor: pointer;
+         border-radius: 12px; font-size: 16px; font-weight: 700; padding: 12px 18px; font-family: inherit;
+         background: var(--brand); color: #fff; box-shadow: 0 3px 0 var(--brand-edge); }
+  .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--brand-edge); }
+  .btn.ghost { background: #fff; color: var(--deep); border: 1.5px solid var(--line); box-shadow: 0 3px 0 var(--line); }
+  .btn.warn { background: #fff; color: var(--warn); border: 1.5px solid #E5C0B8; box-shadow: 0 3px 0 #E5C0B8; }
+  .btn.small { font-size: 15px; padding: 8px 13px; border-radius: 10px; min-height: 44px; }
+.addrow select, .addrow input { min-height: 44px; } /* 総点検19ym B7：押す所は40px以上 */
+  .btn:disabled { opacity: 0.45; pointer-events: none; }
+  input[type="text"], input[type="password"], input[type="number"] {
+    width: 100%; font-size: 18px; font-family: inherit; padding: 12px 14px; border: 1.5px solid var(--line);
+    border-radius: 12px; background: #fff; color: var(--ink); }
+  input:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+  label { font-size: 14px; font-weight: 700; color: var(--sub); display: block; margin: 12px 0 4px; }
+  .msg { color: var(--warn); font-size: 15px; min-height: 22px; margin-top: 8px; }
+  .ok-msg { color: var(--brand); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .row.right { justify-content: flex-end; }
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .toolbar input { flex: 1; min-width: 180px; }
+  /* 一覧 */
+  .mrow { display: flex; align-items: center; gap: 12px; padding: 13px 6px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .mrow:last-child { border-bottom: none; }
+  .mrow:active { background: var(--pale); }
+  .mrow .no { font-variant-numeric: tabular-nums; color: var(--sub); font-size: 14px; width: 62px; flex: none; }
+  .mrow .nm { font-size: 18px; font-weight: 700; flex: 1; min-width: 90px; }
+  .mrow .meta { font-size: 13.5px; color: var(--sub); text-align: right; line-height: 1.5; }
+  .chip { display: inline-block; font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 2px 10px; }
+  .chip.c { background: var(--pale); color: var(--deep); }
+  .chip.today { background: var(--blue-pale); color: var(--blue); }
+  .chip.paused { background: #F3EAD8; color: #8A6D1F; }
+  .chip.left { background: #EEEEEE; color: #777; }
+  .count { font-size: 14px; color: var(--sub); margin-top: 8px; }
+  /* リンクタブ */
+  .lk .lk-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding-bottom: 8px; border-bottom: 2px solid var(--line); }
+  .lk .lk-head b { font-size: 18px; font-weight: 800; }
+  .lk .lk-head .hint { font-size: 13.5px; color: var(--sub); flex-basis: 100%; }
+  .lk-item { display: flex; align-items: center; gap: 12px; padding: 12px 2px; border-bottom: 1px solid var(--line); }
+  .lk-item:last-child { border-bottom: none; }
+  .lk-item > div { flex: 1; min-width: 0; }
+  .lk-item b { display: block; font-size: 17px; font-weight: 800; color: var(--deep); }
+  .lk-item small { display: block; font-size: 14px; color: var(--sub); line-height: 1.45; margin-top: 2px; }
+  .lk-item .btn { flex: none; }
+  /* 詳細・モーダル */
+  .ovl { position: fixed; inset: 0; background: rgba(20, 35, 30, 0.45); display: none; align-items: flex-end; justify-content: center; z-index: 50; }
+  .ovl.on { display: flex; }
+  .sheet { background: #fff; border-radius: 22px 22px 0 0; width: 100%; max-width: 640px; max-height: 88vh; overflow-y: auto; padding: 22px 20px 34px; }
+  @media (min-width: 700px) { .ovl { align-items: center; } .sheet { border-radius: 22px; } }
+  .sheet h2 { font-size: 20px; display: flex; align-items: center; gap: 10px; }
+  .sheet .close { margin-left: auto; font-size: 15px; color: var(--sub); background: none; border: none; cursor: pointer; padding: 6px; font-family: inherit; }
+  .kv { display: flex; gap: 14px; flex-wrap: wrap; margin: 10px 0 4px; font-size: 15px; color: var(--sub); }
+  .kv b { color: var(--ink); }
+  .sec { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 14px; }
+  .sec .t { font-size: 14px; font-weight: 700; color: var(--sub); margin-bottom: 8px; }
+  .coursebtns .btn { min-width: 86px; }
+  .coursebtns .btn.sel { background: var(--deep); color: #fff; border: none; box-shadow: 0 3px 0 #06382E; }
+  #qrbox { text-align: center; padding: 10px 0 4px; }
+  #qrbox img { width: 260px; height: 260px; image-rendering: pixelated; }
+  .note { font-size: 13.5px; color: var(--sub); background: var(--bg); border-radius: 10px; padding: 10px 12px; margin-top: 10px; line-height: 1.6; }
+  .hidden { display: none !important; }
+  /* タブ */
+  .tabs { display: flex; gap: 8px; margin-top: 14px; }
+  .tabs .tab { flex: 1; text-align: center; padding: 10px 6px; border-radius: 12px; font-size: 15.5px; font-weight: 700;
+               background: #fff; border: 1.5px solid var(--line); color: var(--sub); cursor: pointer; }
+  .tabs .tab.on { background: var(--deep); color: #fff; border-color: var(--deep); }
+  @media (max-width: 480px) { .tabs { gap: 4px; } .tabs .tab { font-size: 12.5px; padding: 10px 2px; white-space: nowrap; } }
+  .formgrid.sa-grid { grid-template-columns: repeat(2, 1fr); } @media (min-width: 700px) { .formgrid.sa-grid { grid-template-columns: repeat(4, 1fr); } }
+
+  /* 店舗メニュー v1.0（2026-12-15） */
+  .tabs .tab.ext { text-decoration: none; display: block; } .tabs .tab .ext-i { font-size: 12px; margin-left: 4px; opacity: .7; }
+  .td-count { font-size: 14px; color: var(--sub); margin-left: 10px; }
+  .trow { display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-top: 1px solid var(--line); cursor: pointer; }
+  .trow:first-child { border-top: none; } .trow .tm { font-weight: 700; font-size: 17px; min-width: 112px; font-variant-numeric: tabular-nums; }
+  .trow .kd { font-size: 12.5px; font-weight: 700; border-radius: 6px; padding: 3px 8px; white-space: nowrap; }
+  .trow .kd.k { background: var(--pale); color: var(--deep); } .trow .kd.s { background: var(--blue-pale); color: var(--blue); }
+  .trow .wh { font-weight: 700; } .trow .sb { color: var(--sub); font-size: 14px; } .trow .go { margin-left: auto; color: var(--sub); font-size: 18px; }
+  .scene { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 12px; }
+  @media (max-width: 900px) { .scene { grid-template-columns: repeat(2, 1fr); } }
+  .scn { background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 16px 12px 14px; text-align: left; cursor: pointer; font: inherit; color: inherit; text-decoration: none; display: flex; flex-direction: column; gap: 4px; min-height: 118px; }
+  .scn:active { transform: translateY(1px); } .scn svg { width: 30px; height: 30px; fill: none; stroke: var(--deep); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 6px; }
+  .scn b { font-size: 16.5px; } .scn span { font-size: 13px; color: var(--sub); line-height: 1.4; }
+  #pane-kyoshitsu .srow .addrow { display: none; } #pane-kyoshitsu .srow.adding .addrow { display: flex; }
+  .head.hg { display: grid; grid-template-columns: 64px 1fr auto auto; align-items: center; column-gap: 14px; } .head.hg.yt { grid-template-columns: 128px 56px 1fr auto auto auto; }
+  .head.hg .c-tm { font-size: 18px; font-variant-numeric: tabular-nums; } .head.hg .c-dt { font-size: 15.5px; font-weight: 700; color: var(--ink); } .head.hg .tt { font-size: 17px; }
+  .head.hg .c-cap { margin-left: 0; font-size: 14px; color: var(--sub); white-space: nowrap; } .head.hg .c-cap b { font-size: 16px; color: var(--ink); }
+  .hbtn { padding: 6px 12px !important; font-size: 13.5px !important; border-radius: 8px !important; }
+  .rrow.rg > .c-nm { flex: 0 0 11em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rrow.rg > .c-no { flex: 0 0 5em; color: var(--sub); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  #pane-sodan .rrow .sd-time { flex: 0 0 122px; font-variant-numeric: tabular-nums; } #pane-sodan .rrow .sd-svc { flex: 0 0 13em; color: var(--deep); font-weight: 700; } #pane-sodan .rrow .sd-who { flex: 0 0 12em; }
+  .sa-grid input, .sa-grid select, .seg { height: 48px; box-sizing: border-box; width: 100%; font-size: 16px; }
+  .sa-grid input[type="date"] { font-family: inherit; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); -webkit-appearance: none; appearance: none; }
+  .sa-grid input[type="text"] { padding: 0 14px; } .sa-grid select { padding: 0 12px; } .sa-grid label { display: block; white-space: nowrap; }
+  .seg { display: flex; border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; } .seg button { flex: 1; border: none; background: #fff; font: inherit; font-weight: 700; color: var(--sub); cursor: pointer; } .seg button.on { background: var(--deep); color: #fff; }
+  @media (max-width: 600px) { .head.hg, .head.hg.yt { grid-template-columns: auto 1fr auto; row-gap: 6px; } .head.hg .tt { grid-column: 1 / -1; order: 5; } .rrow.rg > .c-nm { flex-basis: 7em; } #pane-sodan .rrow .sd-svc, #pane-sodan .rrow .sd-who { flex-basis: auto; } }
+  #pane-sodan .rrow { display: grid !important; grid-template-columns: 122px minmax(0, 1fr) minmax(0, 1fr) auto; grid-template-areas: "tm svc who st" ". meta meta st"; column-gap: 14px; row-gap: 2px; align-items: center; padding: 10px 0; }
+  #pane-sodan .rrow .sd-time { grid-area: tm; } #pane-sodan .rrow .sd-svc { grid-area: svc; } #pane-sodan .rrow .sd-who { grid-area: who; } #pane-sodan .rrow .sd-who span { margin-left: 8px; } #pane-sodan .rrow .st { grid-area: st; margin-left: 0; }
+  #pane-sodan .rrow .sd-meta { grid-area: meta; display: flex; gap: 8px; align-items: center; }
+  @media (max-width: 600px) { #pane-sodan .rrow { grid-template-columns: 1fr auto; grid-template-areas: "tm st" "svc st" "who who" "meta meta"; } }
+  .trow { display: grid; grid-template-columns: 126px 96px minmax(0, 1.15fr) minmax(0, 1fr) 14px; column-gap: 12px; align-items: center; }
+  .trow .tm { min-width: 0; } .trow .kd { justify-self: start; } .trow .wh, .trow .sb { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .trow .go { margin-left: 0; justify-self: end; }
+  #pane-sodan .rrow { grid-template-columns: 126px minmax(0, 1.15fr) minmax(0, 1fr) 104px; } #pane-sodan .rrow .st { justify-self: end; }
+  .head.hg { grid-template-columns: 64px minmax(0, 1fr) 150px 64px; } .head.hg.yt { grid-template-columns: 126px 56px minmax(0, 1fr) 190px 64px 64px; }
+  .head.hg .c-cap { text-align: right; } .head.hg .hbtn { justify-self: end; }
+  @media (max-width: 600px) {
+    .trow { grid-template-columns: auto 1fr 14px; grid-template-areas: "tm kd go" "wh wh wh" "sb sb sb"; row-gap: 3px; } .trow .tm { grid-area: tm; } .trow .kd { grid-area: kd; } .trow .go { grid-area: go; } .trow .wh { grid-area: wh; white-space: normal; } .trow .sb { grid-area: sb; white-space: normal; }
+    .head.hg { grid-template-columns: auto 1fr auto; } .head.hg.yt { grid-template-columns: auto auto 1fr; } .head.hg .c-cap { text-align: left; }
+    #pane-sodan .rrow { grid-template-columns: 1fr auto; }
+  }
+  .lh { font-size: 12.5px !important; font-weight: 700; color: var(--sub); cursor: default !important; }
+  .lh b, .lh span { font-size: 12.5px !important; font-weight: 700 !important; color: var(--sub) !important; }
+  .trow { height: 60px; padding: 0 4px; } .trow.lh { height: 32px; border-top: none; border-bottom: 1.5px solid var(--line); } .trow.lh + .trow { border-top: none; }
+  #pane-sodan .rrow { grid-template-columns: 126px minmax(0, 1.2fr) minmax(0, 1fr) 96px 96px 110px; grid-template-areas: "tm svc who src no st"; height: 60px; padding: 0; }
+  #pane-sodan .rrow .sd-meta { display: contents; } #pane-sodan .rrow .sd-meta > :nth-child(1) { grid-area: src; justify-self: start; } #pane-sodan .rrow .sd-no { grid-area: no; color: var(--sub); font-size: 14px; font-variant-numeric: tabular-nums; }
+  #pane-sodan .rrow .sd-meta > :nth-child(3) { grid-area: st; justify-self: end; }
+  #pane-sodan .rrow.lh.sdh { height: 32px; padding: 0 15px; border-top: none; margin-top: 6px; }
+  .head.hg { min-height: 56px; } .head.hg.lh.kyh { min-height: 32px; padding: 0 15px; margin-top: 6px; }
+  .rrow.rg { min-height: 60px; padding: 0; } .rrow.rg.lh { min-height: 30px; border-top: 1px dashed var(--line); } .rrow.rg.lh .st { margin-left: auto; padding-right: 6px; }
+  .mrow { display: grid; grid-template-columns: 84px minmax(0, 1fr) 84px 96px 96px 96px; column-gap: 12px; align-items: center; min-height: 60px; padding: 0 6px; }
+  .mrow .no { width: auto; } .mrow .nm { min-width: 0; } .mrow .mn { text-align: right; font-size: 15px; font-variant-numeric: tabular-nums; } .mrow.lh { min-height: 32px; border-bottom: 1.5px solid var(--line); } .mrow.lh:active { background: none; }
+  @media (max-width: 600px) {
+    .trow { height: auto; min-height: 60px; padding: 8px 4px; } .trow.lh { display: none; }
+    #pane-sodan .rrow { height: auto; min-height: 60px; padding: 8px 0; grid-template-columns: 1fr auto auto; grid-template-areas: "tm src st" "svc svc st" "who who no"; } #pane-sodan .rrow.lh.sdh, .head.hg.lh.kyh, .rrow.rg.lh { display: none !important; }
+    .mrow { grid-template-columns: 70px minmax(0, 1fr) auto auto; } .mrow .mx { display: none; }
+  }
+  .srow .head.hg { display: grid; grid-template-columns: 64px minmax(0, 1fr) 150px 64px; align-items: center; column-gap: 14px; }
+  .srow .head.hg.yt { grid-template-columns: 126px 56px minmax(0, 1fr) 190px 64px 64px; }
+  .srow .head.hg .chip.left { grid-column: 2; justify-self: end; }
+  .rrow.rg > .c-nm { flex: 0 0 178px; } .rrow.rg > .c-no { flex: 0 0 130px; white-space: nowrap; }
+  @media (max-width: 600px) { .rrow.rg > .c-nm { flex-basis: 7em; } .srow .head.hg { grid-template-columns: auto 1fr auto; row-gap: 6px; } .srow .head.hg.yt { grid-template-columns: auto auto 1fr; } .srow .head.hg .tt { grid-column: 1 / -1; order: 5; } .rrow.rg > .c-no { flex-basis: auto; } }
+  #pane-kaiin #daicho-link, #pane-kaiin #tenpo-link { display: none !important; }
+  .tb { margin-top: 8px; } .tb .tr { display: grid; grid-template-columns: 126px minmax(0, 1.2fr) minmax(0, 1fr) 96px 96px 172px; column-gap: 12px; align-items: center; height: 56px; padding: 0 8px; border-top: 1px solid var(--line); font-size: 15.5px; }
+  .tb .tr.th { height: 32px; border-top: none; border-bottom: 1.5px solid var(--line); font-size: 12.5px; font-weight: 700; color: var(--sub); } .tb .tr.th + .tr { border-top: none; }
+  .tb .tr.band { display: flex; gap: 10px; height: 36px; background: var(--bg); border-top: none; border-radius: 8px; margin-top: 8px; font-size: 14.5px; } .tb .tr.band + .tr { border-top: none; }
+  .tb .bd-today { font-size: 12px; font-weight: 700; color: var(--deep); background: var(--pale); border-radius: 6px; padding: 2px 8px; } .tb .bd-n { margin-left: auto; color: var(--sub); font-size: 13.5px; }
+  .tb .tm { font-weight: 700; font-variant-numeric: tabular-nums; } .tb .sv, .tb .wh { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tb .wh small { color: var(--sub); font-size: 13px; margin-left: 8px; }
+  .tb .sr, .tb .no { color: var(--sub); font-size: 14px; font-variant-numeric: tabular-nums; } .tb .op { justify-self: end; color: var(--sub); font-size: 14px; }
+  .tb .tr.off span { color: #8A8F94; } .tb .tr.off .tm { text-decoration: line-through; }
+  .lnk { height: 36px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; font: inherit; font-size: 14px; font-weight: 700; color: var(--deep); cursor: pointer; white-space: nowrap; } .lnk.ask { background: #8A6D1F; border-color: #8A6D1F; color: #fff; }
+  @media (max-width: 600px) { .tb .tr { grid-template-columns: 1fr auto; grid-template-areas: "tm op" "sv op" "wh no"; height: auto; padding: 8px 4px; row-gap: 2px; } .tb .tr.th { display: none; } .tb .tm { grid-area: tm; } .tb .sv { grid-area: sv; } .tb .wh { grid-area: wh; } .tb .no { grid-area: no; } .tb .op { grid-area: op; } .tb .sr { display: none; } .tb .tr.band { height: 34px; padding: 0 8px; } }
+  .sec.fold > .t { cursor: pointer; display: flex; align-items: center; } .sec.fold > .t::after { content: '開く ▾'; margin-left: auto; font-weight: 400; font-size: 13px; color: var(--sub); }
+  .sec.fold.open > .t::after { content: '閉じる ▴'; } .sec.fold:not(.open) > :not(.t) { display: none !important; }
+  .trow .kd.s { color: #0A4FA0; }
+  @media (max-width: 600px) {
+    .tabs { overflow-x: auto; padding-bottom: 2px; } .tabs .tab { flex: 0 0 auto; padding: 10px 12px; font-size: 14px; }
+    .trow { flex-wrap: wrap; row-gap: 4px; } .trow .tm { min-width: 0; } .trow .go { order: 2; } .trow .wh { order: 3; flex-basis: 100%; } .trow .sb { order: 4; flex-basis: 100%; }
+    h1 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; } .demo-bar { margin: 0; white-space: nowrap; font-size: 12px; padding: 4px 10px; }
+  }
+  .demo-bar { background: #1F2A37; color: #fff; font-size: 13.5px; padding: 6px 14px; border-radius: 10px; display: inline-block; margin-left: 10px; vertical-align: middle; }
+  details.fold-card > summary { cursor: pointer; font-weight: 700; font-size: 17px; list-style: none; } details.fold-card > summary::after { content: ' ▾'; color: var(--sub); font-weight: 400; }
+  .rrow.sd-off b, .rrow.sd-off span { color: #6B6B6B !important; } .rrow.sd-off .sd-time { text-decoration: line-through; }
+  /* コマカード */
+  .srow { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-top: 10px; background: #fff; }
+  .srow .head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .srow .head b { font-size: 17px; }
+  .srow .head .tt { color: var(--deep); font-weight: 700; }
+  .srow .head .cap { margin-left: auto; font-size: 13.5px; color: var(--sub); }
+  .rrow { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px dashed var(--line); font-size: 15.5px; }
+  .rrow .st { margin-left: auto; display: flex; gap: 6px; }
+  .rrow .st .btn { padding: 6px 10px; font-size: 13px; border-radius: 8px; }
+  .rrow .st .btn.on { background: var(--deep); color: #fff; border: none; box-shadow: 0 2px 0 #06382E; }
+  .rrow .st .btn.on.ab { background: #8A6D1F; box-shadow: 0 2px 0 #6B540F; }
+  .addrow { display: flex; gap: 8px; align-items: center; padding-top: 10px; border-top: 1px dashed var(--line); margin-top: 4px; }
+  /* 自習の様子 */
+  .jhd { font-size: 15px; font-weight: 700; margin-bottom: 4px; color: var(--ink, #222); }
+  .jrow { display: flex; align-items: center; gap: 10px; font-size: 15px; padding: 3px 0; }
+  .jrow > b { width: 150px; white-space: nowrap; }
+  .jbar { position: relative; flex: 1; height: 12px; border-radius: 999px; background: #EFEBE0; overflow: hidden; max-width: 260px; }
+  .jbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; } .jbar i.n { background: #0B5345; } .jbar i.f { background: #BFDCD6; z-index: 1; }
+  .jv { width: 130px; } .jv.none { color: var(--sub); } .jv em.dn { font-style: normal; font-size: 12px; background: #F3EAD8; color: #8A6D1F; border-radius: 999px; padding: 1px 6px; margin-left: 6px; }
+  .jd { font-size: 13px; color: var(--sub); }
+  .jsum { font-size: 14px; margin-top: 8px; }
+  .jtips { background: #F5FAF8; border: 1px solid #D7E8E3; border-radius: 10px; padding: 8px 12px; margin-top: 8px; font-size: 14.5px; line-height: 1.7; }
+  .jpick { margin-top: 10px; font-size: 14.5px; }
+  .addrow input { max-width: 110px; font-size: 15px; padding: 8px 10px; }
+  .addrow.wk { flex-wrap: wrap; }
+  .addrow.wk .kind .btn { padding: 6px 12px; font-size: 13.5px; }
+  .addrow.wk .kind .btn.sel { background: var(--deep); color: #fff; border: none; }
+  .chip.wk { background: #F3EAD8; color: #8A6D1F; }
+  .slotq { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .formgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+  .formgrid label { margin: 0 0 2px; }
+  select { width: 100%; font-size: 16px; font-family: inherit; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; }
+  #stp-names .btn.sel { background: var(--brand); color: #fff; }
+  .chip.bd { background: #FBE3EA; color: #8A3A48; }
+  .bd-row { display: flex; align-items: center; gap: 12px; padding: 9px 4px; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 15px; }
+  .bd-row b { width: 54px; font-size: 17px; color: #8A3A48; } .bd-row span { flex: 1; } .bd-row em { font-style: normal; font-size: 13.5px; color: var(--sub); }
+  #ovl-stq { background: #FFFDF8; align-items: center; justify-content: center; flex-direction: column; gap: 14px; text-align: center; padding: 20px; }
+  #ovl-stq.on { display: flex; }
+  #ovl-stq .t1 { font-size: 26px; font-weight: 800; color: #C8412F; } #ovl-stq .t2 { font-size: 18px; color: #333; }
+  #ovl-stq .t3 { font-size: 15px; color: var(--sub); }
+  .bdsel { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; } .bdsel select { width: 84px; }
+
+/* v0.5 */
+.rrow.rg .btn,.rrow.rg .chip{white-space:nowrap;flex:none}
+.rrow.rg > .st{display:flex;gap:6px;flex:none;margin-left:auto}
+@media (max-width:600px){.rrow.rg{flex-wrap:wrap;row-gap:6px}.rrow.rg.lh{flex-wrap:nowrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ここスマ <span class="badge">店舗メニュー</span></h1>
+  <div class="sub"></div>
+
+  <!-- パスコード -->
+  <div class="card" id="gate">
+    <label>お店のパスコード</label>
+    <input type="password" id="gate-pass" maxlength="64" placeholder="パスコード" autocomplete="off">
+    <div class="row right" style="margin-top:12px;">
+      <button class="btn" onclick="gateIn()">開く</button>
+    </div>
+    <div class="msg" id="gate-msg"></div>
+  </div>
+
+  <!-- 本体 -->
+  <div id="main" class="hidden">
+    <div class="tabs">
+      <div class="tab on" id="tab-today" onclick="switchTab('today')">本日の予定</div>
+      <div class="tab" id="tab-sodan" onclick="switchTab('sodan')">スマホ相談</div>
+      <div class="tab" id="tab-kyoshitsu" onclick="switchTab('kyoshitsu')">教室</div>
+      <div class="tab" id="tab-kaiin" onclick="switchTab('kaiin')">会員管理</div>
+      <a class="tab ext" id="tab-outai" href="#" target="_blank" rel="noopener">受付・会計<span class="ext-i">↗</span></a>
+      <a class="tab ext" id="tab-hikaku" href="https://script.google.com/a/macros/cocosuma.jp/s/AKfycbyhUSSCFKgWwHBmdrY317oAhU6_a9Aj1Z40ggAVLge8JGIiT9glG5LWBd5dBTVQ025ykg/exec" target="_blank" rel="noopener">料金・機種比較<span class="ext-i">↗</span></a>
+      <div class="tab" id="tab-settings" onclick="switchTab('settings')">道具・設定</div>
+    </div>
+    <div id="pane-today">
+      <div class="card">
+        <div class="row"><b style="font-size:18px;" id="td-date"></b><span class="td-count" id="td-count"></span><button class="btn small" style="margin-left:auto;" onclick="loadToday()">更新</button></div>
+        <div id="td-list"></div>
+        <div class="msg" id="td-msg"></div>
+      </div>
+      <div class="scene">
+        <button class="scn" onclick="sceneTel()"><svg viewBox="0 0 24 24"><path d="M6.6 3h3l1.5 4.5-2 1.6a12 12 0 0 0 5.8 5.8l1.6-2L21 14.4v3A2.6 2.6 0 0 1 18.4 20 15.4 15.4 0 0 1 3 5.6 2.6 2.6 0 0 1 5.6 3z"/></svg><b>予約の登録</b><span>電話・店頭の分</span></button>
+        <a class="scn" id="scn-outai" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><b>受付・会計</b><span>応対の記録・お会計</span></a>
+        <button class="scn" onclick="switchTab('kyoshitsu')"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 15l2.3 2.2L15.5 13"/></svg><b>教室の出席</b><span>本日の教室の名簿</span></button>
+        <button class="scn" onclick="switchTab('kaiin');openRegister()"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16a3.4 3.4 0 0 1 6.4 0M15 10h3.5M15 13.5h3.5"/></svg><b>入会の登録</b><span>会員番号とQRを発行</span></button>
+        <a class="scn" href="https://kokosuma-internal.mk0907.workers.dev/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 8V3.5h10V8M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="7" y="13.5" width="10" height="7" rx="1"/></svg><b>印刷</b><span>掲示物・案内カード</span></a>
+      </div>
+    </div>
+    <div id="pane-settings" class="hidden"></div>
+    <div id="pane-kaiin" class="hidden">
+    <div class="toolbar">
+      <input type="text" id="q" placeholder="会員番号・呼び名で絞り込み" oninput="renderList()">
+      <button class="btn small" onclick="loadList()">更新</button>
+      <button class="btn small ghost" onclick="openRegister()">＋新規登録</button>
+      <a class="btn small ghost" id="daicho-link" href="#" target="_blank" rel="noopener">顧客リスト</a>
+      <a class="btn small ghost" id="tenpo-link" href="#" target="_blank" rel="noopener">来店・自習の控え</a>
+      <a class="btn small ghost" id="uketsuke-link" href="https://script.google.com/a/macros/cocosuma.jp/s/AKfycbwJdP6fZbUAtamQUjhKTSkWVkEUo6OGB34jk53EhoSMg2OyJ0KcwC86JiDl_W5sarALIg/exec" target="_blank" rel="noopener">受付・記録</a>
+    </div>
+    <div class="card hidden" id="bd-card" style="padding: 10px 14px;">
+      <b style="font-size:16px;">近いお誕生日（2週間以内）</b><span style="font-size:13px;color:var(--sub);margin-left:8px;">お祝いの声かけに</span>
+      <div id="bd-list"></div>
+    </div>
+    <div class="card" style="padding: 6px 14px;">
+      <div id="list"></div>
+      <div class="count" id="count"></div>
+    </div>
+    <div class="note"><b>在籍</b>＝利用中／<b>休会</b>＝休止中（記録は残る）／<b>退会</b>＝退会した方（退会日を記録）</div>
+    </div>
+
+    <!-- 本日の教室（講師画面） -->
+    <div id="pane-kyoshitsu" class="hidden">
+      <div class="card">
+        <b style="font-size:18px;">スタンプのQR（教室で）</b><span style="font-size:14px;color:var(--sub);margin-left:8px;">会員証ページの「スタンプを押す」で読み取ると、スタンプが1つ押されます（来店1日につき1つ）</span>
+        <div class="row" style="margin-top:10px;"><span style="font-size:14px;color:var(--sub);">担当</span><span class="row" id="stp-names"></span><input type="text" id="stp-by" maxlength="8" placeholder="名前" style="max-width:150px;"></div>
+        <div class="row right" style="margin-top:10px;"><button class="btn" onclick="stampQrShow()">スタンプのQRを表示する</button></div>
+        <div class="msg" id="stp-msg"></div>
+      </div>
+      <div class="card">
+        <div class="row"><b style="font-size:18px;" id="ky-date"></b><button class="btn small" style="margin-left:auto;" onclick="loadKyoshitsu()">更新</button></div>
+        <div id="ky-list"></div>
+        <div class="msg" id="ky-msg"></div>
+      </div>
+      <div class="note">出席・欠席の確定は<b>当日中のみ</b>（翌日以降は変更不可）。予約なし・電話の会員は「会員番号で追加」、<b>体験・単発の方</b>は「体験・単発を追加」（会員の予約が優先・残席があるときのみ）。連絡のない欠席も1回分として数えます</div>
+    </div>
+
+    <!-- 相談の予約（スマホ相談。2026-12-14） -->
+    <div id="pane-sodan" class="hidden">
+      <div class="card">
+        <div class="row"><b style="font-size:18px;">スマホ相談の予約</b><span style="font-size:14px;color:var(--sub);margin-left:8px;" id="sd-range"></span><button class="btn small ghost" style="margin-left:auto;" onclick="sceneTel()">予約を登録</button><button class="btn small" style="margin-left:8px;" onclick="loadSodan()">更新</button></div>
+        <div id="sd-list"></div>
+        <div class="msg" id="sd-msg"></div>
+      </div>
+      <div class="card">
+        <b style="font-size:17px;">電話・店頭の予約登録</b>
+        <div class="formgrid sa-grid" style="margin-top:10px;">
+          <div><label>日付</label><input type="date" id="sa-date" onchange="sdTimes()"></div>
+          <div><label>開始時刻</label><select id="sa-time"></select></div>
+          <div style="grid-column: span 2;"><label>ご用件</label><select id="sa-svc"></select></div>
+          <div><label>お客様</label><div class="seg" id="sa-seg"><button type="button" class="on" onclick="sdWho('m')">会員</button><button type="button" onclick="sdWho('g')">一般</button></div></div>
+          <div id="sa-who-m"><label>会員の呼び名</label><select id="sa-mem"><option value="">選択してください</option></select></div><div id="sa-who-g" class="hidden"><label>呼び名（10文字まで）</label><input type="text" id="sa-label" maxlength="10" placeholder="例：ヤマダ" autocomplete="off"></div>
+          <div style="grid-column: span 2; display:flex; justify-content:flex-end; align-items:flex-end;"><button class="btn" onclick="sdAdd()">この内容で予約を登録</button></div>
+        </div>
+        <div class="msg" id="sa-msg"></div>
+      </div>
+      <div class="note">一般のお客様のお名前と電話番号は、<b>顧客リストの<span style="white-space:nowrap;">「予約の連絡先」</span></b>で予約番号から確認できます <a id="sd-daicho" href="#" target="_blank" rel="noopener" style="color:var(--deep);font-weight:700;white-space:nowrap;display:inline-block;">顧客リストを開く</a></div>
+    </div>
+
+    <!-- 開催予定 -->
+    <div id="pane-yotei" class="hidden">
+      <div class="card">
+        <div class="row"><b style="font-size:18px;">これからの開催予定（60日先まで）</b><button class="btn small" style="margin-left:auto;" onclick="loadYotei()">更新</button></div>
+        <div id="yt-list"></div>
+      </div>
+      <div class="card">
+        <b style="font-size:17px;">開催予定の登録・変更</b>
+        <div class="slotq"><span style="font-size:14px; color:var(--sub); align-self:center;">時間帯:</span><button class="btn small ghost" onclick="quickSlot('朝', '10:00')">朝 10:00</button><button class="btn small ghost" onclick="quickSlot('昼', '13:00')">昼 13:00</button><span style="font-size:13px; color:var(--sub); align-self:center;">（お客様に表示する時刻。講座は60分、後ろ20分は質問の時間）</span></div>
+        <div class="formgrid" style="margin-top:10px;">
+          <div><label>日付</label><input type="date" id="yt-date"></div>
+          <div><label>時間帯の名前</label><input type="text" id="yt-slot" placeholder="朝" maxlength="8"></div>
+          <div><label>開始時刻</label><input type="time" id="yt-start" value="10:00"></div>
+          <div><label>講座</label><select id="yt-course"></select></div>
+          <div><label>定員</label><input type="number" id="yt-cap" value="8" min="1" max="20"></div>
+          <div><label>状態</label><select id="yt-status"><option value="open">開講</option><option value="cancelled">中止</option></select></div>
+        </div>
+        <div class="row right" style="margin-top:12px;"><button class="btn" onclick="saveSession()">この内容で保存</button></div>
+        <div class="msg" id="yt-msg"></div>
+      </div>
+      <div class="card">
+        <b style="font-size:17px;">講座の登録</b>
+        <div class="formgrid" style="margin-top:10px;">
+          <div><label>講座ID（例：101。一度使った番号は再利用しない）</label><input type="number" id="co-id" placeholder="101"></div>
+          <div style="grid-column: span 2;"><label>講座名</label><input type="text" id="co-title" placeholder="文字入力の基本" maxlength="30"></div>
+        </div>
+        <div class="row right" style="margin-top:12px;"><button class="btn ghost" onclick="saveCourse()">講座を登録</button></div>
+        <div class="msg" id="co-msg"></div>
+        <div id="co-list" style="font-size:14px; color:var(--sub); margin-top:8px;"></div>
+        <b style="font-size:17px; display:block; margin-top:18px;">画面に表示する短い名前</b>
+        <div class="formgrid" style="margin-top:10px;">
+          <div style="grid-column: span 2;"><label>講座</label><select id="cs-id" onchange="fillShort()"></select></div>
+          <div><label>短い名前（全角8文字まで）</label><input type="text" id="cs-short" maxlength="12" placeholder="例: 文字入力" autocomplete="off"></div>
+        </div>
+        <div class="row right" style="margin-top:12px;"><button class="btn small ghost" onclick="saveShort(true)">削除</button><button class="btn ghost" onclick="saveShort()">短い名前を保存</button></div>
+        <div class="msg" id="cs-msg"></div>
+      </div>
+    </div>
+
+    <!-- リンク（全画面の入り口・チェック用） -->
+    <div id="pane-link" class="hidden">
+      <div class="card lk">
+        <div class="lk-head"><span class="chip today">お客様</span><b>お客様が見る画面</b><span class="hint">動作の確認用。お客様はQRやホーム画面のアイコンから開く</span></div>
+        <div class="lk-item"><div><b>会員証ページ</b><small>会員の入口。予約・練習もここから</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/p.html" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>ここスマ 会員メニュー（店内タブレット）</b><small>店内タブレット用。スマホの練習と脳トレ（文字入力の練習を含む）</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/atama.html" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>思い出ムービー・受付</b><small>お客様が写真を送る画面。試作（課金なし）</small></div><a class="btn small ghost" href="https://omoide-movie.mk0907.workers.dev" target="_blank" rel="noopener">開く</a></div>
+      </div>
+      <div class="card lk">
+        <div class="lk-head"><span class="chip c">接客</span><b>接客で使う道具</b><span class="hint">スタッフがお客様の前で開くもの</span></div>
+        <div class="lk-item"><div><b>受付・会計</b><small>受付・予約・応対中・お客様の記録・お客様控えの印刷。@cocosuma.jp でログイン</small></div><a class="btn small ghost" href="https://script.google.com/a/macros/cocosuma.jp/s/AKfycbwJdP6fZbUAtamQUjhKTSkWVkEUo6OGB34jk53EhoSMg2OyJ0KcwC86JiDl_W5sarALIg/exec" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>サービスのご案内（タブレット）</b><small>メニューと料金。申し込み前にお客様と一緒に見る</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/annai-x11.html" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>料金シミュレーション</b><small>プラン・買い方・総費用を並べる。1枚に印刷してお渡しできる</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/ryokin-sim-x7.html" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>料金・機種比較表</b><small>料金プランと機種の価格をお客様と一緒に比べる。店のアカウントでログインしたブラウザで開く</small></div><a class="btn small ghost" href="https://script.google.com/a/macros/cocosuma.jp/s/AKfycbyhUSSCFKgWwHBmdrY317oAhU6_a9Aj1Z40ggAVLge8JGIiT9glG5LWBd5dBTVQ025ykg/exec" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>みんなで脳活（教室の大画面）</b><small>クラブの最初の10分にテレビに映して使う。今週の話題・ご当地クイズ・スタンプのQRも</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/kyoshitsu-x12.html" target="_blank" rel="noopener">開く</a></div>
+<div class="lk-item"><div><b>大人の脳活クラブの進行（講師の画面）</b><small>今週の力を選んでクラブを開始・各タブレットの進み具合の確認・終了</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/club-x15.html" target="_blank" rel="noopener">開く</a></div>
+<div class="lk-item"><div><b>教室の予定（だれでも見られるページ）</b><small>今月と来月の時刻・講座名・空きあり／満席。お客様への案内に</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/calendar.html" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>プロモーションツール</b><small>店で印刷する掲示物・案内カード・配布物。内部サイトの「印刷するもの」から開く</small></div><a class="btn small ghost" href="https://kokosuma-internal.mk0907.workers.dev/" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>教材ボード</b><small>出張教室の単元・カリキュラム・テキストの状態。編集はclaude.aiで</small></div><a class="btn small ghost" href="https://claude.ai/code/artifact/c1c6a17a-3773-4063-9e9d-aa8001c6a9a7" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>営業リスト</b><small>出張教室の営業先5市。記録は端末の中に保存（区切りごとに書き出す）</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/eigyo-x6.html" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>思い出ムービー・検品</b><small>預かった写真と動画の確認。試作</small></div><a class="btn small ghost" href="https://omoide-movie.mk0907.workers.dev/admin.html" target="_blank" rel="noopener">開く</a></div>
+      </div>
+      <div class="card lk">
+        <div class="lk-head"><span class="chip paused">記録</span><b>店の記録</b><span class="hint">普段は「受付・会計」から入力する。直接開くのは訂正と点検のとき</span></div>
+        <div class="lk-item"><div><b>顧客リスト</b><small>本名・連絡先はここだけ（ほかの記録とは番号で対応）</small></div><a class="btn small ghost" href="https://docs.google.com/spreadsheets/d/1L25RGC8GvbW5ULgsDrWxgkpoAzOtg5IS6Zr1xpdbVpc/edit" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>記録ブック</b><small>回線・端末・サポートの記録。番号のみで本名なし</small></div><a class="btn small ghost" href="https://docs.google.com/spreadsheets/d/1wphJkAto5GR0aisWjKBahZP7jypnnJseXG3ITFaZG24/edit" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>来店・自習の控え</b><small>来店と自習の記録の写し（15分おきに自動）。直接は書き込まない</small></div><a class="btn small ghost" href="https://docs.google.com/spreadsheets/d/1xoi8ODDGZ4jOUmJMGU9kXWB0KjpHA6CVpOFkLeEQs68/edit" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>データ移行体制</b><small>帳票4点と作業リスト（Googleドライブ）</small></div><a class="btn small ghost" href="https://drive.google.com/drive/folders/1sMT2BdEtbJXZB_F0zaH3Lc3KkLakuFl8" target="_blank" rel="noopener">開く</a></div>
+      </div>
+      <div class="card lk">
+        <div class="lk-head"><span class="chip left">管理</span><b>管理（普段は開かない）</b></div>
+        <div class="lk-item"><div><b>内部サイト</b><small>店の内側のページの一覧。鍵つき・毎日自動更新</small></div><a class="btn small ghost" href="https://kokosuma-internal.mk0907.workers.dev/" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>LINE公式 管理画面</b><small>配信・応答・友だち。配信は未開始</small></div><a class="btn small ghost" href="https://manager.line.biz/" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>公式ホームページ</b><small>公開中（cocosuma.jp）。お知らせ・教室の予定・お問い合わせ</small></div><a class="btn small ghost" href="https://cocosuma.jp/?staff=1" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>Supabase</b><small>障害のときと、データベースを変更するときのみ。店のGoogleアカウントでログイン</small></div><a class="btn small ghost" href="https://supabase.com/dashboard/project/kravngifhbxywmpoydur" target="_blank" rel="noopener">開く</a></div>
+      </div>
+      <div class="note" style="margin-top:14px;"><!-- この一覧の正本は 00_全体管理「08_成果物とURLの地図」。新しい画面を作ったら08の注記とここの両方に足す -->この画面のURLは、公開ページに載せない</div>
+    </div>
+  </div>
+</div>
+
+<!-- 会員詳細 -->
+<div class="ovl" id="ovl-detail">
+  <div class="sheet">
+    <h2><span id="d-name"></span><span class="chip c" id="d-course"></span><button class="close" onclick="closeOvl('ovl-detail')">閉じる ✕</button></h2>
+    <div class="kv" id="d-kv"></div>
+    <div class="msg" id="d-msg"></div>
+
+    <div class="sec" id="d-jishu">
+      <div class="t">自習の様子（声かけの材料・ご本人には点数を見せない）</div>
+      <div id="j-body" style="font-size:15px;color:var(--sub);">読み込んでいます…</div>
+    </div>
+
+    <div class="sec">
+      <div class="t">コース変更</div>
+      <div class="row coursebtns" id="d-courses"></div>
+    </div>
+
+    <div class="sec">
+      <div class="t">本日の来店の記録（会員証をかざし忘れたとき。当日中のみ）</div>
+      <button class="btn ghost" id="d-checkin" onclick="doCheckin()">本日の来店を記録する</button>
+    </div>
+
+    <div class="sec">
+      <div class="t">スタンプカード（来店1日につき1つ・10個で1枚・東海道五十三次の旅）</div>
+      <div id="d-stamp" style="font-size:15px;margin-bottom:8px;"></div>
+      <button class="btn ghost" id="d-stampbtn" onclick="doStamp()">本日のスタンプを押す（読み取れないとき）</button>
+    </div>
+
+    <div class="sec">
+      <div class="t">お誕生日（月日のみ・お祝いの声かけ用）<span id="d-bnow" style="font-weight:400;margin-left:8px;"></span></div>
+      <div class="bdsel"><select id="d-bm"></select>月<select id="d-bd"></select>日
+        <button class="btn small" onclick="saveBirth()">保存</button><button class="btn small ghost" onclick="saveBirth(true)">消す</button></div>
+    </div>
+
+    <div class="sec">
+      <div class="t">会員証（QRと会員カード）</div>
+      <div class="row">
+        <button class="btn ghost" onclick="showQr()">QRを表示する</button>
+        <button class="btn ghost" id="d-card" onclick="printCard()">会員カードを印刷</button>
+      </div>
+      <div id="qrbox"></div>
+      <div id="d-reissue" hidden style="margin-top:14px;">
+        <div class="t">QRの再発行（会員カードを紛失したとき。今のQRと会員カードは使えなくなります）</div>
+        <button class="btn small warn" onclick="reissueQr()">QRを再発行する</button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="t">会員番号でログインするときの確認（電話番号の下4桁）<span id="d-tel4now" style="font-weight:400;margin-left:8px;"></span></div>
+      <div class="bdsel">
+        <input type="text" id="d-tel4" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="例: 1234" autocomplete="off" style="width:130px;">
+        <button class="btn small" onclick="saveTel4()">保存</button><button class="btn small ghost" onclick="saveTel4(true)">消す</button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="t">状態の変更</div>
+      <div class="row" id="d-status"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 教室スタンプのQR（大きく） -->
+<div class="ovl" id="ovl-stq" onclick="stampQrHide()">
+  <div class="t1">スタンプカード</div>
+  <div id="stq-img"></div>
+  <div class="t2">会員証ページの「スタンプを押す」で読み取ってください</div>
+  <div class="t2" id="stq-by"></div>
+  <div class="t3" id="stq-day"></div>
+  <button class="btn ghost" onclick="stampQrHide()">閉じる</button>
+</div>
+
+<!-- 新規登録 -->
+<div class="ovl" id="ovl-reg">
+  <div class="sheet">
+    <h2>新規登録<button class="close" onclick="closeOvl('ovl-reg')">閉じる ✕</button></h2>
+    <div class="note" style="margin:0 0 12px;">先に「受付・会計」でこの方を探してください（電話番号の下4桁）。すでに<b>会員番号が登録されていれば、新規登録はしません</b>（会員証の再表示は、一覧からその方を開いて「QRを表示する」）</div>
+    <label>会員番号（次の番号が自動で入力されています。普段は変更しません）</label>
+    <input type="number" id="r-id" min="1" max="9999" placeholder="例: 1">
+    <label>呼び名（カタカナなど・本名でなくてよい）</label>
+    <input type="text" id="r-name" maxlength="10" placeholder="ハナ" autocomplete="off">
+    <label>コース</label>
+    <div class="row coursebtns" id="r-courses"></div>
+    <div class="row right" style="margin-top:16px;">
+      <button class="btn" id="r-go" onclick="doRegister()">登録してQRを表示する</button>
+    </div>
+    <div class="msg" id="r-msg"></div>
+    <div id="r-qrbox"></div>
+    <div class="note">登録のあと：①この画面のQRをご本人のスマホで読み取り ②会員証ページの「ホーム画面に追加」を一緒に実施 ③<b>顧客リストのその方の行に、この会員番号</b>と本名・連絡先を記入（顧客リストの番号とこの番号は必ず同じにする）</div>
+  </div>
+</div>
+
+<script>
+/* qrcode-generator v1.4.4 (MIT) */
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+
+</script>
+<script>
+var SUPA_URL = 'https://kravngifhbxywmpoydur.supabase.co';
+var SUPA_KEY = 'sb_publishable_kxqrgfxUIyZk-pQmU8Jpbw_r9lmxb1E';
+var PORTAL_URL = 'https://my.cocosuma.jp/p.html';
+var DAICHO_URL = 'https://docs.google.com/spreadsheets/d/1L25RGC8GvbW5ULgsDrWxgkpoAzOtg5IS6Zr1xpdbVpc/edit'; // ここスマ顧客台帳(19u)
+var TENPO_URL = 'https://docs.google.com/spreadsheets/d/1xoi8ODDGZ4jOUmJMGU9kXWB0KjpHA6CVpOFkLeEQs68/edit'; // ここスマ店舗画面（ミラーの控え・19t)
+var COURSE_NAME = { c1: '月1回', c2: '月2回', c3: '月3回', c4: '月4回' }; // 2026-09-22: 40 v1.13の改定（月8回は廃止）
+
+function sbRpc(fn, args) {
+  return fetch(SUPA_URL + '/rest/v1/rpc/' + fn, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY },
+    body: JSON.stringify(args || {})
+  }).then(function (r) { return r.json(); }).then(function (r) {
+    /* 開いたあとにパスコードが変わったとき：覚えている値を消して入口へ戻す（同じ値を送り続けてロックがかからないように。2026-12-14） */
+    if (r && r.error === 'bad_pass' && args && args.p_pass !== undefined && !document.getElementById('main').classList.contains('hidden')) backToGate();
+    return r;
+  });
+}
+function backToGate() {
+  storeSet('kokosuma_staff_pass', '');
+  document.querySelectorAll('.ovl').forEach(function (o) { o.classList.remove('on'); });
+  document.getElementById('main').classList.add('hidden');
+  document.getElementById('gate').classList.remove('hidden');
+  document.getElementById('gate-pass').value = '';
+  document.getElementById('gate-msg').textContent = 'パスコードが変わっています。新しいパスコードを入力してください';
+}
+var memStore = {};
+function storeGet(k) { try { var v = localStorage.getItem(k); return v !== null ? v : (memStore[k] || null); } catch (e) { return memStore[k] || null; } }
+function storeSet(k, v) { memStore[k] = v; try { localStorage.setItem(k, v); } catch (e) {} }
+function pass() { return storeGet('kokosuma_staff_pass') || ''; }
+function pad4(n) { return ('0000' + n).slice(-4); }
+function errText(e) {
+  if (e === 'locked') return '間違いが続いたため、15分ほどおいてからもう一度お試しください';
+  if (e === 'bad_pass') return 'パスコードが違います';
+  if (e === 'not_found') return 'その番号の会員が見つかりません';
+  if (e === 'id_taken') return 'その番号は、たった今ほかの端末で使われました。一覧を更新したので、もう一度「登録してQRを表示する」を押してください（番号は自動で入れ直します）';
+  if (e === 'bad_course') return 'コースを選び直してください';
+  if (e === 'bad_tel4') return '数字4桁で入力してください';
+  if (e === 'too_long') return '短い名前は全角8文字までにしてください';
+  if (e === 'no_course') return 'その講座が見つかりません';
+  return '通信できませんでした。電波を確認して「更新」を押してください';
+}
+
+/* ---- 入口 ---- */
+function gateIn() {
+  var p = document.getElementById('gate-pass').value.trim();
+  if (!p) { document.getElementById('gate-msg').textContent = 'パスコードを入力してください'; return; }
+  document.getElementById('gate-msg').textContent = '確認しています…';
+  sbRpc('staff_list', { p_pass: p }).then(function (r) {
+    if (r && r.ok) {
+      storeSet('kokosuma_staff_pass', p);
+      enter(r);
+      var on = document.querySelector('.tabs .tab.on'); if (on) switchTab(on.id.replace('tab-', '')); /* 入り直したとき、開いていたタブを読み直す */
+    } else {
+      document.getElementById('gate-msg').textContent = errText(r && r.error);
+    }
+  }).catch(function () { document.getElementById('gate-msg').textContent = errText(); });
+}
+function enter(listResult) {
+  menuInit();
+  document.getElementById('gate').classList.add('hidden');
+  document.getElementById('main').classList.remove('hidden');
+  var dl = document.getElementById('daicho-link');
+  if (DAICHO_URL) dl.href = DAICHO_URL; else dl.classList.add('hidden');
+  var tl = document.getElementById('tenpo-link');
+  if (tl) { if (TENPO_URL) tl.href = TENPO_URL; else tl.classList.add('hidden'); }
+  if (listResult) { members = listResult.members; renderList(); }
+  else loadList();
+  switchTab('today');
+}
+
+/* ---- 一覧 ---- */
+var members = [];
+function loadList() {
+  document.getElementById('count').textContent = '読み込んでいます…';
+  sbRpc('staff_list', { p_pass: pass() }).then(function (r) {
+    if (r && r.ok) { members = r.members; renderList(); }
+    else if (r && (r.error === 'bad_pass' || r.error === 'locked')) {
+      storeSet('kokosuma_staff_pass', '');
+      document.getElementById('main').classList.add('hidden');
+      document.getElementById('gate').classList.remove('hidden');
+      document.getElementById('gate-msg').textContent = errText(r.error);
+    } else {
+      document.getElementById('count').textContent = errText();
+    }
+  }).catch(function () { document.getElementById('count').textContent = errText(); });
+}
+function renderList() {
+  var q = (document.getElementById('q').value || '').trim().toLowerCase();
+  var el = document.getElementById('list');
+  var shown = members.filter(function (m) {
+    if (!q) return true;
+    return String(m.id).indexOf(q) >= 0 || pad4(m.id).indexOf(q) >= 0 ||
+           (m.nickname || '').toLowerCase().indexOf(q) >= 0;
+  });
+  var html = '';
+  shown.forEach(function (m, i) {
+    var chips = '';
+    if (m.status === 'paused') chips += '<span class="chip paused">休会</span> ';
+    if (m.status === 'left') chips += '<span class="chip left">退会</span> ';
+    if (m.visited_today) chips += '<span class="chip today">本日来店</span>';
+    chips += bdChip(m);
+    html += '<div class="mrow" onclick="openDetail(' + m.id + ')">' +
+      '<span class="no">No.' + pad4(m.id) + '</span>' +
+      '<span class="nm">' + esc(m.nickname) + 'さん ' + chips + '</span>' +
+      '<span class="mc"><span class="chip c">' + (COURSE_NAME[m.course] || m.course) + '</span></span>' +
+      '<span class="mn">' + m.month_visits + '回</span><span class="mn mx">' + (Math.round(m.month_minutes / 6) / 10) + '時間</span><span class="mn mx">' + m.total_visits + '回</span></div>';
+  });
+  el.innerHTML = html ? '<div class="mrow lh"><span>会員番号</span><span>呼び名</span><span>コース</span><span class="mn">今月の来店</span><span class="mn mx">今月の自習</span><span class="mn mx">通算の来店</span></div>' + html : '<div style="padding:18px 6px; color:var(--sub);">該当する会員がいません</div>';
+  var act = members.filter(function (m) { return m.status === 'active'; }).length;
+  document.getElementById('count').textContent = '在籍 ' + act + '名/全 ' + members.length + '名';
+}
+function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+/* ---- 詳細 ---- */
+var cur = null;
+function openDetail(id) {
+  [].forEach.call(document.querySelectorAll('#ovl-detail .sec.fold'), function (e) { e.classList.remove('open'); });
+  cur = members.find(function (m) { return m.id === id; });
+  if (!cur) return;
+  document.getElementById('d-name').textContent = cur.nickname + 'さん（No.' + pad4(cur.id) + '）';
+  document.getElementById('d-course').textContent = COURSE_NAME[cur.course] || cur.course;
+  document.getElementById('d-kv').innerHTML =
+    '<span>入会 <b>' + (cur.joined_on || '—') + '</b></span>' +
+    '<span>通算来店 <b>' + cur.total_visits + '回</b></span>' +
+    '<span>最終来店 <b>' + (cur.last_on || 'なし') + '</b></span>' +
+    '<span>今月 来店<b>' + cur.month_visits + '</b>・自習<b>' + (Math.round(cur.month_minutes / 6) / 10) + 'h</b></span>' +
+    (cur.left_on ? '<span>退会日 <b>' + cur.left_on + '</b></span>' : '');
+  document.getElementById('d-msg').textContent = '';
+  document.getElementById('d-msg').className = 'msg';
+  document.getElementById('qrbox').innerHTML = '';
+  document.getElementById('d-card').disabled = cur.status !== 'active';
+  document.getElementById('d-tel4').value = '';
+  window.__reissueConfirm = null;
+  loadExtra(cur.id);
+  loadJishu(cur.id);
+  /* コース */
+  var cb = document.getElementById('d-courses');
+  cb.innerHTML = '';
+  ['c1', 'c2', 'c3', 'c4'].forEach(function (c) {
+    var b = document.createElement('button');
+    b.className = 'btn small ghost' + (cur.course === c ? ' sel' : '');
+    b.textContent = COURSE_NAME[c];
+    b.onclick = function () { doUpdate({ p_course: c }, COURSE_NAME[c] + 'に変更しました'); };
+    cb.appendChild(b);
+  });
+  /* 打刻ボタン */
+  var ck = document.getElementById('d-checkin');
+  ck.disabled = !!cur.visited_today || cur.status !== 'active';
+  ck.textContent = cur.visited_today ? '本日の来店は記録済みです' : '本日の来店を記録する';
+  /* 状態 */
+  var st = document.getElementById('d-status');
+  st.innerHTML = '';
+  if (cur.status !== 'active') {
+    addBtn(st, '在籍に戻す', 'ghost', function () { doUpdate({ p_status: 'active' }, '在籍に戻しました'); });
+  }
+  if (cur.status === 'active') {
+    addBtn(st, '休会にする', 'ghost', function () { doUpdate({ p_status: 'paused' }, '休会にしました'); });
+  }
+  if (cur.status !== 'left') {
+    addBtn(st, '退会にする', 'warn', function () {
+      if (!window.__leftConfirm || window.__leftConfirm !== cur.id) {
+        window.__leftConfirm = cur.id;
+        setDMsg('もう一度「退会にする」を押すと確定します（記録は消えません）', false);
+        return;
+      }
+      window.__leftConfirm = null;
+      doUpdate({ p_status: 'left' }, '退会として記録しました（退会日：本日）');
+    });
+  }
+  openOvl('ovl-detail');
+}
+function addBtn(parent, label, kind, fn) {
+  var b = document.createElement('button');
+  b.className = 'btn small ' + kind;
+  b.textContent = label;
+  b.onclick = fn;
+  parent.appendChild(b);
+}
+function setDMsg(t, ok) {
+  var el = document.getElementById('d-msg');
+  el.textContent = t;
+  el.className = 'msg' + (ok ? ' ok-msg' : '');
+}
+function doUpdate(fields, okText) {
+  var args = { p_pass: pass(), p_id: cur.id };
+  Object.keys(fields).forEach(function (k) { args[k] = fields[k]; });
+  setDMsg('保存しています…', true);
+  sbRpc('member_update', args).then(function (r) {
+    if (r && r.ok) {
+      setDMsg(okText, true);
+      refreshAndReopen(cur.id);
+    } else setDMsg(errText(r && r.error), false);
+  }).catch(function () { setDMsg(errText(), false); });
+}
+function doCheckin() {
+  setDMsg('記録しています…', true);
+  sbRpc('staff_checkin', { p_pass: pass(), p_id: cur.id }).then(function (r) {
+    if (r && r.ok) {
+      setDMsg(r.new_today ? '来店を記録しました（本日で' + r.visit_count + '回目のご来店）' +
+              (r.milestone ? ' ★' + r.milestone + '回の節目です！' : '') : '本日の来店は記録済みでした', true);
+      refreshAndReopen(cur.id);
+    } else setDMsg(errText(r && r.error), false);
+  }).catch(function () { setDMsg(errText(), false); });
+}
+function refreshAndReopen(id) {
+  sbRpc('staff_list', { p_pass: pass() }).then(function (r) {
+    if (r && r.ok) {
+      members = r.members;
+      renderList();
+      var m = members.find(function (x) { return x.id === id; });
+      if (m && document.getElementById('ovl-detail').classList.contains('on')) {
+        var keep = document.getElementById('d-msg').textContent;
+        var keepCls = document.getElementById('d-msg').className;
+        openDetail(id);
+        document.getElementById('d-msg').textContent = keep;
+        document.getElementById('d-msg').className = keepCls;
+      }
+    }
+  }).catch(function () {});
+}
+function showQr() {
+  setDMsg('発行しています…', true);
+  sbRpc('member_register', { p_pass: pass(), p_id: cur.id, p_nickname: '' }).then(function (r) {
+    if (r && r.ok) {
+      setDMsg('ご本人のスマホで読み取ってください', true);
+      renderQrInto('qrbox', r.member_id, r.nickname, r.token);
+    } else setDMsg(errText(r && r.error), false);
+  }).catch(function () { setDMsg(errText(), false); });
+}
+/* ---- 会員カード・QRの作り直し・電話番号の下4桁（2026-11-14) ---- */
+var CARD_URL = 'kaiin-card-x16.html'; /* 印刷のページ（69l）。値は # の後ろで渡す＝サーバーへ送られない */
+function portalUrl(id, name, token) {
+  return PORTAL_URL + '?m=' + id + '&n=' + encodeURIComponent(name === ('No.' + id) ? '' : name) + '&t=' + token;
+}
+function cardUrl(r) {
+  var name = r.nickname === ('No.' + r.member_id) ? '' : r.nickname;
+  var since = cur && cur.id === r.member_id && cur.joined_on ? String(cur.joined_on).slice(0, 7) : '';
+  return CARD_URL + '#no=' + encodeURIComponent(pad4(r.member_id)) + '&name=' + encodeURIComponent(name) +
+    '&url=' + encodeURIComponent(portalUrl(r.member_id, r.nickname, r.token)) + (since ? '&since=' + encodeURIComponent(since) : '');
+}
+function printCard() {
+  if (!cur || cur.status !== 'active') { setDMsg('在籍の会員のみ印刷できます', false); return; }
+  var w = null;
+  try { w = window.open('', '_blank'); } catch (e) {}
+  setDMsg('印刷のページを開いています…', true);
+  sbRpc('member_register', { p_pass: pass(), p_id: cur.id, p_nickname: '' }).then(function (r) {
+    if (r && r.ok) {
+      var u = cardUrl(r);
+      if (w && !w.closed) { w.location.replace(u); setDMsg('印刷のページを開きました', true); }
+      else {
+        document.getElementById('qrbox').innerHTML = '<a class="btn" id="d-cardlink" target="_blank" rel="noopener" style="margin-top:12px;text-decoration:none;">印刷のページを開く</a>';
+        document.getElementById('d-cardlink').href = u;
+        setDMsg('下のボタンから印刷のページを開いてください', true);
+      }
+    } else { if (w) w.close(); setDMsg(errText(r && r.error), false); }
+  }).catch(function () { if (w) w.close(); setDMsg(errText(), false); });
+}
+function loadExtra(id) {
+  var now = document.getElementById('d-tel4now'), re = document.getElementById('d-reissue');
+  now.textContent = '';
+  re.hidden = true;
+  sbRpc('staff_member_extra', { p_pass: pass(), p_member: id }).then(function (r) {
+    if (!(r && r.ok) || !cur || cur.id !== id) return; /* 関数がまだ無いときは、何も出さない */
+    now.textContent = r.has_tel4 ? '登録済み' : '未登録';
+    re.hidden = false;
+  }).catch(function () {});
+}
+function saveTel4(clear) {
+  var el = document.getElementById('d-tel4');
+  var v = clear ? '' : (el.value || '').replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).trim();
+  if (!clear && !/^[0-9]{4}$/.test(v)) { setDMsg(errText('bad_tel4'), false); return; }
+  setDMsg('保存しています…', true);
+  var id = cur.id;
+  sbRpc('staff_tel4_set', { p_pass: pass(), p_member: id, p_tel4: v }).then(function (r) {
+    if (r && r.ok) {
+      el.value = '';
+      setDMsg(r.has_tel4 ? '電話番号の下4桁を保存しました' : '電話番号の下4桁を削除しました', true);
+      if (cur && cur.id === id) document.getElementById('d-tel4now').textContent = r.has_tel4 ? '登録済み' : '未登録';
+    } else setDMsg(errText(r && r.error), false);
+  }).catch(function () { setDMsg(errText(), false); });
+}
+function reissueQr() {
+  if (window.__reissueConfirm !== cur.id) {
+    window.__reissueConfirm = cur.id;
+    setDMsg('もう一度「QRを再発行する」を押すと確定します。今のQRと会員カードは使えなくなります', false);
+    return;
+  }
+  window.__reissueConfirm = null;
+  setDMsg('再発行しています…', true);
+  sbRpc('staff_token_reissue', { p_pass: pass(), p_member: cur.id }).then(function (r) {
+    if (r && r.ok) {
+      setDMsg('新しいQRを表示しました。ご本人のスマホで読み取り、会員カードも印刷し直してください', true);
+      renderQrInto('qrbox', r.member_id, r.nickname, r.token);
+    } else setDMsg(errText(r && r.error), false);
+  }).catch(function () { setDMsg(errText(), false); });
+}
+function renderQrInto(boxId, id, name, token) {
+  var url = portalUrl(id, name, token);
+  var qr = qrcode(0, 'M');
+  qr.addData(url);
+  qr.make();
+  document.getElementById(boxId).innerHTML =
+    '<div id="qrbox">' + qr.createImgTag(6, 8).replace('<img ', '<img style="width:260px;height:260px;image-rendering:pixelated;" alt="会員専用QR" ') + '</div>';
+}
+
+
+/* ---- 自習の様子（2026-09-25・patch13・19ya) ---- */
+/* v1.36(19ya v0.3§5c): 7分野＝動詞＋熟語 */
+var J_DOM = [['kiku', '聞き取る力', 'kiki', '音読聞き取り'], ['yomu', '読み解く力', 'yomu', '文章読み取り'], ['oboeru', '記憶する力', 'kioku', '順番記憶'], ['mitsukeru', '注意する力', 'tile', '数字探し'], ['kazu', '計算する力', 'otsuri', 'お釣り暗算'], ['kotoba', '思い出す力', 'kotowaza', 'ことわざクイズ'], ['handan', '判断する力', 'handan', 'とっさの判断']];
+var J_ACTS = [['', '（おすすめなし）'], ['kiki', '音読聞き取り'], ['yomu', '文章読み取り'], ['handan', 'とっさの判断'], ['kioku', '順番記憶'], ['cards', '絵合わせ'], ['tile', '数字探し'], ['otsuri', 'お釣り暗算'], ['kotowaza', 'ことわざクイズ'], ['kofun', 'ふるさとクイズ'], ['kami', '百人一首'], ['line', 'LINEの練習'], ['sagi', '怪しいメッセージを見分ける'], ['odai', 'お題カード']];
+function jDays(d) { if (!d) return 999; return Math.round((new Date(todayStr() + 'T00:00:00') - new Date(String(d).slice(0, 10) + 'T00:00:00')) / 86400000); }
+function loadJishu(id) {
+  var el = document.getElementById('j-body');
+  el.textContent = '読み込んでいます…';
+  sbRpc('staff_skill', { p_pass: pass(), p_member: id }).then(function (r) {
+    if (!r || !r.ok) { el.textContent = (r && r.code === 'PGRST202') ? 'この機能は準備中です' : '記録を読めませんでした'; return; }
+    var dm = {}; (r.domains || []).forEach(function (x) { dm[x.d] = x; });
+    var rows = J_DOM.map(function (d) {
+      var x = dm[d[0]];
+      if (!x) return '<div class="jrow"><b>' + d[1] + '</b><span class="jbar"></span><span class="jv none">まだ</span></div>';
+      var trend = x.recent < x.dan - 1 ? '<em class="dn">最近 レベル' + x.recent + '</em>' : '';
+      return '<div class="jrow"><b>' + d[1] + '</b><span class="jbar"><i class="f" style="width:' + x.first * 10 + '%"></i><i class="n" style="width:' + x.dan * 10 + '%"></i></span>' +
+        '<span class="jv">' + 'レベル' + x.first + '→<b>' + x.dan + '</b>' + trend + '</span><span class="jd">' + (x.last_on ? x.last_on.slice(5).replace('-', '/') : '') + '</span></div>';
+    }).join('');
+    var pr = r.practice || [], learned = r.learned || [], marked = r.marked || [];
+    var sumaho = '<div class="jsum">スマホの練習：練習したテーマ <b>' + pr.length + '</b>・講座で習った <b>' + learned.length + '</b>・ご本人が「できる」を押した <b>' + marked.length + '</b></div>';
+    /* 声かけの一言（候補） */
+    var tips = [];
+    var ups = J_DOM.map(function (d) { var x = dm[d[0]]; return x && x.dan > x.first && jDays(x.last_on) <= 30 ? { d: d, x: x } : null; }).filter(Boolean)
+      .sort(function (a, b) { return (b.x.dan - b.x.first) - (a.x.dan - a.x.first); });
+    if (ups[0]) tips.push('「' + ups[0].d[3] + '、上達していますね」（' + ups[0].d[1] + ' 開始時 レベル' + ups[0].x.first + '→現在 レベル' + ups[0].x.dan + ')');
+    var low = J_DOM.map(function (d) { return { d: d, dan: dm[d[0]] ? dm[d[0]].dan : 0 }; }).sort(function (a, b) { return a.dan - b.dan; })[0];
+    if (low) tips.push('「次は『' + low.d[3] + '』をやってみませんか」' + (low.dan ? '(' + low.d[1] + 'が一番の伸ばしどころ）' : '（まだ手つかず）'));
+    var notPr = learned.filter(function (c) { return !pr.some(function (p) { return p.theme_id === c; }); });
+    if (notPr.length) tips.push('「講座でやったところ、タブレットでも復習できますよ」（習ったのに未練習のテーマ ' + notPr.length + ')');
+    var slump = J_DOM.filter(function (d) { var x = dm[d[0]]; return x && x.recent < x.dan - 1; });
+    if (slump.length) tips.push('（スタッフだけ）' + slump.map(function (d) { return d[1]; }).join('・') + 'は最近いつもより苦戦中。褒めるところから始める');
+    var tipHtml = tips.length ? '<div class="jtips"><b>声かけの一言（候補）</b>' + tips.map(function (t) { return '<div>・' + esc(t) + '</div>'; }).join('') + '</div>' : '';
+    var pick = r.pick;
+    var sel = '<select id="j-pick" style="width:auto;font-size:15px;padding:7px 8px;">' + J_ACTS.map(function (a) { return '<option value="' + a[0] + '"' + (pick && pick.game === a[0] ? ' selected' : '') + '>' + a[1] + '</option>'; }).join('') + '</select>';
+    var pickHtml = '<div class="jpick"><b>次回の「本日のメニュー」に1つ入れる</b><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:6px;">' + sel +
+      '<input type="text" id="j-note" maxlength="30" placeholder="ひとこと（任意・画面に表示されます）" value="' + esc(pick ? pick.note : '') + '" style="max-width:260px;font-size:15px;padding:7px 10px;">' +
+      '<button class="btn small ghost" onclick="saveJPick()">入れる</button></div>' +
+      (pick ? '<div style="font-size:14px;color:var(--sub);margin-top:4px;">現在設定されています（' + String(pick.on).slice(5, 10).replace('-', '/') + '）。ご本人がその種目に取り組むと、メニューから外れます</div>' : '') + '</div>';
+    el.innerHTML = '<div class="jhd">脳トレのレベル（開始時→現在・下がらない）　今月 ' + (r.month_sessions || 0) + '回</div>' + rows + sumaho + tipHtml + pickHtml;
+  }).catch(function () { el.textContent = '記録を読めませんでした'; });
+}
+function saveJPick() {
+  var g = document.getElementById('j-pick').value, n = (document.getElementById('j-note').value || '').trim();
+  sbRpc('staff_pick', { p_pass: pass(), p_member: cur.id, p_game: g, p_note: n }).then(function (r) {
+    if (r && r.ok) { setDMsg(g ? '次回のメニューに入れました' : 'おすすめを外しました', true); loadJishu(cur.id); }
+    else setDMsg(errText(r && r.error), false);
+  }).catch(function () { setDMsg(errText(), false); });
+}
+
+/* ---- 新規登録 ---- */
+var regCourse = 'c1'; // 2026-09-22: 契約席の50%が月1回（40 v1.13 §2)
+function nextMemberId() {
+  // テスト用の9000番台を除いた最大＋1（退会・休会の番号も使い回さない）
+  var max = 0;
+  members.forEach(function (m) { if (m.id < 9000 && m.id > max) max = m.id; });
+  return max + 1;
+}
+function openRegister() {
+  document.getElementById('r-id').value = String(nextMemberId());
+  document.getElementById('r-name').value = '';
+  document.getElementById('r-msg').textContent = '';
+  document.getElementById('r-qrbox').innerHTML = '';
+  regCourse = 'c1';
+  renderRegCourses();
+  openOvl('ovl-reg');
+}
+function renderRegCourses() {
+  var cb = document.getElementById('r-courses');
+  cb.innerHTML = '';
+  ['c1', 'c2', 'c3', 'c4'].forEach(function (c) {
+    var b = document.createElement('button');
+    b.className = 'btn small ghost' + (regCourse === c ? ' sel' : '');
+    b.textContent = COURSE_NAME[c];
+    b.onclick = function () { regCourse = c; renderRegCourses(); };
+    cb.appendChild(b);
+  });
+}
+function doRegister() {
+  var id = parseInt(document.getElementById('r-id').value, 10);
+  var name = (document.getElementById('r-name').value || '').trim().slice(0, 10);
+  var msg = document.getElementById('r-msg');
+  msg.className = 'msg';
+  if (!id || id < 1 || id > 9999) { msg.textContent = '会員番号（1〜9999）を入力してください'; return; }
+  // 2026-09-24: 新規登録では、使っている番号を通さない（以前は2回押すと上書きできた＝別の方の会員証を渡してしまう）
+  var exists = members.find(function (m) { return m.id === id; });
+  if (exists) {
+    msg.textContent = 'No.' + pad4(id) + '（' + exists.nickname + 'さん）はもう使われています。新しい方には No.' + pad4(nextMemberId()) + ' を使ってください。会員証の再表示は、一覧からその方を開いて「QRを表示する」';
+    document.getElementById('r-id').value = String(nextMemberId());
+    return;
+  }
+  var go = document.getElementById('r-go');
+  go.disabled = true;
+  msg.textContent = '登録しています…';
+  var done = function (r, nm) {
+    go.disabled = false;
+    msg.textContent = '登録しました（No.' + pad4(r.member_id) + '）。ご本人のスマホでQRを読み取ってください';
+    msg.className = 'msg ok-msg';
+    renderQrInto('r-qrbox', r.member_id, nm || r.nickname, r.token);
+    loadList();
+  };
+  var fail = function (e) { go.disabled = false; msg.textContent = errText(e); };
+  sbRpc('member_create', { p_pass: pass(), p_id: id, p_nickname: name, p_course: regCourse }).then(function (r) {
+    if (r && r.ok) { done(r, name); return; }
+    if (r && r.error) {
+      if (r.error === 'id_taken') {
+        fail('id_taken');
+        sbRpc('staff_list', { p_pass: pass() }).then(function (l) {
+          if (l && l.ok) { members = l.members; renderList(); document.getElementById('r-id').value = String(nextMemberId()); }
+        }).catch(function () {});
+      } else fail(r.error);
+      return;
+    }
+    // member_create がまだ無い（patch11の前）＝これまでの登録口へ。使っている番号は上で止めている
+    sbRpc('member_register', { p_pass: pass(), p_id: id, p_nickname: name }).then(function (r2) {
+      if (!(r2 && r2.ok)) { fail(r2 && r2.error); return; }
+      if (regCourse !== r2.course) {
+        sbRpc('member_update', { p_pass: pass(), p_id: id, p_course: regCourse })
+          .then(function () { done(r2, name); }).catch(function () { done(r2, name); });
+      } else done(r2, name);
+    }).catch(function () { fail(); });
+  }).catch(function () { fail(); });
+}
+
+/* ---- モーダル ---- */
+function openOvl(id) { document.getElementById(id).classList.add('on'); }
+function closeOvl(id) { document.getElementById(id).classList.remove('on'); window.__leftConfirm = null; window.__regConfirm = false; }
+document.querySelectorAll('.ovl').forEach(function (o) {
+  o.addEventListener('click', function (e) { if (e.target === o) closeOvl(o.id); });
+});
+document.getElementById('gate-pass').addEventListener('keydown', function (e) { if (e.key === 'Enter') gateIn(); });
+
+/* ---- タブ ---- */
+function switchTab(t) {
+  ['today', 'sodan', 'kyoshitsu', 'kaiin', 'settings'].forEach(function (k) {
+    document.getElementById('tab-' + k).classList.toggle('on', k === t);
+    document.getElementById('pane-' + k).classList.toggle('hidden', k !== t);
+  });
+  if (t === 'today') loadToday();
+  if (t === 'kyoshitsu') { loadKyoshitsu(); loadYotei(); }
+  if (t === 'sodan') loadSodan();
+  if (t === 'settings') loadYotei();
+  window.scrollTo(0, 0);
+}
+/* ---- 店舗メニュー：本日（教室とスマホ相談を時刻の順に1つに） ---- */
+function tglAdd(btn) { var r = btn.closest('.srow'); r.classList.toggle('adding'); btn.textContent = r.classList.contains('adding') ? '閉じる' : '追加'; }
+function mdw(d) { var x = new Date(d + 'T12:00:00'); return (x.getMonth() + 1) + '月' + x.getDate() + '日（' + ['日','月','火','水','木','金','土'][x.getDay()] + '）'; }
+function sceneTel() { switchTab('sodan'); var bx = document.getElementById('sa-box'); if (bx) bx.open = true; setTimeout(function () { var c = document.getElementById('sa-date'); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 300); }
+function loadToday() {
+  var t = todayStr(), d = new Date(), msg = document.getElementById('td-msg'), el = document.getElementById('td-list');
+  document.getElementById('td-date').textContent = (d.getMonth() + 1) + '月' + d.getDate() + '日（' + SD_WD[d.getDay()] + '）';
+  msg.textContent = '';
+  Promise.all([sbRpc('staff_sessions', { p_pass: pass(), p_from: t, p_to: t }), sbRpc('staff_appt_list', { p_pass: pass(), p_from: t, p_to: t })]).then(function (rs) {
+    var a = rs[0], b = rs[1];
+    if (!(a && a.ok)) { msg.textContent = errText(a && a.error); return; }
+    var rows = [];
+    (a.sessions || []).forEach(function (x) { if (x.status === 'cancelled') return; var st = String(x.start_time).slice(0, 5).replace(/^0/, ''); rows.push({ k: 'k', m: parseInt(st, 10) * 60 + parseInt(st.split(':')[1], 10), tm: st, wh: x.title || '（講座未定）', sb: '予約 ' + takenOf(x) + '/' + x.capacity + '名' }); });
+    ((b && b.appts) || []).forEach(function (x) { if (x.status === 'cancelled') return; var j = sdJst(x.starts_at); rows.push({ k: 's', m: parseInt(j.hm, 10) * 60 + parseInt(j.hm.split(':')[1], 10), tm: j.hm + '〜' + sdEnd(x.starts_at, x.minutes), wh: x.service, sb: x.member_id ? (x.nickname || '') + 'さん（No.' + pad4(x.member_id) + '）' : (x.label ? x.label + 'さん' : '一般のお客様') + '・予約番号 ' + x.no }); });
+    rows.sort(function (p, q) { return p.m - q.m; });
+    var nk = rows.filter(function (r) { return r.k === 'k'; }).length, ns = rows.length - nk;
+    document.getElementById('td-count').textContent = '教室 ' + nk + '件・スマホ相談 ' + ns + '件';
+    if (!rows.length) { el.innerHTML = '<div style="padding:14px 4px; color:var(--sub);">本日の予定はありません</div>'; return; }
+    el.innerHTML = '<div class="trow lh"><span>時刻</span><span>区分</span><span>内容</span><span>予約・お客様</span><span></span></div>' + rows.map(function (r) {
+      return '<div class="trow" onclick="switchTab(\'' + (r.k === 'k' ? 'kyoshitsu' : 'sodan') + '\')"><span class="tm">' + r.tm + '</span><span class="kd ' + r.k + '">' + (r.k === 'k' ? '教室' : 'スマホ相談') + '</span><span class="wh">' + esc(r.wh) + '</span><span class="sb">' + esc(r.sb) + '</span><span class="go">›</span></div>';
+    }).join('');
+  }).catch(function () { msg.textContent = errText(); });
+}
+setInterval(function () { var p = document.getElementById('pane-today'), m = document.getElementById('main'); if (p && m && !m.classList.contains('hidden') && !p.classList.contains('hidden') && !document.querySelector('.ovl.on')) loadToday(); }, 60000);
+/* ---- 画面の組み替え（開催予定とリンクを、教室と道具・設定へ） ---- */
+function menuInit() {
+  var yt = document.getElementById('pane-yotei'), lk = document.getElementById('pane-link'), ky = document.getElementById('pane-kyoshitsu'), st = document.getElementById('pane-settings');
+  if (!yt || yt.dataset.moved) return; yt.dataset.moved = '1';
+  var cards = [].slice.call(yt.children).filter(function (c) { return c.classList.contains('card'); });
+  var note = ky.querySelector('.note');
+  var qr = ky.querySelector('.card'); if (qr && qr.querySelector('#stp-names')) ky.insertBefore(qr, note || null);
+  if (cards[0]) ky.insertBefore(cards[0], qr && qr.parentNode === ky ? qr : (note || null));
+  if (cards[1]) { var dt = document.createElement('details'); dt.className = 'card fold-card'; dt.id = 'yt-edit'; var sm = document.createElement('summary'); var b = cards[1].querySelector('b'); sm.textContent = b ? b.textContent : '開催予定の登録・変更'; if (b) b.remove(); dt.appendChild(sm); while (cards[1].firstChild) dt.appendChild(cards[1].firstChild); cards[1].remove(); ky.insertBefore(dt, note || null); }
+  var h = document.createElement('div'); h.className = 'card'; h.innerHTML = '<b style="font-size:17px;">道具の一覧</b>'; st.appendChild(h);
+  while (lk.firstChild) st.appendChild(lk.firstChild);
+  h.remove();
+  if (cards[2]) st.appendChild(cards[2]);
+  var fg = document.querySelector('#pane-sodan .sa-grid'); if (fg) { var fc = fg.closest('.card'), d2 = document.createElement('details'); d2.className = 'card fold-card'; d2.id = 'sa-box'; var s2 = document.createElement('summary'), b2 = fc.querySelector('b'); s2.textContent = b2 ? b2.textContent : '電話・店頭の予約登録'; if (b2) b2.remove(); d2.appendChild(s2); while (fc.firstChild) d2.appendChild(fc.firstChild); fc.parentNode.replaceChild(d2, fc); }
+  var u = document.getElementById('uketsuke-link'); ['tab-outai', 'scn-outai'].forEach(function (id) { var e = document.getElementById(id); if (e && u) e.href = u.href; });
+  if (u) u.remove();
+  /* 会員の詳細：毎日使うものを上に・たまに使うものは畳む */
+  var box = document.querySelector('#ovl-detail .sheet, #ovl-detail > div'), secs = [].slice.call(document.querySelectorAll('#ovl-detail .sec'));
+  var order = ['会員証', '本日の来店の記録', 'スタンプカード', '自習の様子'], fold = ['コース変更', 'お誕生日', '会員番号でログイン', '状態の変更'];
+  var key = function (e) { var t = e.querySelector('.t'); return t ? t.textContent : ''; };
+  var last = secs[secs.length - 1].nextSibling, par = secs[0].parentNode;
+  var sorted = []; order.forEach(function (w) { secs.forEach(function (e) { if (key(e).indexOf(w) === 0) sorted.push(e); }); });
+  secs.forEach(function (e) { if (sorted.indexOf(e) < 0) sorted.push(e); });
+  sorted.forEach(function (e) { par.insertBefore(e, last); if (fold.some(function (w) { return key(e).indexOf(w) === 0; })) { e.classList.add('fold'); e.querySelector('.t').addEventListener('click', function () { e.classList.toggle('open'); }); } });
+}
+
+function todayStr() {
+  var d = new Date();
+  return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+}
+function plusDays(n) {
+  var d = new Date(Date.now() + n * 86400000);
+  return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+}
+var courses = [];
+var STATUS_JA = { reserved: '予約', attended: '出席', absent: '欠席' };
+
+/* ---- 本日の教室（講師画面） ---- */
+function loadKyoshitsu() {
+  var t = todayStr();
+  var kd = new Date(); document.getElementById('ky-date').textContent = (kd.getMonth() + 1) + '月' + kd.getDate() + '日（' + SD_WD[kd.getDay()] + '）の教室';
+  document.getElementById('ky-msg').textContent = '';
+  sbRpc('staff_sessions', { p_pass: pass(), p_from: t, p_to: t }).then(function (r) {
+    if (!(r && r.ok)) { document.getElementById('ky-msg').textContent = errText(r && r.error); return; }
+    courses = r.courses || [];
+    var el = document.getElementById('ky-list');
+    if (!r.sessions.length) { el.innerHTML = '<div style="padding:14px 4px; color:var(--sub);">本日の開催予定はありません</div>'; return; }
+    var html = '<div class="head hg lh kyh"><span>時刻</span><span>講座</span><span class="c-cap">予約人数</span><span></span></div>';
+    r.sessions.forEach(function (s) {
+      var taken = takenOf(s);
+      html += '<div class="srow"><div class="head hg"><b class="c-tm">' + String(s.start_time).slice(0, 5).replace(/^0/, '') + '</b>' +
+        '<span class="tt">' + esc(s.title || '（講座未定）') + '</span>' +
+        (s.status === 'cancelled' ? '<span class="chip left">中止</span>' : '') +
+        '<span class="cap c-cap">予約 <b>' + taken + '</b>/' + s.capacity + '名</span><button class="btn small ghost hbtn" onclick="tglAdd(this)">追加</button></div>';
+      if (s.roster.length || (s.walkins || []).length) html += '<div class="rrow rg lh"><span class="c-nm">呼び名</span><span class="c-no">会員番号・区分</span><span class="st">出欠</span></div>';
+      s.roster.forEach(function (x) {
+        html += '<div class="rrow rg"><b class="c-nm">' + esc(x.nickname) + 'さん</b><span class="c-no">No.' + pad4(x.member_id) +
+          (x.extra ? '・<span style="color:#8A6D1F;">追加受講</span>' : '') + '</span>' +
+          '<span class="st">' +
+          '<button class="btn small ghost' + (x.status === 'attended' ? ' on' : '') + '" onclick="doAttend(' + x.reservation_id + ', \'' + (x.status === 'attended' ? 'reserved' : 'attended') + '\')">出席</button>' +
+          '<button class="btn small ghost' + (x.status === 'absent' ? ' on ab' : '') + '" onclick="doAttend(' + x.reservation_id + ', \'' + (x.status === 'absent' ? 'reserved' : 'absent') + '\')">欠席</button>' +
+          '</span></div>';
+      });
+      (s.walkins || []).forEach(function (w) {
+        html += '<div class="rrow rg"><b class="c-nm">' + (w.label ? esc(w.label) + 'さん' : KIND_NAME[w.kind] + 'の方') + '</b>' +
+          '<span class="chip wk">' + KIND_NAME[w.kind] + '</span>' +
+          '<span style="color:var(--sub); font-size:13px;">' + (w.source === 'phone' ? '電話' : w.source === 'web' ? 'ネット' : '店頭') + '</span>' +
+          '<span class="st">' +
+          '<button class="btn small ghost' + (w.status === 'attended' ? ' on' : '') + '" onclick="doWalkin(' + w.walkin_id + ', \'' + (w.status === 'attended' ? 'reserved' : 'attended') + '\', \'ky\')">出席</button>' +
+          '<button class="btn small ghost' + (w.status === 'absent' ? ' on ab' : '') + '" onclick="doWalkin(' + w.walkin_id + ', \'' + (w.status === 'absent' ? 'reserved' : 'absent') + '\', \'ky\')">欠席</button>' +
+          '<button class="btn small ghost" onclick="doWalkin(' + w.walkin_id + ', \'cancelled\', \'ky\')">キャンセル</button>' +
+          '</span></div>';
+      });
+      html += '<div class="addrow"><input type="number" id="ky-add-' + s.id + '" placeholder="会員番号" min="1" max="9999">' +
+        '<button class="btn small ghost" onclick="doStaffReserve(' + s.id + ')">会員番号で追加（予約なし・電話）</button></div>';
+      html += walkinForm(s.id, 'ky');
+      html += '</div>';
+    });
+    el.innerHTML = html;
+  }).catch(function () { document.getElementById('ky-msg').textContent = errText(); });
+}
+/* ---- 相談の予約（スマホ相談の一覧。読むのは staff_appt_list・取消は staff_appt_set。2026-12-14） ---- */
+var SD_DAYS = 45, sdAsk = '';
+var SD_WD = ['日', '月', '火', '水', '木', '金', '土'];
+function sdJst(ts) { var d = new Date(new Date(ts).getTime() + 9 * 3600000); return { ymd: d.toISOString().slice(0, 10), md: (d.getUTCMonth() + 1) + '月' + d.getUTCDate() + '日（' + SD_WD[d.getUTCDay()] + '）', hm: d.getUTCHours() + ':' + ('0' + d.getUTCMinutes()).slice(-2) }; }
+function sdEnd(ts, min) { return sdJst(new Date(new Date(ts).getTime() + (min || 0) * 60000).toISOString()).hm; }
+function loadSodan() {
+  var t = todayStr(), msg = document.getElementById('sd-msg'), el = document.getElementById('sd-list');
+  msg.textContent = '';
+  document.getElementById('sd-range').textContent = '本日から' + SD_DAYS + '日先まで';
+  var dl = document.getElementById('daicho-link'), sl = document.getElementById('sd-daicho'); if (dl && sl) sl.href = dl.href;
+  sbRpc('staff_appt_list', { p_pass: pass(), p_from: t, p_to: plusDays(SD_DAYS) }).then(function (r) {
+    if (!(r && r.ok)) { msg.textContent = errText(r && r.error); return; }
+    sdHours = r.hours || []; sdSvcs = (r.services || []).filter(function (x) { return x.active !== false; });
+    sdForm();
+    var list = r.appts || [];
+    if (!list.length) { el.innerHTML = '<div style="padding:14px 4px; color:var(--sub);">予約はありません</div>'; return; }
+    var html = '<div class="tb"><div class="tr th"><span>時刻</span><span>ご用件</span><span>お客様</span><span>受付</span><span>予約番号</span><span></span></div>', day = '';
+    list.forEach(function (a) {
+      var j = sdJst(a.starts_at), off = a.status === 'cancelled';
+      if (j.ymd !== day) {
+        var n = list.filter(function (x) { return sdJst(x.starts_at).ymd === j.ymd && x.status !== 'cancelled'; }).length;
+        html += '<div class="tr band"><b>' + j.md + '</b>' + (j.ymd === t ? '<span class="bd-today">本日</span>' : '') + '<span class="bd-n">' + n + '件</span></div>';
+        day = j.ymd;
+      }
+      var who = a.member_id ? esc(a.nickname || '') + 'さん<small>No.' + pad4(a.member_id) + '</small>' : (a.label ? esc(a.label) + 'さん<small>一般</small>' : '一般のお客様');
+      var op = off ? 'キャンセル済み' : a.status === 'done' ? '来店済み' : a.status === 'noshow' ? '来店なし'
+        : '<button class="lnk' + (sdAsk === a.no ? ' ask' : '') + '" onclick="sdSet(\'' + esc(a.no) + '\', \'cancelled\')">' + (sdAsk === a.no ? 'もう一度押すと確定' : 'キャンセル') + '</button>';
+      html += '<div class="tr' + (off ? ' off' : '') + '"><span class="tm">' + j.hm + '〜' + sdEnd(a.starts_at, a.minutes) + '</span><span class="sv">' + esc(a.service) + '</span><span class="wh">' + who + '</span>' +
+        '<span class="sr">' + (a.source === 'staff' ? '電話・店頭' : 'ネット') + '</span><span class="no">' + esc(a.no) + '</span><span class="op">' + op + '</span></div>';
+    });
+    el.innerHTML = html + '</div>';
+  }).catch(function () { msg.textContent = errText(); });
+}
+var sdHours = [], sdSvcs = [];
+function sdHm(m) { return Math.floor(m / 60) + ':' + ('0' + (m % 60)).slice(-2); }
+function sdForm() {
+  var d = document.getElementById('sa-date'), sv = document.getElementById('sa-svc');
+  if (!d.value) d.value = todayStr();
+  var ms = document.getElementById('sa-mem'); if (ms.options.length <= 1) ms.innerHTML = '<option value="">選択してください</option>' + (members || []).filter(function (x) { return x.status !== 'left'; }).map(function (x) { return '<option value="' + x.id + '">' + esc(x.nickname) + 'さん（No.' + pad4(x.id) + '）</option>'; }).join('');
+  if (!sv.options.length) sv.innerHTML = sdSvcs.map(function (x) { return '<option value="' + esc(x.key) + '">' + esc(x.name) + '（' + x.minutes + '分）</option>'; }).join('');
+  sdTimes();
+}
+function sdTimes() {
+  var d = document.getElementById('sa-date').value, sel = document.getElementById('sa-time'), keep = sel.value, html = '';
+  var dow = d ? new Date(d + 'T12:00:00').getDay() : -1, h = null;
+  sdHours.forEach(function (x) { if (x.dow === dow) h = x; });
+  if (h && h.is_open === false) html = '<option value="">定休日</option>';
+  else { var a = h ? h.start_min : 600, b = h ? h.end_min : 1080; for (var m = a; m + 30 <= b; m += 30) html += '<option value="' + sdHm(m) + '">' + sdHm(m) + '</option>'; }
+  sel.innerHTML = html; if (keep) sel.value = keep; if (!sel.value && sel.options.length) sel.selectedIndex = 0;
+}
+var sdWhoNow = 'm';
+function sdWho(w) { sdWhoNow = w; document.getElementById('sa-who-m').classList.toggle('hidden', w !== 'm'); document.getElementById('sa-who-g').classList.toggle('hidden', w !== 'g'); var bs = document.querySelectorAll('#sa-seg button'); bs[0].classList.toggle('on', w === 'm'); bs[1].classList.toggle('on', w === 'g'); }
+function sdErr(e) {
+  if (e === 'closed') return 'その日は定休日です';
+  if (e === 'out_of_hours') return '営業時間に収まりません。開始時刻を早めてください';
+  if (e === 'taken') return 'その時間は、ほかの予約か教室で埋まっています';
+  if (e === 'bad_time') return '日付と開始時刻を選び直してください';
+  if (e === 'no_service') return 'ご用件を選び直してください';
+  if (e === 'too_long') return '呼び名は10文字までにしてください';
+  return errText(e);
+}
+function sdAdd() {
+  var msg = document.getElementById('sa-msg'), d = document.getElementById('sa-date').value, t = document.getElementById('sa-time').value;
+  var mem = sdWhoNow === 'm' ? document.getElementById('sa-mem').value.trim() : '', label = sdWhoNow === 'g' ? document.getElementById('sa-label').value.trim() : '';
+  msg.className = 'msg';
+  if (!d || !t) { msg.textContent = '日付と開始時刻を選んでください'; return; }
+  if (!mem && !label) { msg.textContent = sdWhoNow === 'm' ? '会員を選択してください' : '呼び名を入力してください'; return; }
+  var args = { p_pass: pass(), p_service: document.getElementById('sa-svc').value, p_start: d + 'T' + (t.length < 5 ? '0' + t : t) + ':00+09:00', p_member: mem ? parseInt(mem, 10) : null, p_label: mem ? '' : label };
+  msg.textContent = '予約を登録しています…';
+  sbRpc('staff_appt_add', args).then(function (r) {
+    if (!(r && r.ok)) { msg.textContent = sdErr(r && r.error); return; }
+    msg.className = 'msg ok-msg'; msg.textContent = '予約を登録しました。予約番号 ' + r.no;
+    document.getElementById('sa-mem').value = ''; document.getElementById('sa-label').value = '';
+    loadSodan();
+  }).catch(function () { msg.textContent = errText(); });
+}
+function sdSet(no, st) {
+  if (st === 'cancelled' && sdAsk !== no) { sdAsk = no; loadSodan(); return; }
+  sdAsk = '';
+  sbRpc('staff_appt_set', { p_pass: pass(), p_no: no, p_status: st }).then(function (r) {
+    if (!(r && r.ok)) { document.getElementById('sd-msg').textContent = errText(r && r.error); return; }
+    loadSodan();
+  }).catch(function () { document.getElementById('sd-msg').textContent = errText(); });
+}
+function doAttend(rid, st) {
+  sbRpc('staff_attend', { p_pass: pass(), p_reservation: rid, p_status: st }).then(function (r) {
+    if (r && r.ok) loadKyoshitsu();
+    else document.getElementById('ky-msg').textContent = r && r.error === 'not_today' ? '出席・欠席の確定は当日中のみです' : errText(r && r.error);
+  }).catch(function () { document.getElementById('ky-msg').textContent = errText(); });
+}
+function doStaffReserve(sid) {
+  var el = document.getElementById('ky-add-' + sid);
+  var id = parseInt(el.value, 10);
+  if (!id) { document.getElementById('ky-msg').textContent = '会員番号を入力してください'; return; }
+  sbRpc('staff_reserve', { p_pass: pass(), p_session: sid, p_member: id, p_source: 'store' }).then(function (r) {
+    if (r && r.ok) {
+      document.getElementById('ky-msg').textContent = '';
+      loadKyoshitsu();
+    } else {
+      var t = { full: '満席です', not_found: 'その番号の会員が見つかりません', already: 'すでに登録されています' }[r && r.error];
+      document.getElementById('ky-msg').textContent = t || errText(r && r.error);
+    }
+  }).catch(function () { document.getElementById('ky-msg').textContent = errText(); });
+}
+
+/* ---- 体験・単発の方の席（2026-09-24・patch12・`41b`) ---- */
+var KIND_NAME = { trial: '体験', single: '単発' };
+var wkKind = {};
+function takenOf(s) {
+  var a = s.roster.filter(function (x) { return x.status !== 'absent'; }).length;
+  var b = (s.walkins || []).filter(function (w) { return w.status !== 'absent'; }).length;
+  return a + b;
+}
+function walkinForm(sid, where) {
+  var k = wkKind[sid] || 'trial';
+  return '<div class="addrow wk"><span class="kind">' +
+    '<button class="btn small ghost' + (k === 'trial' ? ' sel' : '') + '" onclick="setWkKind(' + sid + ', \'trial\', \'' + where + '\')">体験</button> ' +
+    '<button class="btn small ghost' + (k === 'single' ? ' sel' : '') + '" onclick="setWkKind(' + sid + ', \'single\', \'' + where + '\')">単発</button></span>' +
+    '<input type="text" id="wk-name-' + where + '-' + sid + '" placeholder="呼び名（任意）" maxlength="10" style="max-width:150px;">' +
+    '<select id="wk-src-' + where + '-' + sid + '" style="width:auto; font-size:14px; padding:7px 8px;"><option value="phone">電話</option><option value="store">店頭</option></select>' +
+    '<button class="btn small ghost" onclick="doWalkinAdd(' + sid + ', \'' + where + '\')">体験・単発を追加</button></div>';
+}
+function setWkKind(sid, k, where) {
+  wkKind[sid] = k;
+  var box = document.getElementById('wk-name-' + where + '-' + sid).parentNode;
+  box.querySelectorAll('.kind .btn').forEach(function (b, i) { b.classList.toggle('sel', (i === 0) === (k === 'trial')); });
+}
+function wkMsg(where, t) { document.getElementById(where === 'ky' ? 'ky-msg' : 'yt-msg').textContent = t; }
+function wkReload(where) { if (where === 'ky') loadKyoshitsu(); else loadYotei(); }
+function doWalkinAdd(sid, where) {
+  var name = (document.getElementById('wk-name-' + where + '-' + sid).value || '').trim().slice(0, 10);
+  var src = document.getElementById('wk-src-' + where + '-' + sid).value;
+  sbRpc('staff_walkin_add', { p_pass: pass(), p_session: sid, p_kind: wkKind[sid] || 'trial', p_label: name, p_source: src }).then(function (r) {
+    if (r && r.ok) { wkMsg(where, ''); wkReload(where); return; }
+    if (r && r.code === 'PGRST202') { wkMsg(where, 'この機能は準備中です'); return; }
+    var t = { full: '満席です。体験・単発の方は、会員の予約が優先で、残席があるときのみお受けします', past: '過ぎた日の開催予定には追加できません', no_session: '中止の開催予定には追加できません' }[r && r.error];
+    wkMsg(where, t || errText(r && r.error));
+  }).catch(function () { wkMsg(where, errText()); });
+}
+function doWalkin(wid, st, where) {
+  sbRpc('staff_walkin_set', { p_pass: pass(), p_walkin: wid, p_status: st }).then(function (r) {
+    if (r && r.ok) { wkMsg(where, ''); wkReload(where); }
+    else wkMsg(where, r && r.error === 'not_today' ? '出席・欠席の確定は当日中のみです' : errText(r && r.error));
+  }).catch(function () { wkMsg(where, errText()); });
+}
+function quickSlot(name, time) {
+  document.getElementById('yt-slot').value = name;
+  document.getElementById('yt-start').value = time;
+}
+
+/* ---- 開催予定 ---- */
+function loadYotei() {
+  sbRpc('staff_sessions', { p_pass: pass(), p_from: todayStr(), p_to: plusDays(60) }).then(function (r) {
+    if (!(r && r.ok)) return;
+    courses = r.courses || [];
+    renderCourseSelect();
+    renderCourseList();
+    loadShorts();
+    var el = document.getElementById('yt-list');
+    if (!r.sessions.length) { el.innerHTML = '<div style="padding:14px 4px; color:var(--sub);">開催予定がまだありません。下の入力欄から登録できます</div>'; return; }
+    var html = '<div class="head hg yt lh kyh"><span>開催日</span><span>時刻</span><span>講座</span><span class="c-cap">予約人数</span><span></span><span></span></div>';
+    r.sessions.forEach(function (s) {
+      var taken = takenOf(s);
+      var wks = (s.walkins || []).filter(function (w) { return w.status !== 'absent'; });
+      html += '<div class="srow">' +
+        '<div class="head hg yt"><b class="c-dt">' + mdw(s.held_on) + '</b><b class="c-tm">' + String(s.start_time).slice(0, 5).replace(/^0/, '') + '</b>' +
+        '<span class="tt">' + esc(s.title || '（講座未定）') + '</span>' +
+        (s.status === 'cancelled' ? '<span class="chip left">中止</span>' : '') +
+        '<span class="cap c-cap">予約 <b>' + taken + '</b>/' + s.capacity + '名' + (wks.length ? '（体験・単発 ' + wks.length + '）' : '') + '</span><button class="btn small ghost hbtn" onclick="tglAdd(this)">追加</button><button class="btn small ghost hbtn" onclick="fillSession(\'' + s.held_on + '\', \'' + esc(s.slot) + '\', \'' + s.start_time + '\', ' + (s.course_id || 'null') + ', ' + s.capacity + ', \'' + s.status + '\')">変更</button></div>' +
+        wks.map(function (w) {
+          return '<div class="rrow" onclick="event.stopPropagation()"><b>' + (w.label ? esc(w.label) + 'さん' : KIND_NAME[w.kind] + 'の方') + '</b>' +
+            '<span class="chip wk">' + KIND_NAME[w.kind] + '</span>' +
+            '<span style="color:var(--sub); font-size:13px;">' + (w.source === 'phone' ? '電話' : w.source === 'web' ? 'ネット' : '店頭') + '</span>' +
+            '<span class="st"><button class="btn small ghost" onclick="doWalkin(' + w.walkin_id + ', \'cancelled\', \'yt\')">キャンセル</button></span></div>';
+        }).join('') +
+        (s.status === 'cancelled' ? '' : '<div onclick="event.stopPropagation()">' + walkinForm(s.id, 'yt') + '</div>') +
+        '</div>';
+    });
+    el.innerHTML = html;
+  }).catch(function () {});
+}
+function renderCourseSelect() {
+  var sel = document.getElementById('yt-course');
+  sel.innerHTML = '<option value="">（講座未定）</option>' + courses.filter(function (c) { return c.active; })
+    .map(function (c) { return '<option value="' + c.id + '">' + c.id + ' ' + esc(c.title) + '</option>'; }).join('');
+}
+var shortOf = null; /* 講座ID→短い名前。staff_courses が無い間は null（今の値は出せない） */
+function renderCourseList() {
+  document.getElementById('co-list').textContent = courses.length
+    ? '登録済み：' + courses.map(function (c) {
+        return c.id + ' ' + c.title + (shortOf && shortOf[c.id] ? '（短い名前：' + shortOf[c.id] + '）' : '');
+      }).join('/')
+    : '';
+  var sel = document.getElementById('cs-id'), keep = sel.value;
+  sel.innerHTML = courses.map(function (c) { return '<option value="' + c.id + '">' + c.id + ' ' + esc(c.title) + '</option>'; }).join('');
+  if (keep) sel.value = keep;
+  fillShort();
+}
+function loadShorts() {
+  sbRpc('staff_courses', { p_pass: pass() }).then(function (r) {
+    if (!(r && r.ok)) return; /* 関数がまだ無いときは、今までどおり */
+    shortOf = {};
+    (r.courses || []).forEach(function (c) { if (c.short_title) shortOf[c.id] = c.short_title; });
+    renderCourseList();
+  }).catch(function () {});
+}
+function fillShort() {
+  var id = parseInt(document.getElementById('cs-id').value, 10);
+  document.getElementById('cs-short').value = (shortOf && shortOf[id]) || '';
+}
+/* 全角を1、半角を0.5と数える */
+function zenLen(t) {
+  var n = 0;
+  for (var i = 0; i < t.length; i++) n += /[\x20-\x7E\uFF61-\uFF9F]/.test(t.charAt(i)) ? 0.5 : 1;
+  return n;
+}
+function saveShort(clear) {
+  var id = parseInt(document.getElementById('cs-id').value, 10);
+  var t = clear ? '' : (document.getElementById('cs-short').value || '').trim();
+  var msg = document.getElementById('cs-msg');
+  msg.className = 'msg';
+  if (!id) { msg.textContent = '講座を選んでください'; return; }
+  if (!clear && !t) { msg.textContent = '短い名前を入力してください'; return; }
+  if (zenLen(t) > 8) { msg.textContent = errText('too_long'); return; }
+  msg.textContent = '保存しています…';
+  sbRpc('staff_course_short', { p_pass: pass(), p_id: id, p_short: t }).then(function (r) {
+    if (r && r.ok) {
+      if (!shortOf) shortOf = {};
+      if (r.short_title) shortOf[id] = r.short_title; else delete shortOf[id];
+      msg.textContent = r.short_title ? '短い名前を保存しました' : '短い名前を削除しました';
+      msg.className = 'msg ok-msg';
+      renderCourseList();
+    } else msg.textContent = errText(r && r.error);
+  }).catch(function () { msg.textContent = errText(); });
+}
+function fillSession(d, slot, start, courseId, cap, status) {
+  document.getElementById('yt-date').value = d;
+  document.getElementById('yt-slot').value = slot;
+  document.getElementById('yt-start').value = start;
+  document.getElementById('yt-course').value = courseId || '';
+  document.getElementById('yt-cap').value = cap;
+  document.getElementById('yt-status').value = status === 'cancelled' ? 'cancelled' : 'open';
+  document.getElementById('yt-msg').textContent = (function () { var d = document.getElementById('yt-edit'); if (d) { d.open = true; d.scrollIntoView({ block: 'center' }); } return 'この開催予定を読み込みました。修正して「この内容で保存」を押してください'; })();
+  document.getElementById('yt-msg').className = 'msg ok-msg';
+}
+function saveSession() {
+  var d = document.getElementById('yt-date').value;
+  var slot = (document.getElementById('yt-slot').value || '').trim();
+  var start = document.getElementById('yt-start').value;
+  var courseId = parseInt(document.getElementById('yt-course').value, 10) || null;
+  var cap = parseInt(document.getElementById('yt-cap').value, 10) || 8;
+  var status = document.getElementById('yt-status').value;
+  var msg = document.getElementById('yt-msg');
+  msg.className = 'msg';
+  if (!d || !slot || !start) { msg.textContent = '日付・時間帯の名前・開始時刻を入力してください'; return; }
+  msg.textContent = '保存しています…';
+  sbRpc('staff_session_upsert', { p_pass: pass(), p_held_on: d, p_slot: slot, p_start: start, p_course: courseId, p_capacity: cap, p_status: status }).then(function (r) {
+    if (r && r.ok) { msg.textContent = '保存しました'; msg.className = 'msg ok-msg'; loadYotei(); }
+    else msg.textContent = errText(r && r.error);
+  }).catch(function () { msg.textContent = errText(); });
+}
+function saveCourse() {
+  var id = parseInt(document.getElementById('co-id').value, 10);
+  var title = (document.getElementById('co-title').value || '').trim();
+  var msg = document.getElementById('co-msg');
+  if (!id || !title) { msg.textContent = '講座IDと講座名を入力してください'; return; }
+  msg.textContent = '登録しています…';
+  sbRpc('staff_course_upsert', { p_pass: pass(), p_id: id, p_title: title }).then(function (r) {
+    if (r && r.ok) {
+      msg.textContent = '登録しました';
+      msg.className = 'msg ok-msg';
+      document.getElementById('co-id').value = '';
+      document.getElementById('co-title').value = '';
+      loadYotei();
+    } else msg.textContent = errText(r && r.error);
+  }).catch(function () { msg.textContent = errText(); });
+}
+
+/* 起動: パスが端末にあれば自動で入る */
+if (pass()) {
+  document.getElementById('gate-msg').textContent = '';
+  sbRpc('staff_list', { p_pass: pass() }).then(function (r) {
+    if (r && r.ok) enter(r);
+    else { storeSet('kokosuma_staff_pass', ''); }
+  }).catch(function () {});
+}
+var TABI = [{ id: 'tokaido', n: '東海道五十三次', from: '日本橋', to: '京都', pts: [["日本橋","にほんばし","東京都","お江戸日本橋から、京都をめざす旅のはじまりです"],["品川","しながわ","東京都"],["川崎","かわさき","神奈川県"],["神奈川","かながわ","神奈川県"],["保土ヶ谷","ほどがや","神奈川県"],["戸塚","とつか","神奈川県"],["藤沢","ふじさわ","神奈川県"],["平塚","ひらつか","神奈川県"],["大磯","おおいそ","神奈川県"],["小田原","おだわら","神奈川県"],["箱根","はこね","神奈川県","天下の険、箱根の山を越えます"],["三島","みしま","静岡県","静岡県に入りました。富士山が見えてきます"],["沼津","ぬまづ","静岡県"],["原","はら","静岡県"],["吉原","よしわら","静岡県"],["蒲原","かんばら","静岡県"],["由比","ゆい","静岡県"],["興津","おきつ","静岡県"],["江尻","えじり","静岡県"],["府中","ふちゅう","静岡県"],["丸子","まりこ","静岡県"],["岡部","おかべ","静岡県"],["藤枝","ふじえだ","静岡県"],["島田","しまだ","静岡県"],["金谷","かなや","静岡県"],["日坂","にっさか","静岡県"],["掛川","かけがわ","静岡県"],["袋井","ふくろい","静岡県","ここが東海道のどまん中です"],["見付","みつけ","静岡県"],["浜松","はままつ","静岡県"],["舞阪","まいさか","静岡県"],["新居","あらい","静岡県"],["白須賀","しらすか","静岡県"],["二川","ふたがわ","愛知県","愛知県に入りました"],["吉田","よしだ","愛知県"],["御油","ごゆ","愛知県"],["赤坂","あかさか","愛知県"],["藤川","ふじかわ","愛知県"],["岡崎","おかざき","愛知県"],["池鯉鮒","ちりゅう","愛知県"],["鳴海","なるみ","愛知県"],["宮","みや","愛知県","七里の渡し。ここから舟で桑名へ向かいます"],["桑名","くわな","三重県","三重県に入りました"],["四日市","よっかいち","三重県"],["石薬師","いしやくし","三重県"],["庄野","しょうの","三重県"],["亀山","かめやま","三重県"],["関","せき","三重県"],["坂下","さかのした","三重県"],["土山","つちやま","滋賀県","滋賀県に入りました"],["水口","みなくち","滋賀県"],["石部","いしべ","滋賀県"],["草津","くさつ","滋賀県"],["大津","おおつ","滋賀県","琵琶湖のほとり。京都はもうすぐです"],["三条大橋","さんじょうおおはし","京都府","東海道五十三次を、歩ききりました。おめでとうございます"]] }];
+/* ---- 旅のスタンプ（共通部品：会員証・自習システム・スタッフ画面で同じもの） ---- */
+function tabiLabel(i) { var P = TABI[0].pts; i = Math.max(0, Math.min(P.length - 1, i)); return (i === 0 || i === P.length - 1) ? P[i][0] : P[i][0] + '宿'; }
+function tabiAt(n) { var L = TABI[0].pts.length, i = Math.min(n, L) - 1; return { n: n, i: i, L: L, done: n >= L, pct: i <= 0 ? 0 : Math.round(i / (L - 1) * 1000) / 10 }; }
+function tabiNextText(n) {
+  var P = TABI[0].pts; if (n >= P.length) return '';
+  var t = '次は ' + tabiLabel(n);
+  for (var j = n + 1; j < P.length; j++) if (P[j][3]) { t += '・あと' + (j + 1 - n) + 'こで ' + tabiLabel(j); break; }
+  return t;
+}
+function tabiSeal(name, sub, empty, rot) {
+  var len = name.length, fs = len <= 1 ? 36 : len === 2 ? 30 : len === 3 ? 24 : 19;
+  var e = String(name).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+  if (empty) return '<svg class="sl" viewBox="0 0 100 100"><circle class="ring" cx="50" cy="50" r="44" fill="none" stroke="#D9CFC4" stroke-width="2" stroke-dasharray="4 5"></circle>' +
+    '<text x="50" y="' + (50 + fs * 0.36) + '" text-anchor="middle" font-size="' + fs + '" font-weight="700" fill="#B3A89C">' + e + '</text></svg>';
+  var ty = sub ? 50 + fs * 0.2 : 50 + fs * 0.36;
+  return '<svg class="sl" viewBox="0 0 100 100"><g transform="rotate(' + (rot || -6) + ' 50 50)"><circle cx="50" cy="50" r="45" fill="#FFF8F4" stroke="#C8412F" stroke-width="5"></circle>' +
+    '<circle cx="50" cy="50" r="37" fill="none" stroke="#C8412F" stroke-width="1.6"></circle>' +
+    '<text x="50" y="' + ty + '" text-anchor="middle" font-size="' + fs + '" font-weight="800" fill="#C8412F" font-family="Hiragino Mincho ProN, Yu Mincho, serif">' + e + '</text>' +
+    (sub ? '<text x="50" y="' + (ty + 18) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#C8412F">' + sub + '</text>' : '') + '</g></svg>';
+}
+/* スタンプ1つ目＝日本橋を出発。n こ目の知らせ */
+function tabiPonText(n) {
+  var P = TABI[0].pts, L = P.length, o = { big: n % 10 === 0 || n === L, n: n + 'こ目のスタンプ' + (n % 10 === 0 ? '！' : '') };
+  if (n > L) { o.t = '京都に着いたあとも、スタンプは数えています'; o.s = '次の旅を準備しています。お楽しみに。'; o.seal = '京都'; return o; }
+  var p = P[n - 1];
+  o.t = n === 1 ? '日本橋を出発しました' : n === L ? '京都・三条大橋に着きました' : tabiLabel(n - 1) + 'に着きました';
+  o.s = p[3] || (n % 10 === 0 ? n + '回、お店に来てくださいました。' : '');
+  if (p[3] && n % 10 === 0 && n !== L) o.s = n + '回、お店に来てくださいました。' + p[3];
+  o.seal = p[0];
+  return o;
+}
+function tabiMd(d) { var a = String(d || '').split('-'); return a.length === 3 ? parseInt(a[1], 10) + '/' + parseInt(a[2], 10) : ''; }
+/* ---- スタンプカード（10こで1枚）：キリのよい数で達成感を出す ---- */
+var CARD_N = 10;
+function tabiCard(n) { return { k: Math.floor(n / CARD_N) + 1, got: n % CARD_N, full: Math.floor(n / CARD_N) }; }
+function tabiSlotName(num) { var P = TABI[0].pts; return num <= P.length ? P[num - 1][0] : '印'; }
+/* カード1枚を描く：k枚目、list=押した日の一覧、n=通算 */
+function tabiCardHtml(k, n, list) {
+  var h = '';
+  for (var j = 1; j <= CARD_N; j++) {
+    var num = (k - 1) * CARD_N + j, got = num <= n, it = list[num - 1] || {};
+    h += '<div class="cd-s' + (got ? ' got' : (num === n + 1 ? ' nx' : '')) + '">' +
+      tabiSeal(tabiSlotName(num), got ? tabiMd(it.d) : '', !got, ((num * 7) % 11) - 5) + '<span>' + (num === n + 1 ? 'つぎ' : num) + '</span></div>';
+  }
+  return h;
+}
+function tabiCardLeft(n) { var c = tabiCard(n); return CARD_N - c.got; }
+/* 押したときの知らせ（10こごとに「カード満了」） */
+tabiPonText = function (n) {
+  var P = TABI[0].pts, L = P.length, c = tabiCard(n), o = {};
+  var place = n > L ? '' : (n === 1 ? '日本橋を出発しました' : n === L ? '京都・三条大橋に着きました' : tabiLabel(n - 1) + 'に着きました');
+  var hl = n <= L ? (P[n - 1][3] || '') : '';
+  o.seal = n > L ? '印' : P[n - 1][0];
+  if (n % CARD_N === 0) {
+    o.big = true; o.card = true;
+    o.n = 'カード' + c.full + '枚目、満了！';
+    o.t = n + '回、お店に来てくださいました';
+    o.s = (place ? place + '。' : '') + (hl || '次のカードも、いっしょに進みましょう。');
+  } else {
+    o.big = n === L;
+    o.n = 'カード' + c.k + '枚目・' + c.got + 'こ目';
+    o.t = place || n + 'こ目のスタンプ';
+    o.s = hl || (c.got === 5 ? '折り返しです。あと5こで、カードが1枚たまります。' : 'あと' + (CARD_N - c.got) + 'こで、カードが1枚たまります。');
+  }
+  if (n === L) o.s = hl;
+  return o;
+};
+/* 見せるカード：ちょうど満了したときは、次の空のカードではなく満了したカードを見せる */
+function tabiShowCard(n) { var c = tabiCard(n); return (c.got === 0 && c.full > 0) ? { k: c.full, got: CARD_N, done: true, full: c.full } : { k: c.k, got: c.got, done: false, full: c.full }; }
+function tabiManSeal(k) { return '<div class="cd-man">' + tabiSeal('満了', k + '枚目', false, -12) + '</div>'; }
+/* ===== 2026-09-28 教室の旅スタンプ・お誕生日（patch15） ===== */
+function stpBy() { return storeGet('kokosuma_stamp_by') || '神崎'; }
+function stpNamesRender() {
+  var box = document.getElementById('stp-names'); if (!box) return;
+  var cur = stpBy();
+  box.innerHTML = '';
+  ['神崎', '松田'].forEach(function (n) {
+    var b = document.createElement('button'); b.className = 'btn small ghost' + (n === cur ? ' sel' : ''); b.textContent = n;
+    b.onclick = function () { storeSet('kokosuma_stamp_by', n); document.getElementById('stp-by').value = n; stpNamesRender(); };
+    box.appendChild(b);
+  });
+  var inp = document.getElementById('stp-by'); if (inp && !inp.value) inp.value = cur;
+}
+function stampQrShow() {
+  var by = (document.getElementById('stp-by').value || '').trim().slice(0, 8);
+  if (by) storeSet('kokosuma_stamp_by', by);
+  var msg = document.getElementById('stp-msg'); msg.className = 'msg ok-msg'; msg.textContent = '用意しています…';
+  sbRpc('staff_stamp_code', { p_pass: pass() }).then(function (r) {
+    if (!(r && r.ok)) { msg.className = 'msg'; msg.textContent = (r && r.code === 'PGRST202') ? 'この機能は準備中です' : errText(r && r.error); return; }
+    msg.textContent = '';
+    var url = PORTAL_URL + '?stamp=' + r.code + (by ? '&by=' + encodeURIComponent(by) : '');
+    var qr = qrcode(0, 'M'); qr.addData(url); qr.make();
+    document.getElementById('stq-img').innerHTML = qr.createImgTag(8, 8).replace('<img ', '<img style="width:min(78vw,62vh);height:min(78vw,62vh);image-rendering:pixelated;" alt="スタンプのQR" ');
+    document.getElementById('stq-by').textContent = by ? by + 'が押します' : '';
+    var d = String(r.day || todayStr()).split('-');
+    document.getElementById('stq-day').textContent = parseInt(d[1], 10) + '月' + parseInt(d[2], 10) + '日だけ使えます（日付が変わると使えなくなります）';
+    document.getElementById('ovl-stq').classList.add('on');
+  }).catch(function () { msg.className = 'msg'; msg.textContent = errText(); });
+}
+function stampQrHide() { document.getElementById('ovl-stq').classList.remove('on'); }
+/* 会員の詳細：スタンプ */
+function stpDetail() {
+  var el = document.getElementById('d-stamp'), b = document.getElementById('d-stampbtn');
+  if (!el || !cur) return;
+  if (typeof cur.stamp_total === 'undefined') { el.textContent = 'この機能は準備中です'; b.disabled = true; bdSelect(null); return; }
+  var n = cur.stamp_total, a = tabiAt(n);
+  var cc = tabiCard(n);
+  el.textContent = '通算 ' + n + 'こ（' + cc.k + '枚目のカード ' + cc.got + '/10・たまったカード ' + cc.full + '枚）・' + (n === 0 ? 'まだ日本橋（スタート前）' : (a.done ? '京都に到着ずみ' : 'いまは ' + tabiLabel(a.i) + '（' + TABI[0].pts[a.i][2] + '）')) + (n > 0 && !a.done ? '・' + tabiNextText(n) : '');
+  b.disabled = !!cur.stamped_today || cur.status !== 'active';
+  b.textContent = cur.stamped_today ? '本日のスタンプは押してあります' : '本日のスタンプを押す（読み取れないとき）';
+  bdSelect(cur.birth_md);
+}
+function doStamp() {
+  setDMsg('押しています…', true);
+  sbRpc('staff_stamp', { p_pass: pass(), p_member: cur.id, p_by: stpBy() }).then(function (r) {
+    if (r && r.ok) { var o = tabiPonText(r.total); setDMsg(r.new_today ? 'スタンプを押しました（' + o.n + '・' + o.t + '）' : '本日のスタンプは押してあります', true); refreshAndReopen(cur.id); }
+    else setDMsg(errText(r && r.error), false);
+  }).catch(function () { setDMsg(errText(), false); });
+}
+/* お誕生日 */
+function bdSelect(md) {
+  var m = document.getElementById('d-bm'), d = document.getElementById('d-bd');
+  if (!m.options.length) {
+    m.innerHTML = '<option value="">—</option>' + Array.from({ length: 12 }, function (_, i) { return '<option value="' + ('0' + (i + 1)).slice(-2) + '">' + (i + 1) + '</option>'; }).join('');
+    d.innerHTML = '<option value="">—</option>' + Array.from({ length: 31 }, function (_, i) { return '<option value="' + ('0' + (i + 1)).slice(-2) + '">' + (i + 1) + '</option>'; }).join('');
+  }
+  var p = md ? md.split('-') : ['', ''];
+  m.value = p[0]; d.value = p[1];
+  document.getElementById('d-bnow').textContent = md ? '登録：' + parseInt(p[0], 10) + '月' + parseInt(p[1], 10) + '日' : '未登録';
+}
+function saveBirth(clear) {
+  var m = document.getElementById('d-bm').value, d = document.getElementById('d-bd').value;
+  if (!clear && !(m && d)) { setDMsg('月と日を選んでください', false); return; }
+  var md = clear ? '' : m + '-' + d;
+  sbRpc('staff_birth_set', { p_pass: pass(), p_member: cur.id, p_md: md }).then(function (r) {
+    if (r && r.ok) { setDMsg(clear ? 'お誕生日を削除しました' : 'お誕生日を保存しました', true); refreshAndReopen(cur.id); }
+    else setDMsg(r && r.error === 'bad_date' ? 'その日付は登録できません' : errText(r && r.error), false);
+  }).catch(function () { setDMsg(errText(), false); });
+}
+/* 誕生日まであと何日（本日=0） */
+function bdLeft(md) {
+  if (!md) return null;
+  var t = new Date(todayStr() + 'T00:00:00'), p = md.split('-');
+  var d = new Date(t.getFullYear(), parseInt(p[0], 10) - 1, parseInt(p[1], 10));
+  if (d < t) d = new Date(t.getFullYear() + 1, parseInt(p[0], 10) - 1, parseInt(p[1], 10));
+  return Math.round((d - t) / 86400000);
+}
+function bdChip(m) {
+  var L = bdLeft(m.birth_md); if (L === null || L > 7 || m.status === 'left') return '';
+  return ' <span class="chip bd">' + (L === 0 ? '本日お誕生日' : '誕生日 ' + tabiMd('x-' + m.birth_md)) + '</span>';
+}
+function bdCardRender() {
+  var card = document.getElementById('bd-card'); if (!card) return;
+  var up = members.filter(function (m) { var L = bdLeft(m.birth_md); return m.status !== 'left' && L !== null && L <= 14; })
+    .sort(function (a, b) { return bdLeft(a.birth_md) - bdLeft(b.birth_md); });
+  if (!up.length) { card.classList.add('hidden'); return; }
+  card.classList.remove('hidden');
+  document.getElementById('bd-list').innerHTML = up.map(function (m) {
+    var L = bdLeft(m.birth_md), p = m.birth_md.split('-');
+    return '<div class="bd-row" onclick="openDetail(' + m.id + ')"><b>' + parseInt(p[0], 10) + '/' + parseInt(p[1], 10) + '</b><span>' + esc(m.nickname) + 'さん（No.' + pad4(m.id) + '）</span><em>' + (L === 0 ? '本日' : 'あと' + L + '日') + '</em></div>';
+  }).join('');
+}
+(function () {
+  var _rl = renderList; renderList = function () { _rl.apply(this, arguments); bdCardRender(); };
+  var _od = openDetail; openDetail = function (id) { _od(id); stpDetail(); };
+  var _st = switchTab; switchTab = function (t) { _st(t); if (t === 'kyoshitsu') stpNamesRender(); };
+})();
+</script>
+</body>
+</html>
