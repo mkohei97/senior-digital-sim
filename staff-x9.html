@@ -91,7 +91,7 @@
   @media (max-width: 480px) { .tabs { gap: 4px; } .tabs .tab { font-size: 12.5px; padding: 10px 2px; white-space: nowrap; } }
   .formgrid.sa-grid { grid-template-columns: repeat(2, 1fr); } @media (min-width: 700px) { .formgrid.sa-grid { grid-template-columns: repeat(4, 1fr); } }
 
-  /* 店舗メニュー v1.0（2026-12-15） */
+  /* 店舗メニュー v1.1（2026-12-15） */
   .tabs .tab.ext { text-decoration: none; display: block; } .tabs .tab .ext-i { font-size: 12px; margin-left: 4px; opacity: .7; }
   .td-count { font-size: 14px; color: var(--sub); margin-left: 10px; }
   .trow { display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-top: 1px solid var(--line); cursor: pointer; }
@@ -218,6 +218,12 @@
 .rrow.rg .btn,.rrow.rg .chip{white-space:nowrap;flex:none}
 .rrow.rg > .st{display:flex;gap:6px;flex:none;margin-left:auto}
 @media (max-width:600px){.rrow.rg{flex-wrap:wrap;row-gap:6px}.rrow.rg.lh{flex-wrap:nowrap}}
+
+/* v1.1 会員の詳細 */
+#ovl-detail .sec > .sub{font-size:14px;color:var(--sub);margin:-2px 0 10px;line-height:1.5}
+#ovl-detail .sec.fold:not(.open) > .sub{display:none}
+#ovl-detail #d-reissue[hidden]{display:none!important}
+#d-checkin.done,#d-stampbtn.done{border:0;background:none;box-shadow:none;padding-left:0;color:var(--deep,#0B5D47);font-weight:700;opacity:1;cursor:default}
 </style>
 </head>
 <body>
@@ -370,7 +376,6 @@
         <div class="lk-head"><span class="chip c">接客</span><b>接客で使う道具</b><span class="hint">スタッフがお客様の前で開くもの</span></div>
         <div class="lk-item"><div><b>受付・会計</b><small>受付・予約・応対中・お客様の記録・お客様控えの印刷。@cocosuma.jp でログイン</small></div><a class="btn small ghost" href="https://script.google.com/a/macros/cocosuma.jp/s/AKfycbwJdP6fZbUAtamQUjhKTSkWVkEUo6OGB34jk53EhoSMg2OyJ0KcwC86JiDl_W5sarALIg/exec" target="_blank" rel="noopener">開く</a></div>
         <div class="lk-item"><div><b>サービスのご案内（タブレット）</b><small>メニューと料金。申し込み前にお客様と一緒に見る</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/annai-x11.html" target="_blank" rel="noopener">開く</a></div>
-        <div class="lk-item"><div><b>料金シミュレーション</b><small>プラン・買い方・総費用を並べる。1枚に印刷してお渡しできる</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/ryokin-sim-x7.html" target="_blank" rel="noopener">開く</a></div>
         <div class="lk-item"><div><b>料金・機種比較表</b><small>料金プランと機種の価格をお客様と一緒に比べる。店のアカウントでログインしたブラウザで開く</small></div><a class="btn small ghost" href="https://script.google.com/a/macros/cocosuma.jp/s/AKfycbyhUSSCFKgWwHBmdrY317oAhU6_a9Aj1Z40ggAVLge8JGIiT9glG5LWBd5dBTVQ025ykg/exec" target="_blank" rel="noopener">開く</a></div>
         <div class="lk-item"><div><b>みんなで脳活（教室の大画面）</b><small>クラブの最初の10分にテレビに映して使う。今週の話題・ご当地クイズ・スタンプのQRも</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/kyoshitsu-x12.html" target="_blank" rel="noopener">開く</a></div>
 <div class="lk-item"><div><b>大人の脳活クラブの進行（講師の画面）</b><small>今週の力を選んでクラブを開始・各タブレットの進み具合の確認・終了</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/club-x15.html" target="_blank" rel="noopener">開く</a></div>
@@ -407,7 +412,7 @@
     <div class="msg" id="d-msg"></div>
 
     <div class="sec" id="d-jishu">
-      <div class="t">自習の様子（声かけの材料・ご本人には点数を見せない）</div>
+      <div class="t">自習の様子</div><div class="sub">声かけの材料。ご本人には点数を見せない</div>
       <div id="j-body" style="font-size:15px;color:var(--sub);">読み込んでいます…</div>
     </div>
 
@@ -417,41 +422,44 @@
     </div>
 
     <div class="sec">
-      <div class="t">本日の来店の記録（会員証をかざし忘れたとき。当日中のみ）</div>
+      <div class="t">本日の来店の記録</div><div class="sub">会員証をかざし忘れたときに。当日中のみ</div>
       <button class="btn ghost" id="d-checkin" onclick="doCheckin()">本日の来店を記録する</button>
     </div>
 
     <div class="sec">
-      <div class="t">スタンプカード（来店1日につき1つ・10個で1枚・東海道五十三次の旅）</div>
+      <div class="t">スタンプカード</div><div class="sub">来店1日につき1つ・10個で1枚（東海道五十三次の旅）</div>
       <div id="d-stamp" style="font-size:15px;margin-bottom:8px;"></div>
       <button class="btn ghost" id="d-stampbtn" onclick="doStamp()">本日のスタンプを押す（読み取れないとき）</button>
     </div>
 
     <div class="sec">
-      <div class="t">お誕生日（月日のみ・お祝いの声かけ用）<span id="d-bnow" style="font-weight:400;margin-left:8px;"></span></div>
+      <div class="t">お誕生日<span id="d-bnow" style="font-weight:400;margin-left:8px;"></span></div>
+      <div class="sub">月日のみ。お祝いの声かけに使う</div>
       <div class="bdsel"><select id="d-bm"></select>月<select id="d-bd"></select>日
         <button class="btn small" onclick="saveBirth()">保存</button><button class="btn small ghost" onclick="saveBirth(true)">消す</button></div>
     </div>
 
     <div class="sec">
-      <div class="t">会員証（QRと会員カード）</div>
+      <div class="t">会員証</div><div class="sub">QRの表示と、会員カードの印刷</div>
       <div class="row">
         <button class="btn ghost" onclick="showQr()">QRを表示する</button>
         <button class="btn ghost" id="d-card" onclick="printCard()">会員カードを印刷</button>
       </div>
       <div id="qrbox"></div>
-      <div id="d-reissue" hidden style="margin-top:14px;">
-        <div class="t">QRの再発行（会員カードを紛失したとき。今のQRと会員カードは使えなくなります）</div>
-        <button class="btn small warn" onclick="reissueQr()">QRを再発行する</button>
-      </div>
     </div>
 
     <div class="sec">
-      <div class="t">会員番号でログインするときの確認（電話番号の下4桁）<span id="d-tel4now" style="font-weight:400;margin-left:8px;"></span></div>
+      <div class="t">会員番号でログインするときの確認<span id="d-tel4now" style="font-weight:400;margin-left:8px;"></span></div>
+      <div class="sub">電話番号の下4桁</div>
       <div class="bdsel">
         <input type="text" id="d-tel4" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="例: 1234" autocomplete="off" style="width:130px;">
         <button class="btn small" onclick="saveTel4()">保存</button><button class="btn small ghost" onclick="saveTel4(true)">消す</button>
       </div>
+    </div>
+
+    <div class="sec" id="d-reissue" hidden>
+      <div class="t">QRの再発行</div><div class="sub">会員カードを紛失したときだけ。今のQRと会員カードは使えなくなります</div>
+      <button class="btn small warn" onclick="reissueQr()">QRを再発行する</button>
     </div>
 
     <div class="sec">
@@ -2920,7 +2928,7 @@ function openDetail(id) {
     '<span>入会 <b>' + (cur.joined_on || '—') + '</b></span>' +
     '<span>通算来店 <b>' + cur.total_visits + '回</b></span>' +
     '<span>最終来店 <b>' + (cur.last_on || 'なし') + '</b></span>' +
-    '<span>今月 来店<b>' + cur.month_visits + '</b>・自習<b>' + (Math.round(cur.month_minutes / 6) / 10) + 'h</b></span>' +
+    '<span>今月 来店<b>' + cur.month_visits + '回</b>・自習<b>' + (Math.round(cur.month_minutes / 6) / 10) + '時間</b></span>' +
     (cur.left_on ? '<span>退会日 <b>' + cur.left_on + '</b></span>' : '');
   document.getElementById('d-msg').textContent = '';
   document.getElementById('d-msg').className = 'msg';
@@ -2943,7 +2951,8 @@ function openDetail(id) {
   /* 打刻ボタン */
   var ck = document.getElementById('d-checkin');
   ck.disabled = !!cur.visited_today || cur.status !== 'active';
-  ck.textContent = cur.visited_today ? '本日の来店は記録済みです' : '本日の来店を記録する';
+  ck.textContent = cur.visited_today ? '✓ 本日の来店は記録済み' : '本日の来店を記録する';
+  ck.classList.toggle('done', !!cur.visited_today);
   /* 状態 */
   var st = document.getElementById('d-status');
   st.innerHTML = '';
@@ -3016,7 +3025,8 @@ function refreshAndReopen(id) {
   }).catch(function () {});
 }
 function showQr() {
-  setDMsg('発行しています…', true);
+  if (!cur || cur.status !== 'active') { setDMsg('在籍の会員のみ表示できます（休会・退会の方は、先に下の「状態の変更」で在籍に戻してください）', false); return; }
+  setDMsg('表示しています…', true);
   sbRpc('member_register', { p_pass: pass(), p_id: cur.id, p_nickname: '' }).then(function (r) {
     if (r && r.ok) {
       setDMsg('ご本人のスマホで読み取ってください', true);
@@ -3114,7 +3124,7 @@ function loadJishu(id) {
     var dm = {}; (r.domains || []).forEach(function (x) { dm[x.d] = x; });
     var rows = J_DOM.map(function (d) {
       var x = dm[d[0]];
-      if (!x) return '<div class="jrow"><b>' + d[1] + '</b><span class="jbar"></span><span class="jv none">まだ</span></div>';
+      if (!x) return '<div class="jrow"><b>' + d[1] + '</b><span class="jbar"></span><span class="jv none">未実施</span></div>';
       var trend = x.recent < x.dan - 1 ? '<em class="dn">最近 レベル' + x.recent + '</em>' : '';
       return '<div class="jrow"><b>' + d[1] + '</b><span class="jbar"><i class="f" style="width:' + x.first * 10 + '%"></i><i class="n" style="width:' + x.dan * 10 + '%"></i></span>' +
         '<span class="jv">' + 'レベル' + x.first + '→<b>' + x.dan + '</b>' + trend + '</span><span class="jd">' + (x.last_on ? x.last_on.slice(5).replace('-', '/') : '') + '</span></div>';
@@ -3127,7 +3137,7 @@ function loadJishu(id) {
       .sort(function (a, b) { return (b.x.dan - b.x.first) - (a.x.dan - a.x.first); });
     if (ups[0]) tips.push('「' + ups[0].d[3] + '、上達していますね」（' + ups[0].d[1] + ' 開始時 レベル' + ups[0].x.first + '→現在 レベル' + ups[0].x.dan + ')');
     var low = J_DOM.map(function (d) { return { d: d, dan: dm[d[0]] ? dm[d[0]].dan : 0 }; }).sort(function (a, b) { return a.dan - b.dan; })[0];
-    if (low) tips.push('「次は『' + low.d[3] + '』をやってみませんか」' + (low.dan ? '(' + low.d[1] + 'が一番の伸ばしどころ）' : '（まだ手つかず）'));
+    if (low) tips.push('「次は『' + low.d[3] + '』をやってみませんか」' + (low.dan ? '(' + low.d[1] + 'が一番の伸ばしどころ）' : '（未実施）'));
     var notPr = learned.filter(function (c) { return !pr.some(function (p) { return p.theme_id === c; }); });
     if (notPr.length) tips.push('「講座でやったところ、タブレットでも復習できますよ」（習ったのに未練習のテーマ ' + notPr.length + ')');
     var slump = J_DOM.filter(function (d) { var x = dm[d[0]]; return x && x.recent < x.dan - 1; });
@@ -3135,9 +3145,9 @@ function loadJishu(id) {
     var tipHtml = tips.length ? '<div class="jtips"><b>声かけの一言（候補）</b>' + tips.map(function (t) { return '<div>・' + esc(t) + '</div>'; }).join('') + '</div>' : '';
     var pick = r.pick;
     var sel = '<select id="j-pick" style="width:auto;font-size:15px;padding:7px 8px;">' + J_ACTS.map(function (a) { return '<option value="' + a[0] + '"' + (pick && pick.game === a[0] ? ' selected' : '') + '>' + a[1] + '</option>'; }).join('') + '</select>';
-    var pickHtml = '<div class="jpick"><b>次回の「本日のメニュー」に1つ入れる</b><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:6px;">' + sel +
+    var pickHtml = '<div class="jpick"><b>次回の「本日のメニュー」に1つ追加</b><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:6px;">' + sel +
       '<input type="text" id="j-note" maxlength="30" placeholder="ひとこと（任意・画面に表示されます）" value="' + esc(pick ? pick.note : '') + '" style="max-width:260px;font-size:15px;padding:7px 10px;">' +
-      '<button class="btn small ghost" onclick="saveJPick()">入れる</button></div>' +
+      '<button class="btn small ghost" onclick="saveJPick()">追加する</button></div>' +
       (pick ? '<div style="font-size:14px;color:var(--sub);margin-top:4px;">現在設定されています（' + String(pick.on).slice(5, 10).replace('-', '/') + '）。ご本人がその種目に取り組むと、メニューから外れます</div>' : '') + '</div>';
     el.innerHTML = '<div class="jhd">脳トレのレベル（開始時→現在・下がらない）　今月 ' + (r.month_sessions || 0) + '回</div>' + rows + sumaho + tipHtml + pickHtml;
   }).catch(function () { el.textContent = '記録を読めませんでした'; });
@@ -3286,7 +3296,7 @@ function menuInit() {
   if (u) u.remove();
   /* 会員の詳細：毎日使うものを上に・たまに使うものは畳む */
   var box = document.querySelector('#ovl-detail .sheet, #ovl-detail > div'), secs = [].slice.call(document.querySelectorAll('#ovl-detail .sec'));
-  var order = ['会員証', '本日の来店の記録', 'スタンプカード', '自習の様子'], fold = ['コース変更', 'お誕生日', '会員番号でログイン', '状態の変更'];
+  var order = ['会員証', '本日の来店の記録', 'スタンプカード', '自習の様子'], fold = ['コース変更', 'お誕生日', '会員番号でログイン', 'QRの再発行', '状態の変更'];
   var key = function (e) { var t = e.querySelector('.t'); return t ? t.textContent : ''; };
   var last = secs[secs.length - 1].nextSibling, par = secs[0].parentNode;
   var sorted = []; order.forEach(function (w) { secs.forEach(function (e) { if (key(e).indexOf(w) === 0) sorted.push(e); }); });
@@ -3743,9 +3753,10 @@ function stpDetail() {
   if (typeof cur.stamp_total === 'undefined') { el.textContent = 'この機能は準備中です'; b.disabled = true; bdSelect(null); return; }
   var n = cur.stamp_total, a = tabiAt(n);
   var cc = tabiCard(n);
-  el.textContent = '通算 ' + n + 'こ（' + cc.k + '枚目のカード ' + cc.got + '/10・たまったカード ' + cc.full + '枚）・' + (n === 0 ? 'まだ日本橋（スタート前）' : (a.done ? '京都に到着ずみ' : 'いまは ' + tabiLabel(a.i) + '（' + TABI[0].pts[a.i][2] + '）')) + (n > 0 && !a.done ? '・' + tabiNextText(n) : '');
+  el.textContent = '通算 ' + n + '個（' + cc.k + '枚目のカード ' + cc.got + '/10・たまったカード ' + cc.full + '枚）・' + (n === 0 ? '日本橋（出発前）' : (a.done ? '京都に到着済み' : '現在 ' + tabiLabel(a.i) + '（' + TABI[0].pts[a.i][2] + '）')) + (n > 0 && !a.done ? '・' + tabiNextText(n).replace(/(\d+)こ/g, '$1個') : '');
   b.disabled = !!cur.stamped_today || cur.status !== 'active';
-  b.textContent = cur.stamped_today ? '本日のスタンプは押してあります' : '本日のスタンプを押す（読み取れないとき）';
+  b.textContent = cur.stamped_today ? '✓ 本日のスタンプは押印済み' : '本日のスタンプを押す（読み取れないとき）';
+  b.classList.toggle('done', !!cur.stamped_today);
   bdSelect(cur.birth_md);
 }
 function doStamp() {
