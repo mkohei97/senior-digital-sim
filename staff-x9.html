@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="ver" content="2026-11-14a">
-<title>ここスマ スタッフ画面</title>
+<title>ここスマ 店舗メニュー</title>
 <style>
   :root {
     --brand: #11866D; --brand-edge: #0A6350; --deep: #0B4F42;
@@ -17,7 +17,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
          background: var(--bg); color: var(--ink); font-size: 17px; line-height: 1.6; }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 18px 16px 60px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 18px 16px 60px; }
   h1 { font-size: 21px; display: flex; align-items: center; gap: 10px; }
   h1 .badge { font-size: 13px; background: var(--deep); color: #fff; border-radius: 999px; padding: 3px 12px; font-weight: 600; }
   .sub { color: var(--sub); font-size: 14px; margin-top: 2px; }
@@ -90,6 +90,87 @@
   .tabs .tab.on { background: var(--deep); color: #fff; border-color: var(--deep); }
   @media (max-width: 480px) { .tabs { gap: 4px; } .tabs .tab { font-size: 12.5px; padding: 10px 2px; white-space: nowrap; } }
   .formgrid.sa-grid { grid-template-columns: repeat(2, 1fr); } @media (min-width: 700px) { .formgrid.sa-grid { grid-template-columns: repeat(4, 1fr); } }
+
+  /* 店舗メニュー v1.0（2026-12-15） */
+  .tabs .tab.ext { text-decoration: none; display: block; } .tabs .tab .ext-i { font-size: 12px; margin-left: 4px; opacity: .7; }
+  .td-count { font-size: 14px; color: var(--sub); margin-left: 10px; }
+  .trow { display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-top: 1px solid var(--line); cursor: pointer; }
+  .trow:first-child { border-top: none; } .trow .tm { font-weight: 700; font-size: 17px; min-width: 112px; font-variant-numeric: tabular-nums; }
+  .trow .kd { font-size: 12.5px; font-weight: 700; border-radius: 6px; padding: 3px 8px; white-space: nowrap; }
+  .trow .kd.k { background: var(--pale); color: var(--deep); } .trow .kd.s { background: var(--blue-pale); color: var(--blue); }
+  .trow .wh { font-weight: 700; } .trow .sb { color: var(--sub); font-size: 14px; } .trow .go { margin-left: auto; color: var(--sub); font-size: 18px; }
+  .scene { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 12px; }
+  @media (max-width: 900px) { .scene { grid-template-columns: repeat(2, 1fr); } }
+  .scn { background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 16px 12px 14px; text-align: left; cursor: pointer; font: inherit; color: inherit; text-decoration: none; display: flex; flex-direction: column; gap: 4px; min-height: 118px; }
+  .scn:active { transform: translateY(1px); } .scn svg { width: 30px; height: 30px; fill: none; stroke: var(--deep); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 6px; }
+  .scn b { font-size: 16.5px; } .scn span { font-size: 13px; color: var(--sub); line-height: 1.4; }
+  #pane-kyoshitsu .srow .addrow { display: none; } #pane-kyoshitsu .srow.adding .addrow { display: flex; }
+  .head.hg { display: grid; grid-template-columns: 64px 1fr auto auto; align-items: center; column-gap: 14px; } .head.hg.yt { grid-template-columns: 128px 56px 1fr auto auto auto; }
+  .head.hg .c-tm { font-size: 18px; font-variant-numeric: tabular-nums; } .head.hg .c-dt { font-size: 15.5px; font-weight: 700; color: var(--ink); } .head.hg .tt { font-size: 17px; }
+  .head.hg .c-cap { margin-left: 0; font-size: 14px; color: var(--sub); white-space: nowrap; } .head.hg .c-cap b { font-size: 16px; color: var(--ink); }
+  .hbtn { padding: 6px 12px !important; font-size: 13.5px !important; border-radius: 8px !important; }
+  .rrow.rg > .c-nm { flex: 0 0 11em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rrow.rg > .c-no { flex: 0 0 5em; color: var(--sub); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  #pane-sodan .rrow .sd-time { flex: 0 0 122px; font-variant-numeric: tabular-nums; } #pane-sodan .rrow .sd-svc { flex: 0 0 13em; color: var(--deep); font-weight: 700; } #pane-sodan .rrow .sd-who { flex: 0 0 12em; }
+  .sa-grid input, .sa-grid select, .seg { height: 48px; box-sizing: border-box; width: 100%; font-size: 16px; }
+  .sa-grid input[type="date"] { font-family: inherit; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); -webkit-appearance: none; appearance: none; }
+  .sa-grid input[type="text"] { padding: 0 14px; } .sa-grid select { padding: 0 12px; } .sa-grid label { display: block; white-space: nowrap; }
+  .seg { display: flex; border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; } .seg button { flex: 1; border: none; background: #fff; font: inherit; font-weight: 700; color: var(--sub); cursor: pointer; } .seg button.on { background: var(--deep); color: #fff; }
+  @media (max-width: 600px) { .head.hg, .head.hg.yt { grid-template-columns: auto 1fr auto; row-gap: 6px; } .head.hg .tt { grid-column: 1 / -1; order: 5; } .rrow.rg > .c-nm { flex-basis: 7em; } #pane-sodan .rrow .sd-svc, #pane-sodan .rrow .sd-who { flex-basis: auto; } }
+  #pane-sodan .rrow { display: grid !important; grid-template-columns: 122px minmax(0, 1fr) minmax(0, 1fr) auto; grid-template-areas: "tm svc who st" ". meta meta st"; column-gap: 14px; row-gap: 2px; align-items: center; padding: 10px 0; }
+  #pane-sodan .rrow .sd-time { grid-area: tm; } #pane-sodan .rrow .sd-svc { grid-area: svc; } #pane-sodan .rrow .sd-who { grid-area: who; } #pane-sodan .rrow .sd-who span { margin-left: 8px; } #pane-sodan .rrow .st { grid-area: st; margin-left: 0; }
+  #pane-sodan .rrow .sd-meta { grid-area: meta; display: flex; gap: 8px; align-items: center; }
+  @media (max-width: 600px) { #pane-sodan .rrow { grid-template-columns: 1fr auto; grid-template-areas: "tm st" "svc st" "who who" "meta meta"; } }
+  .trow { display: grid; grid-template-columns: 126px 96px minmax(0, 1.15fr) minmax(0, 1fr) 14px; column-gap: 12px; align-items: center; }
+  .trow .tm { min-width: 0; } .trow .kd { justify-self: start; } .trow .wh, .trow .sb { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .trow .go { margin-left: 0; justify-self: end; }
+  #pane-sodan .rrow { grid-template-columns: 126px minmax(0, 1.15fr) minmax(0, 1fr) 104px; } #pane-sodan .rrow .st { justify-self: end; }
+  .head.hg { grid-template-columns: 64px minmax(0, 1fr) 150px 64px; } .head.hg.yt { grid-template-columns: 126px 56px minmax(0, 1fr) 190px 64px 64px; }
+  .head.hg .c-cap { text-align: right; } .head.hg .hbtn { justify-self: end; }
+  @media (max-width: 600px) {
+    .trow { grid-template-columns: auto 1fr 14px; grid-template-areas: "tm kd go" "wh wh wh" "sb sb sb"; row-gap: 3px; } .trow .tm { grid-area: tm; } .trow .kd { grid-area: kd; } .trow .go { grid-area: go; } .trow .wh { grid-area: wh; white-space: normal; } .trow .sb { grid-area: sb; white-space: normal; }
+    .head.hg { grid-template-columns: auto 1fr auto; } .head.hg.yt { grid-template-columns: auto auto 1fr; } .head.hg .c-cap { text-align: left; }
+    #pane-sodan .rrow { grid-template-columns: 1fr auto; }
+  }
+  .lh { font-size: 12.5px !important; font-weight: 700; color: var(--sub); cursor: default !important; }
+  .lh b, .lh span { font-size: 12.5px !important; font-weight: 700 !important; color: var(--sub) !important; }
+  .trow { height: 60px; padding: 0 4px; } .trow.lh { height: 32px; border-top: none; border-bottom: 1.5px solid var(--line); } .trow.lh + .trow { border-top: none; }
+  #pane-sodan .rrow { grid-template-columns: 126px minmax(0, 1.2fr) minmax(0, 1fr) 96px 96px 110px; grid-template-areas: "tm svc who src no st"; height: 60px; padding: 0; }
+  #pane-sodan .rrow .sd-meta { display: contents; } #pane-sodan .rrow .sd-meta > :nth-child(1) { grid-area: src; justify-self: start; } #pane-sodan .rrow .sd-no { grid-area: no; color: var(--sub); font-size: 14px; font-variant-numeric: tabular-nums; }
+  #pane-sodan .rrow .sd-meta > :nth-child(3) { grid-area: st; justify-self: end; }
+  #pane-sodan .rrow.lh.sdh { height: 32px; padding: 0 15px; border-top: none; margin-top: 6px; }
+  .head.hg { min-height: 56px; } .head.hg.lh.kyh { min-height: 32px; padding: 0 15px; margin-top: 6px; }
+  .rrow.rg { min-height: 60px; padding: 0; } .rrow.rg.lh { min-height: 30px; border-top: 1px dashed var(--line); } .rrow.rg.lh .st { margin-left: auto; padding-right: 6px; }
+  .mrow { display: grid; grid-template-columns: 84px minmax(0, 1fr) 84px 96px 96px 96px; column-gap: 12px; align-items: center; min-height: 60px; padding: 0 6px; }
+  .mrow .no { width: auto; } .mrow .nm { min-width: 0; } .mrow .mn { text-align: right; font-size: 15px; font-variant-numeric: tabular-nums; } .mrow.lh { min-height: 32px; border-bottom: 1.5px solid var(--line); } .mrow.lh:active { background: none; }
+  @media (max-width: 600px) {
+    .trow { height: auto; min-height: 60px; padding: 8px 4px; } .trow.lh { display: none; }
+    #pane-sodan .rrow { height: auto; min-height: 60px; padding: 8px 0; grid-template-columns: 1fr auto auto; grid-template-areas: "tm src st" "svc svc st" "who who no"; } #pane-sodan .rrow.lh.sdh, .head.hg.lh.kyh, .rrow.rg.lh { display: none !important; }
+    .mrow { grid-template-columns: 70px minmax(0, 1fr) auto auto; } .mrow .mx { display: none; }
+  }
+  .srow .head.hg { display: grid; grid-template-columns: 64px minmax(0, 1fr) 150px 64px; align-items: center; column-gap: 14px; }
+  .srow .head.hg.yt { grid-template-columns: 126px 56px minmax(0, 1fr) 190px 64px 64px; }
+  .srow .head.hg .chip.left { grid-column: 2; justify-self: end; }
+  .rrow.rg > .c-nm { flex: 0 0 178px; } .rrow.rg > .c-no { flex: 0 0 130px; white-space: nowrap; }
+  @media (max-width: 600px) { .rrow.rg > .c-nm { flex-basis: 7em; } .srow .head.hg { grid-template-columns: auto 1fr auto; row-gap: 6px; } .srow .head.hg.yt { grid-template-columns: auto auto 1fr; } .srow .head.hg .tt { grid-column: 1 / -1; order: 5; } .rrow.rg > .c-no { flex-basis: auto; } }
+  #pane-kaiin #daicho-link, #pane-kaiin #tenpo-link { display: none !important; }
+  .tb { margin-top: 8px; } .tb .tr { display: grid; grid-template-columns: 126px minmax(0, 1.2fr) minmax(0, 1fr) 96px 96px 172px; column-gap: 12px; align-items: center; height: 56px; padding: 0 8px; border-top: 1px solid var(--line); font-size: 15.5px; }
+  .tb .tr.th { height: 32px; border-top: none; border-bottom: 1.5px solid var(--line); font-size: 12.5px; font-weight: 700; color: var(--sub); } .tb .tr.th + .tr { border-top: none; }
+  .tb .tr.band { display: flex; gap: 10px; height: 36px; background: var(--bg); border-top: none; border-radius: 8px; margin-top: 8px; font-size: 14.5px; } .tb .tr.band + .tr { border-top: none; }
+  .tb .bd-today { font-size: 12px; font-weight: 700; color: var(--deep); background: var(--pale); border-radius: 6px; padding: 2px 8px; } .tb .bd-n { margin-left: auto; color: var(--sub); font-size: 13.5px; }
+  .tb .tm { font-weight: 700; font-variant-numeric: tabular-nums; } .tb .sv, .tb .wh { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tb .wh small { color: var(--sub); font-size: 13px; margin-left: 8px; }
+  .tb .sr, .tb .no { color: var(--sub); font-size: 14px; font-variant-numeric: tabular-nums; } .tb .op { justify-self: end; color: var(--sub); font-size: 14px; }
+  .tb .tr.off span { color: #8A8F94; } .tb .tr.off .tm { text-decoration: line-through; }
+  .lnk { height: 36px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; font: inherit; font-size: 14px; font-weight: 700; color: var(--deep); cursor: pointer; white-space: nowrap; } .lnk.ask { background: #8A6D1F; border-color: #8A6D1F; color: #fff; }
+  @media (max-width: 600px) { .tb .tr { grid-template-columns: 1fr auto; grid-template-areas: "tm op" "sv op" "wh no"; height: auto; padding: 8px 4px; row-gap: 2px; } .tb .tr.th { display: none; } .tb .tm { grid-area: tm; } .tb .sv { grid-area: sv; } .tb .wh { grid-area: wh; } .tb .no { grid-area: no; } .tb .op { grid-area: op; } .tb .sr { display: none; } .tb .tr.band { height: 34px; padding: 0 8px; } }
+  .sec.fold > .t { cursor: pointer; display: flex; align-items: center; } .sec.fold > .t::after { content: '開く ▾'; margin-left: auto; font-weight: 400; font-size: 13px; color: var(--sub); }
+  .sec.fold.open > .t::after { content: '閉じる ▴'; } .sec.fold:not(.open) > :not(.t) { display: none !important; }
+  .trow .kd.s { color: #0A4FA0; }
+  @media (max-width: 600px) {
+    .tabs { overflow-x: auto; padding-bottom: 2px; } .tabs .tab { flex: 0 0 auto; padding: 10px 12px; font-size: 14px; }
+    .trow { flex-wrap: wrap; row-gap: 4px; } .trow .tm { min-width: 0; } .trow .go { order: 2; } .trow .wh { order: 3; flex-basis: 100%; } .trow .sb { order: 4; flex-basis: 100%; }
+    h1 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; } .demo-bar { margin: 0; white-space: nowrap; font-size: 12px; padding: 4px 10px; }
+  }
+  .demo-bar { background: #1F2A37; color: #fff; font-size: 13.5px; padding: 6px 14px; border-radius: 10px; display: inline-block; margin-left: 10px; vertical-align: middle; }
+  details.fold-card > summary { cursor: pointer; font-weight: 700; font-size: 17px; list-style: none; } details.fold-card > summary::after { content: ' ▾'; color: var(--sub); font-weight: 400; }
   .rrow.sd-off b, .rrow.sd-off span { color: #6B6B6B !important; } .rrow.sd-off .sd-time { text-decoration: line-through; }
   /* コマカード */
   .srow { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-top: 10px; background: #fff; }
@@ -132,12 +213,17 @@
   #ovl-stq .t1 { font-size: 26px; font-weight: 800; color: #C8412F; } #ovl-stq .t2 { font-size: 18px; color: #333; }
   #ovl-stq .t3 { font-size: 15px; color: var(--sub); }
   .bdsel { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; } .bdsel select { width: 84px; }
+
+/* v0.5 */
+.rrow.rg .btn,.rrow.rg .chip{white-space:nowrap;flex:none}
+.rrow.rg > .st{display:flex;gap:6px;flex:none;margin-left:auto}
+@media (max-width:600px){.rrow.rg{flex-wrap:wrap;row-gap:6px}.rrow.rg.lh{flex-wrap:nowrap}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>ここスマ <span class="badge">スタッフ画面</span></h1>
-  <div class="sub">会員・教室・スマホ相談の予約を扱う画面。本名と電話番号は入力しません（顧客リストで管理）</div>
+  <h1>ここスマ <span class="badge">店舗メニュー</span></h1>
+  <div class="sub"></div>
 
   <!-- パスコード -->
   <div class="card" id="gate">
@@ -152,13 +238,30 @@
   <!-- 本体 -->
   <div id="main" class="hidden">
     <div class="tabs">
-      <div class="tab on" id="tab-kaiin" onclick="switchTab('kaiin')">会員</div>
-      <div class="tab" id="tab-kyoshitsu" onclick="switchTab('kyoshitsu')">今日の教室</div>
+      <div class="tab on" id="tab-today" onclick="switchTab('today')">本日の予定</div>
       <div class="tab" id="tab-sodan" onclick="switchTab('sodan')">スマホ相談</div>
-      <div class="tab" id="tab-yotei" onclick="switchTab('yotei')">開催予定</div>
-      <div class="tab" id="tab-link" onclick="switchTab('link')">リンク</div>
+      <div class="tab" id="tab-kyoshitsu" onclick="switchTab('kyoshitsu')">教室</div>
+      <div class="tab" id="tab-kaiin" onclick="switchTab('kaiin')">会員管理</div>
+      <a class="tab ext" id="tab-outai" href="#" target="_blank" rel="noopener">受付・会計<span class="ext-i">↗</span></a>
+      <a class="tab ext" id="tab-hikaku" href="https://script.google.com/a/macros/cocosuma.jp/s/AKfycbyhUSSCFKgWwHBmdrY317oAhU6_a9Aj1Z40ggAVLge8JGIiT9glG5LWBd5dBTVQ025ykg/exec" target="_blank" rel="noopener">料金・機種比較<span class="ext-i">↗</span></a>
+      <div class="tab" id="tab-settings" onclick="switchTab('settings')">道具・設定</div>
     </div>
-    <div id="pane-kaiin">
+    <div id="pane-today">
+      <div class="card">
+        <div class="row"><b style="font-size:18px;" id="td-date"></b><span class="td-count" id="td-count"></span><button class="btn small" style="margin-left:auto;" onclick="loadToday()">更新</button></div>
+        <div id="td-list"></div>
+        <div class="msg" id="td-msg"></div>
+      </div>
+      <div class="scene">
+        <button class="scn" onclick="sceneTel()"><svg viewBox="0 0 24 24"><path d="M6.6 3h3l1.5 4.5-2 1.6a12 12 0 0 0 5.8 5.8l1.6-2L21 14.4v3A2.6 2.6 0 0 1 18.4 20 15.4 15.4 0 0 1 3 5.6 2.6 2.6 0 0 1 5.6 3z"/></svg><b>予約の登録</b><span>電話・店頭の分</span></button>
+        <a class="scn" id="scn-outai" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><b>受付・会計</b><span>応対の記録・お会計</span></a>
+        <button class="scn" onclick="switchTab('kyoshitsu')"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 15l2.3 2.2L15.5 13"/></svg><b>教室の出席</b><span>本日の教室の名簿</span></button>
+        <button class="scn" onclick="switchTab('kaiin');openRegister()"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16a3.4 3.4 0 0 1 6.4 0M15 10h3.5M15 13.5h3.5"/></svg><b>入会の登録</b><span>会員番号とQRを発行</span></button>
+        <a class="scn" href="https://kokosuma-internal.mk0907.workers.dev/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 8V3.5h10V8M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="7" y="13.5" width="10" height="7" rx="1"/></svg><b>印刷</b><span>掲示物・案内カード</span></a>
+      </div>
+    </div>
+    <div id="pane-settings" class="hidden"></div>
+    <div id="pane-kaiin" class="hidden">
     <div class="toolbar">
       <input type="text" id="q" placeholder="会員番号・呼び名で絞り込み" oninput="renderList()">
       <button class="btn small" onclick="loadList()">更新</button>
@@ -178,7 +281,7 @@
     <div class="note"><b>在籍</b>＝利用中／<b>休会</b>＝休止中（記録は残る）／<b>退会</b>＝退会した方（退会日を記録）</div>
     </div>
 
-    <!-- 今日の教室（講師画面） -->
+    <!-- 本日の教室（講師画面） -->
     <div id="pane-kyoshitsu" class="hidden">
       <div class="card">
         <b style="font-size:18px;">スタンプのQR（教室で）</b><span style="font-size:14px;color:var(--sub);margin-left:8px;">会員証ページの「スタンプを押す」で読み取ると、スタンプが1つ押されます（来店1日につき1つ）</span>
@@ -197,7 +300,7 @@
     <!-- 相談の予約（スマホ相談。2026-12-14） -->
     <div id="pane-sodan" class="hidden">
       <div class="card">
-        <div class="row"><b style="font-size:18px;">スマホ相談の予約</b><span style="font-size:14px;color:var(--sub);margin-left:8px;" id="sd-range"></span><button class="btn small" style="margin-left:auto;" onclick="loadSodan()">更新</button></div>
+        <div class="row"><b style="font-size:18px;">スマホ相談の予約</b><span style="font-size:14px;color:var(--sub);margin-left:8px;" id="sd-range"></span><button class="btn small ghost" style="margin-left:auto;" onclick="sceneTel()">予約を登録</button><button class="btn small" style="margin-left:8px;" onclick="loadSodan()">更新</button></div>
         <div id="sd-list"></div>
         <div class="msg" id="sd-msg"></div>
       </div>
@@ -207,13 +310,13 @@
           <div><label>日付</label><input type="date" id="sa-date" onchange="sdTimes()"></div>
           <div><label>開始時刻</label><select id="sa-time"></select></div>
           <div style="grid-column: span 2;"><label>ご用件</label><select id="sa-svc"></select></div>
-          <div><label>会員番号</label><input type="number" id="sa-mem" placeholder="会員の方" min="1" max="9999"></div>
-          <div><label>呼び名</label><input type="text" id="sa-label" maxlength="10" placeholder="会員でない方" autocomplete="off"></div>
+          <div><label>お客様</label><div class="seg" id="sa-seg"><button type="button" class="on" onclick="sdWho('m')">会員</button><button type="button" onclick="sdWho('g')">一般</button></div></div>
+          <div id="sa-who-m"><label>会員の呼び名</label><select id="sa-mem"><option value="">選択してください</option></select></div><div id="sa-who-g" class="hidden"><label>呼び名（10文字まで）</label><input type="text" id="sa-label" maxlength="10" placeholder="例：ヤマダ" autocomplete="off"></div>
           <div style="grid-column: span 2; display:flex; justify-content:flex-end; align-items:flex-end;"><button class="btn" onclick="sdAdd()">この内容で予約を登録</button></div>
         </div>
         <div class="msg" id="sa-msg"></div>
       </div>
-      <div class="note">会員でない方のお名前と電話番号は、<b>顧客リストの<span style="white-space:nowrap;">「予約の連絡先」</span></b>で予約番号から確認できます <a id="sd-daicho" href="#" target="_blank" rel="noopener" style="color:var(--deep);font-weight:700;white-space:nowrap;display:inline-block;">顧客リストを開く</a></div>
+      <div class="note">一般のお客様のお名前と電話番号は、<b>顧客リストの<span style="white-space:nowrap;">「予約の連絡先」</span></b>で予約番号から確認できます <a id="sd-daicho" href="#" target="_blank" rel="noopener" style="color:var(--deep);font-weight:700;white-space:nowrap;display:inline-block;">顧客リストを開く</a></div>
     </div>
 
     <!-- 開催予定 -->
@@ -265,7 +368,7 @@
       </div>
       <div class="card lk">
         <div class="lk-head"><span class="chip c">接客</span><b>接客で使う道具</b><span class="hint">スタッフがお客様の前で開くもの</span></div>
-        <div class="lk-item"><div><b>受付・記録</b><small>受付・予約・応対中・お客様の記録・お客様控えの印刷。@cocosuma.jp でログイン</small></div><a class="btn small ghost" href="https://script.google.com/a/macros/cocosuma.jp/s/AKfycbwJdP6fZbUAtamQUjhKTSkWVkEUo6OGB34jk53EhoSMg2OyJ0KcwC86JiDl_W5sarALIg/exec" target="_blank" rel="noopener">開く</a></div>
+        <div class="lk-item"><div><b>受付・会計</b><small>受付・予約・応対中・お客様の記録・お客様控えの印刷。@cocosuma.jp でログイン</small></div><a class="btn small ghost" href="https://script.google.com/a/macros/cocosuma.jp/s/AKfycbwJdP6fZbUAtamQUjhKTSkWVkEUo6OGB34jk53EhoSMg2OyJ0KcwC86JiDl_W5sarALIg/exec" target="_blank" rel="noopener">開く</a></div>
         <div class="lk-item"><div><b>サービスのご案内（タブレット）</b><small>メニューと料金。申し込み前にお客様と一緒に見る</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/annai-x11.html" target="_blank" rel="noopener">開く</a></div>
         <div class="lk-item"><div><b>料金シミュレーション</b><small>プラン・買い方・総費用を並べる。1枚に印刷してお渡しできる</small></div><a class="btn small ghost" href="https://my.cocosuma.jp/ryokin-sim-x7.html" target="_blank" rel="noopener">開く</a></div>
         <div class="lk-item"><div><b>料金・機種比較表</b><small>料金プランと機種の価格をお客様と一緒に比べる。店のアカウントでログインしたブラウザで開く</small></div><a class="btn small ghost" href="https://script.google.com/a/macros/cocosuma.jp/s/AKfycbyhUSSCFKgWwHBmdrY317oAhU6_a9Aj1Z40ggAVLge8JGIiT9glG5LWBd5dBTVQ025ykg/exec" target="_blank" rel="noopener">開く</a></div>
@@ -278,7 +381,7 @@
         <div class="lk-item"><div><b>思い出ムービー・検品</b><small>預かった写真と動画の確認。試作</small></div><a class="btn small ghost" href="https://omoide-movie.mk0907.workers.dev/admin.html" target="_blank" rel="noopener">開く</a></div>
       </div>
       <div class="card lk">
-        <div class="lk-head"><span class="chip paused">記録</span><b>店の記録</b><span class="hint">普段は受付・記録から入力する。直接開くのは訂正と点検のとき</span></div>
+        <div class="lk-head"><span class="chip paused">記録</span><b>店の記録</b><span class="hint">普段は「受付・会計」から入力する。直接開くのは訂正と点検のとき</span></div>
         <div class="lk-item"><div><b>顧客リスト</b><small>本名・連絡先はここだけ（ほかの記録とは番号で対応）</small></div><a class="btn small ghost" href="https://docs.google.com/spreadsheets/d/1L25RGC8GvbW5ULgsDrWxgkpoAzOtg5IS6Zr1xpdbVpc/edit" target="_blank" rel="noopener">開く</a></div>
         <div class="lk-item"><div><b>記録ブック</b><small>回線・端末・サポートの記録。番号のみで本名なし</small></div><a class="btn small ghost" href="https://docs.google.com/spreadsheets/d/1wphJkAto5GR0aisWjKBahZP7jypnnJseXG3ITFaZG24/edit" target="_blank" rel="noopener">開く</a></div>
         <div class="lk-item"><div><b>来店・自習の控え</b><small>来店と自習の記録の写し（15分おきに自動）。直接は書き込まない</small></div><a class="btn small ghost" href="https://docs.google.com/spreadsheets/d/1xoi8ODDGZ4jOUmJMGU9kXWB0KjpHA6CVpOFkLeEQs68/edit" target="_blank" rel="noopener">開く</a></div>
@@ -291,7 +394,7 @@
         <div class="lk-item"><div><b>公式ホームページ</b><small>公開中（cocosuma.jp）。お知らせ・教室の予定・お問い合わせ</small></div><a class="btn small ghost" href="https://cocosuma.jp/?staff=1" target="_blank" rel="noopener">開く</a></div>
         <div class="lk-item"><div><b>Supabase</b><small>障害のときと、データベースを変更するときのみ。店のGoogleアカウントでログイン</small></div><a class="btn small ghost" href="https://supabase.com/dashboard/project/kravngifhbxywmpoydur" target="_blank" rel="noopener">開く</a></div>
       </div>
-      <div class="note" style="margin-top:14px;"><!-- この一覧の正本は 00_全体管理「08_成果物とURLの地図」。新しい画面を作ったら08の注記とここの両方に足す -->このスタッフ画面のURLは、公開ページに載せない</div>
+      <div class="note" style="margin-top:14px;"><!-- この一覧の正本は 00_全体管理「08_成果物とURLの地図」。新しい画面を作ったら08の注記とここの両方に足す -->この画面のURLは、公開ページに載せない</div>
     </div>
   </div>
 </div>
@@ -314,14 +417,14 @@
     </div>
 
     <div class="sec">
-      <div class="t">今日の来店の記録（会員証をかざし忘れたとき。当日中のみ）</div>
-      <button class="btn ghost" id="d-checkin" onclick="doCheckin()">今日の来店を記録する</button>
+      <div class="t">本日の来店の記録（会員証をかざし忘れたとき。当日中のみ）</div>
+      <button class="btn ghost" id="d-checkin" onclick="doCheckin()">本日の来店を記録する</button>
     </div>
 
     <div class="sec">
       <div class="t">スタンプカード（来店1日につき1つ・10個で1枚・東海道五十三次の旅）</div>
       <div id="d-stamp" style="font-size:15px;margin-bottom:8px;"></div>
-      <button class="btn ghost" id="d-stampbtn" onclick="doStamp()">今日のスタンプを押す（読み取れないとき）</button>
+      <button class="btn ghost" id="d-stampbtn" onclick="doStamp()">本日のスタンプを押す（読み取れないとき）</button>
     </div>
 
     <div class="sec">
@@ -372,7 +475,7 @@
 <div class="ovl" id="ovl-reg">
   <div class="sheet">
     <h2>新規登録<button class="close" onclick="closeOvl('ovl-reg')">閉じる ✕</button></h2>
-    <div class="note" style="margin:0 0 12px;">先に受付・記録でこの方を探してください（電話番号の下4桁）。すでに<b>会員番号が登録されていれば、新規登録はしません</b>（会員証の再表示は、一覧からその方を開いて「QRを表示する」）</div>
+    <div class="note" style="margin:0 0 12px;">先に「受付・会計」でこの方を探してください（電話番号の下4桁）。すでに<b>会員番号が登録されていれば、新規登録はしません</b>（会員証の再表示は、一覧からその方を開いて「QRを表示する」）</div>
     <label>会員番号（次の番号が自動で入力されています。普段は変更しません）</label>
     <input type="number" id="r-id" min="1" max="9999" placeholder="例: 1">
     <label>呼び名（カタカナなど・本名でなくてよい）</label>
@@ -2750,6 +2853,7 @@ function gateIn() {
   }).catch(function () { document.getElementById('gate-msg').textContent = errText(); });
 }
 function enter(listResult) {
+  menuInit();
   document.getElementById('gate').classList.add('hidden');
   document.getElementById('main').classList.remove('hidden');
   var dl = document.getElementById('daicho-link');
@@ -2758,6 +2862,7 @@ function enter(listResult) {
   if (tl) { if (TENPO_URL) tl.href = TENPO_URL; else tl.classList.add('hidden'); }
   if (listResult) { members = listResult.members; renderList(); }
   else loadList();
+  switchTab('today');
 }
 
 /* ---- 一覧 ---- */
@@ -2789,15 +2894,15 @@ function renderList() {
     var chips = '';
     if (m.status === 'paused') chips += '<span class="chip paused">休会</span> ';
     if (m.status === 'left') chips += '<span class="chip left">退会</span> ';
-    if (m.visited_today) chips += '<span class="chip today">今日来店</span>';
+    if (m.visited_today) chips += '<span class="chip today">本日来店</span>';
     chips += bdChip(m);
     html += '<div class="mrow" onclick="openDetail(' + m.id + ')">' +
       '<span class="no">No.' + pad4(m.id) + '</span>' +
       '<span class="nm">' + esc(m.nickname) + 'さん ' + chips + '</span>' +
-      '<span class="meta"><span class="chip c">' + (COURSE_NAME[m.course] || m.course) + '</span><br>' +
-      '今月 来店' + m.month_visits + '・自習' + (Math.round(m.month_minutes / 6) / 10) + 'h/通算' + m.total_visits + '</span></div>';
+      '<span class="mc"><span class="chip c">' + (COURSE_NAME[m.course] || m.course) + '</span></span>' +
+      '<span class="mn">' + m.month_visits + '回</span><span class="mn mx">' + (Math.round(m.month_minutes / 6) / 10) + '時間</span><span class="mn mx">' + m.total_visits + '回</span></div>';
   });
-  el.innerHTML = html || '<div style="padding:18px 6px; color:var(--sub);">該当する会員がいません</div>';
+  el.innerHTML = html ? '<div class="mrow lh"><span>会員番号</span><span>呼び名</span><span>コース</span><span class="mn">今月の来店</span><span class="mn mx">今月の自習</span><span class="mn mx">通算の来店</span></div>' + html : '<div style="padding:18px 6px; color:var(--sub);">該当する会員がいません</div>';
   var act = members.filter(function (m) { return m.status === 'active'; }).length;
   document.getElementById('count').textContent = '在籍 ' + act + '名/全 ' + members.length + '名';
 }
@@ -2806,6 +2911,7 @@ function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { retur
 /* ---- 詳細 ---- */
 var cur = null;
 function openDetail(id) {
+  [].forEach.call(document.querySelectorAll('#ovl-detail .sec.fold'), function (e) { e.classList.remove('open'); });
   cur = members.find(function (m) { return m.id === id; });
   if (!cur) return;
   document.getElementById('d-name').textContent = cur.nickname + 'さん（No.' + pad4(cur.id) + '）';
@@ -2837,7 +2943,7 @@ function openDetail(id) {
   /* 打刻ボタン */
   var ck = document.getElementById('d-checkin');
   ck.disabled = !!cur.visited_today || cur.status !== 'active';
-  ck.textContent = cur.visited_today ? '今日の来店は記録済みです' : '今日の来店を記録する';
+  ck.textContent = cur.visited_today ? '本日の来店は記録済みです' : '本日の来店を記録する';
   /* 状態 */
   var st = document.getElementById('d-status');
   st.innerHTML = '';
@@ -2855,7 +2961,7 @@ function openDetail(id) {
         return;
       }
       window.__leftConfirm = null;
-      doUpdate({ p_status: 'left' }, '退会として記録しました（退会日：今日）');
+      doUpdate({ p_status: 'left' }, '退会として記録しました（退会日：本日）');
     });
   }
   openOvl('ovl-detail');
@@ -2887,8 +2993,8 @@ function doCheckin() {
   setDMsg('記録しています…', true);
   sbRpc('staff_checkin', { p_pass: pass(), p_id: cur.id }).then(function (r) {
     if (r && r.ok) {
-      setDMsg(r.new_today ? '来店を記録しました（今日で' + r.visit_count + '回目のご来店）' +
-              (r.milestone ? ' ★' + r.milestone + '回の節目です！' : '') : '今日の来店は記録済みでした', true);
+      setDMsg(r.new_today ? '来店を記録しました（本日で' + r.visit_count + '回目のご来店）' +
+              (r.milestone ? ' ★' + r.milestone + '回の節目です！' : '') : '本日の来店は記録済みでした', true);
       refreshAndReopen(cur.id);
     } else setDMsg(errText(r && r.error), false);
   }).catch(function () { setDMsg(errText(), false); });
@@ -3014,7 +3120,7 @@ function loadJishu(id) {
         '<span class="jv">' + 'レベル' + x.first + '→<b>' + x.dan + '</b>' + trend + '</span><span class="jd">' + (x.last_on ? x.last_on.slice(5).replace('-', '/') : '') + '</span></div>';
     }).join('');
     var pr = r.practice || [], learned = r.learned || [], marked = r.marked || [];
-    var sumaho = '<div class="jsum">スマホ習得：練習したテーマ <b>' + pr.length + '</b>・講座で習った <b>' + learned.length + '</b>・ご本人が「できる」を押した <b>' + marked.length + '</b></div>';
+    var sumaho = '<div class="jsum">スマホの練習：練習したテーマ <b>' + pr.length + '</b>・講座で習った <b>' + learned.length + '</b>・ご本人が「できる」を押した <b>' + marked.length + '</b></div>';
     /* 声かけの一言（候補） */
     var tips = [];
     var ups = J_DOM.map(function (d) { var x = dm[d[0]]; return x && x.dan > x.first && jDays(x.last_on) <= 30 ? { d: d, x: x } : null; }).filter(Boolean)
@@ -3029,7 +3135,7 @@ function loadJishu(id) {
     var tipHtml = tips.length ? '<div class="jtips"><b>声かけの一言（候補）</b>' + tips.map(function (t) { return '<div>・' + esc(t) + '</div>'; }).join('') + '</div>' : '';
     var pick = r.pick;
     var sel = '<select id="j-pick" style="width:auto;font-size:15px;padding:7px 8px;">' + J_ACTS.map(function (a) { return '<option value="' + a[0] + '"' + (pick && pick.game === a[0] ? ' selected' : '') + '>' + a[1] + '</option>'; }).join('') + '</select>';
-    var pickHtml = '<div class="jpick"><b>次回の「今日のメニュー」に1つ入れる</b><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:6px;">' + sel +
+    var pickHtml = '<div class="jpick"><b>次回の「本日のメニュー」に1つ入れる</b><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:6px;">' + sel +
       '<input type="text" id="j-note" maxlength="30" placeholder="ひとこと（任意・画面に表示されます）" value="' + esc(pick ? pick.note : '') + '" style="max-width:260px;font-size:15px;padding:7px 10px;">' +
       '<button class="btn small ghost" onclick="saveJPick()">入れる</button></div>' +
       (pick ? '<div style="font-size:14px;color:var(--sub);margin-top:4px;">現在設定されています（' + String(pick.on).slice(5, 10).replace('-', '/') + '）。ご本人がその種目に取り組むと、メニューから外れます</div>' : '') + '</div>';
@@ -3128,14 +3234,66 @@ document.getElementById('gate-pass').addEventListener('keydown', function (e) { 
 
 /* ---- タブ ---- */
 function switchTab(t) {
-  ['kaiin', 'kyoshitsu', 'sodan', 'yotei', 'link'].forEach(function (k) {
+  ['today', 'sodan', 'kyoshitsu', 'kaiin', 'settings'].forEach(function (k) {
     document.getElementById('tab-' + k).classList.toggle('on', k === t);
     document.getElementById('pane-' + k).classList.toggle('hidden', k !== t);
   });
-  if (t === 'kyoshitsu') loadKyoshitsu();
+  if (t === 'today') loadToday();
+  if (t === 'kyoshitsu') { loadKyoshitsu(); loadYotei(); }
   if (t === 'sodan') loadSodan();
-  if (t === 'yotei') loadYotei();
+  if (t === 'settings') loadYotei();
+  window.scrollTo(0, 0);
 }
+/* ---- 店舗メニュー：本日（教室とスマホ相談を時刻の順に1つに） ---- */
+function tglAdd(btn) { var r = btn.closest('.srow'); r.classList.toggle('adding'); btn.textContent = r.classList.contains('adding') ? '閉じる' : '追加'; }
+function mdw(d) { var x = new Date(d + 'T12:00:00'); return (x.getMonth() + 1) + '月' + x.getDate() + '日（' + ['日','月','火','水','木','金','土'][x.getDay()] + '）'; }
+function sceneTel() { switchTab('sodan'); var bx = document.getElementById('sa-box'); if (bx) bx.open = true; setTimeout(function () { var c = document.getElementById('sa-date'); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 300); }
+function loadToday() {
+  var t = todayStr(), d = new Date(), msg = document.getElementById('td-msg'), el = document.getElementById('td-list');
+  document.getElementById('td-date').textContent = (d.getMonth() + 1) + '月' + d.getDate() + '日（' + SD_WD[d.getDay()] + '）';
+  msg.textContent = '';
+  Promise.all([sbRpc('staff_sessions', { p_pass: pass(), p_from: t, p_to: t }), sbRpc('staff_appt_list', { p_pass: pass(), p_from: t, p_to: t })]).then(function (rs) {
+    var a = rs[0], b = rs[1];
+    if (!(a && a.ok)) { msg.textContent = errText(a && a.error); return; }
+    var rows = [];
+    (a.sessions || []).forEach(function (x) { if (x.status === 'cancelled') return; var st = String(x.start_time).slice(0, 5).replace(/^0/, ''); rows.push({ k: 'k', m: parseInt(st, 10) * 60 + parseInt(st.split(':')[1], 10), tm: st, wh: x.title || '（講座未定）', sb: '予約 ' + takenOf(x) + '/' + x.capacity + '名' }); });
+    ((b && b.appts) || []).forEach(function (x) { if (x.status === 'cancelled') return; var j = sdJst(x.starts_at); rows.push({ k: 's', m: parseInt(j.hm, 10) * 60 + parseInt(j.hm.split(':')[1], 10), tm: j.hm + '〜' + sdEnd(x.starts_at, x.minutes), wh: x.service, sb: x.member_id ? (x.nickname || '') + 'さん（No.' + pad4(x.member_id) + '）' : (x.label ? x.label + 'さん' : '一般のお客様') + '・予約番号 ' + x.no }); });
+    rows.sort(function (p, q) { return p.m - q.m; });
+    var nk = rows.filter(function (r) { return r.k === 'k'; }).length, ns = rows.length - nk;
+    document.getElementById('td-count').textContent = '教室 ' + nk + '件・スマホ相談 ' + ns + '件';
+    if (!rows.length) { el.innerHTML = '<div style="padding:14px 4px; color:var(--sub);">本日の予定はありません</div>'; return; }
+    el.innerHTML = '<div class="trow lh"><span>時刻</span><span>区分</span><span>内容</span><span>予約・お客様</span><span></span></div>' + rows.map(function (r) {
+      return '<div class="trow" onclick="switchTab(\'' + (r.k === 'k' ? 'kyoshitsu' : 'sodan') + '\')"><span class="tm">' + r.tm + '</span><span class="kd ' + r.k + '">' + (r.k === 'k' ? '教室' : 'スマホ相談') + '</span><span class="wh">' + esc(r.wh) + '</span><span class="sb">' + esc(r.sb) + '</span><span class="go">›</span></div>';
+    }).join('');
+  }).catch(function () { msg.textContent = errText(); });
+}
+setInterval(function () { var p = document.getElementById('pane-today'), m = document.getElementById('main'); if (p && m && !m.classList.contains('hidden') && !p.classList.contains('hidden') && !document.querySelector('.ovl.on')) loadToday(); }, 60000);
+/* ---- 画面の組み替え（開催予定とリンクを、教室と道具・設定へ） ---- */
+function menuInit() {
+  var yt = document.getElementById('pane-yotei'), lk = document.getElementById('pane-link'), ky = document.getElementById('pane-kyoshitsu'), st = document.getElementById('pane-settings');
+  if (!yt || yt.dataset.moved) return; yt.dataset.moved = '1';
+  var cards = [].slice.call(yt.children).filter(function (c) { return c.classList.contains('card'); });
+  var note = ky.querySelector('.note');
+  var qr = ky.querySelector('.card'); if (qr && qr.querySelector('#stp-names')) ky.insertBefore(qr, note || null);
+  if (cards[0]) ky.insertBefore(cards[0], qr && qr.parentNode === ky ? qr : (note || null));
+  if (cards[1]) { var dt = document.createElement('details'); dt.className = 'card fold-card'; dt.id = 'yt-edit'; var sm = document.createElement('summary'); var b = cards[1].querySelector('b'); sm.textContent = b ? b.textContent : '開催予定の登録・変更'; if (b) b.remove(); dt.appendChild(sm); while (cards[1].firstChild) dt.appendChild(cards[1].firstChild); cards[1].remove(); ky.insertBefore(dt, note || null); }
+  var h = document.createElement('div'); h.className = 'card'; h.innerHTML = '<b style="font-size:17px;">道具の一覧</b>'; st.appendChild(h);
+  while (lk.firstChild) st.appendChild(lk.firstChild);
+  h.remove();
+  if (cards[2]) st.appendChild(cards[2]);
+  var fg = document.querySelector('#pane-sodan .sa-grid'); if (fg) { var fc = fg.closest('.card'), d2 = document.createElement('details'); d2.className = 'card fold-card'; d2.id = 'sa-box'; var s2 = document.createElement('summary'), b2 = fc.querySelector('b'); s2.textContent = b2 ? b2.textContent : '電話・店頭の予約登録'; if (b2) b2.remove(); d2.appendChild(s2); while (fc.firstChild) d2.appendChild(fc.firstChild); fc.parentNode.replaceChild(d2, fc); }
+  var u = document.getElementById('uketsuke-link'); ['tab-outai', 'scn-outai'].forEach(function (id) { var e = document.getElementById(id); if (e && u) e.href = u.href; });
+  if (u) u.remove();
+  /* 会員の詳細：毎日使うものを上に・たまに使うものは畳む */
+  var box = document.querySelector('#ovl-detail .sheet, #ovl-detail > div'), secs = [].slice.call(document.querySelectorAll('#ovl-detail .sec'));
+  var order = ['会員証', '本日の来店の記録', 'スタンプカード', '自習の様子'], fold = ['コース変更', 'お誕生日', '会員番号でログイン', '状態の変更'];
+  var key = function (e) { var t = e.querySelector('.t'); return t ? t.textContent : ''; };
+  var last = secs[secs.length - 1].nextSibling, par = secs[0].parentNode;
+  var sorted = []; order.forEach(function (w) { secs.forEach(function (e) { if (key(e).indexOf(w) === 0) sorted.push(e); }); });
+  secs.forEach(function (e) { if (sorted.indexOf(e) < 0) sorted.push(e); });
+  sorted.forEach(function (e) { par.insertBefore(e, last); if (fold.some(function (w) { return key(e).indexOf(w) === 0; })) { e.classList.add('fold'); e.querySelector('.t').addEventListener('click', function () { e.classList.toggle('open'); }); } });
+}
+
 function todayStr() {
   var d = new Date();
   return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
@@ -3147,40 +3305,39 @@ function plusDays(n) {
 var courses = [];
 var STATUS_JA = { reserved: '予約', attended: '出席', absent: '欠席' };
 
-/* ---- 今日の教室（講師画面） ---- */
+/* ---- 本日の教室（講師画面） ---- */
 function loadKyoshitsu() {
   var t = todayStr();
-  document.getElementById('ky-date').textContent = t.replace(/-/g, '/') + ' の教室';
+  var kd = new Date(); document.getElementById('ky-date').textContent = (kd.getMonth() + 1) + '月' + kd.getDate() + '日（' + SD_WD[kd.getDay()] + '）の教室';
   document.getElementById('ky-msg').textContent = '';
   sbRpc('staff_sessions', { p_pass: pass(), p_from: t, p_to: t }).then(function (r) {
     if (!(r && r.ok)) { document.getElementById('ky-msg').textContent = errText(r && r.error); return; }
     courses = r.courses || [];
     var el = document.getElementById('ky-list');
-    if (!r.sessions.length) { el.innerHTML = '<div style="padding:14px 4px; color:var(--sub);">今日の開催予定はありません</div>'; return; }
-    var html = '';
+    if (!r.sessions.length) { el.innerHTML = '<div style="padding:14px 4px; color:var(--sub);">本日の開催予定はありません</div>'; return; }
+    var html = '<div class="head hg lh kyh"><span>時刻</span><span>講座</span><span class="c-cap">予約人数</span><span></span></div>';
     r.sessions.forEach(function (s) {
       var taken = takenOf(s);
-      html += '<div class="srow"><div class="head"><b>' + s.start_time + '</b><span>' + esc(s.slot) + '</span>' +
+      html += '<div class="srow"><div class="head hg"><b class="c-tm">' + String(s.start_time).slice(0, 5).replace(/^0/, '') + '</b>' +
         '<span class="tt">' + esc(s.title || '（講座未定）') + '</span>' +
         (s.status === 'cancelled' ? '<span class="chip left">中止</span>' : '') +
-        '<span class="cap">' + taken + '/' + s.capacity + '名</span></div>';
+        '<span class="cap c-cap">予約 <b>' + taken + '</b>/' + s.capacity + '名</span><button class="btn small ghost hbtn" onclick="tglAdd(this)">追加</button></div>';
+      if (s.roster.length || (s.walkins || []).length) html += '<div class="rrow rg lh"><span class="c-nm">呼び名</span><span class="c-no">会員番号・区分</span><span class="st">出欠</span></div>';
       s.roster.forEach(function (x) {
-        html += '<div class="rrow"><b>' + esc(x.nickname) + 'さん</b><span style="color:var(--sub); font-size:13px;">No.' + pad4(x.member_id) +
+        html += '<div class="rrow rg"><b class="c-nm">' + esc(x.nickname) + 'さん</b><span class="c-no">No.' + pad4(x.member_id) +
           (x.extra ? '・<span style="color:#8A6D1F;">追加受講</span>' : '') + '</span>' +
           '<span class="st">' +
-          '<button class="btn small ghost' + (x.status === 'attended' ? ' on' : '') + '" onclick="doAttend(' + x.reservation_id + ', \'attended\')">出席</button>' +
-          '<button class="btn small ghost' + (x.status === 'absent' ? ' on ab' : '') + '" onclick="doAttend(' + x.reservation_id + ', \'absent\')">欠席</button>' +
-          (x.status !== 'reserved' ? '<button class="btn small ghost" onclick="doAttend(' + x.reservation_id + ', \'reserved\')">戻す</button>' : '') +
+          '<button class="btn small ghost' + (x.status === 'attended' ? ' on' : '') + '" onclick="doAttend(' + x.reservation_id + ', \'' + (x.status === 'attended' ? 'reserved' : 'attended') + '\')">出席</button>' +
+          '<button class="btn small ghost' + (x.status === 'absent' ? ' on ab' : '') + '" onclick="doAttend(' + x.reservation_id + ', \'' + (x.status === 'absent' ? 'reserved' : 'absent') + '\')">欠席</button>' +
           '</span></div>';
       });
       (s.walkins || []).forEach(function (w) {
-        html += '<div class="rrow"><b>' + (w.label ? esc(w.label) + 'さん' : KIND_NAME[w.kind] + 'の方') + '</b>' +
+        html += '<div class="rrow rg"><b class="c-nm">' + (w.label ? esc(w.label) + 'さん' : KIND_NAME[w.kind] + 'の方') + '</b>' +
           '<span class="chip wk">' + KIND_NAME[w.kind] + '</span>' +
           '<span style="color:var(--sub); font-size:13px;">' + (w.source === 'phone' ? '電話' : w.source === 'web' ? 'ネット' : '店頭') + '</span>' +
           '<span class="st">' +
-          '<button class="btn small ghost' + (w.status === 'attended' ? ' on' : '') + '" onclick="doWalkin(' + w.walkin_id + ', \'attended\', \'ky\')">出席</button>' +
-          '<button class="btn small ghost' + (w.status === 'absent' ? ' on ab' : '') + '" onclick="doWalkin(' + w.walkin_id + ', \'absent\', \'ky\')">欠席</button>' +
-          (w.status !== 'reserved' ? '<button class="btn small ghost" onclick="doWalkin(' + w.walkin_id + ', \'reserved\', \'ky\')">戻す</button>' : '') +
+          '<button class="btn small ghost' + (w.status === 'attended' ? ' on' : '') + '" onclick="doWalkin(' + w.walkin_id + ', \'' + (w.status === 'attended' ? 'reserved' : 'attended') + '\', \'ky\')">出席</button>' +
+          '<button class="btn small ghost' + (w.status === 'absent' ? ' on ab' : '') + '" onclick="doWalkin(' + w.walkin_id + ', \'' + (w.status === 'absent' ? 'reserved' : 'absent') + '\', \'ky\')">欠席</button>' +
           '<button class="btn small ghost" onclick="doWalkin(' + w.walkin_id + ', \'cancelled\', \'ky\')">キャンセル</button>' +
           '</span></div>';
       });
@@ -3200,7 +3357,7 @@ function sdEnd(ts, min) { return sdJst(new Date(new Date(ts).getTime() + (min ||
 function loadSodan() {
   var t = todayStr(), msg = document.getElementById('sd-msg'), el = document.getElementById('sd-list');
   msg.textContent = '';
-  document.getElementById('sd-range').textContent = '今日から' + SD_DAYS + '日先まで';
+  document.getElementById('sd-range').textContent = '本日から' + SD_DAYS + '日先まで';
   var dl = document.getElementById('daicho-link'), sl = document.getElementById('sd-daicho'); if (dl && sl) sl.href = dl.href;
   sbRpc('staff_appt_list', { p_pass: pass(), p_from: t, p_to: plusDays(SD_DAYS) }).then(function (r) {
     if (!(r && r.ok)) { msg.textContent = errText(r && r.error); return; }
@@ -3208,28 +3365,21 @@ function loadSodan() {
     sdForm();
     var list = r.appts || [];
     if (!list.length) { el.innerHTML = '<div style="padding:14px 4px; color:var(--sub);">予約はありません</div>'; return; }
-    var html = '', day = '', open = false;
+    var html = '<div class="tb"><div class="tr th"><span>時刻</span><span>ご用件</span><span>お客様</span><span>受付</span><span>予約番号</span><span></span></div>', day = '';
     list.forEach(function (a) {
       var j = sdJst(a.starts_at), off = a.status === 'cancelled';
       if (j.ymd !== day) {
-        if (open) html += '</div>';
         var n = list.filter(function (x) { return sdJst(x.starts_at).ymd === j.ymd && x.status !== 'cancelled'; }).length;
-        html += '<div class="srow"><div class="head"><b>' + j.md + '</b>' + (j.ymd === t ? '<span class="chip today">今日</span>' : '') + '<span class="cap">' + n + '件</span></div>';
-        day = j.ymd; open = true;
+        html += '<div class="tr band"><b>' + j.md + '</b>' + (j.ymd === t ? '<span class="bd-today">本日</span>' : '') + '<span class="bd-n">' + n + '件</span></div>';
+        day = j.ymd;
       }
-      var who = a.member_id ? '<b>' + esc(a.nickname || '') + 'さん</b><span style="color:var(--sub); font-size:13px;">No.' + pad4(a.member_id) + '</span>'
-        : '<b>' + (a.label ? esc(a.label) + 'さん' : '会員でない方') + '</b>';
-      html += '<div class="rrow' + (off ? ' sd-off' : '') + '" style="flex-wrap:wrap;">' +
-        '<b class="sd-time" style="min-width:108px;">' + j.hm + '〜' + sdEnd(a.starts_at, a.minutes) + '</b>' +
-        '<span style="color:var(--deep);font-weight:700;">' + esc(a.service) + '</span>' + who +
-        '<span style="color:var(--sub); font-size:13px;">予約番号 ' + esc(a.no) + '・' + (a.source === 'staff' ? '店で受付' : 'ネット') + '</span>' +
-        (off ? '<span class="chip left" style="color:#555 !important;">キャンセル済み</span>' : a.status === 'done' ? '<span class="chip c">来店済み</span>' : a.status === 'noshow' ? '<span class="chip paused">来店なし</span>' : '') +
-        '<span class="st">' + (off ? ''
-          : '<button class="btn small ghost' + (sdAsk === a.no ? ' on ab' : '') + '" onclick="sdSet(\'' + esc(a.no) + '\', \'cancelled\')">' + (sdAsk === a.no ? 'もう一度押すとキャンセル' : 'キャンセル') + '</button>') +
-        '</span></div>';
+      var who = a.member_id ? esc(a.nickname || '') + 'さん<small>No.' + pad4(a.member_id) + '</small>' : (a.label ? esc(a.label) + 'さん<small>一般</small>' : '一般のお客様');
+      var op = off ? 'キャンセル済み' : a.status === 'done' ? '来店済み' : a.status === 'noshow' ? '来店なし'
+        : '<button class="lnk' + (sdAsk === a.no ? ' ask' : '') + '" onclick="sdSet(\'' + esc(a.no) + '\', \'cancelled\')">' + (sdAsk === a.no ? 'もう一度押すと確定' : 'キャンセル') + '</button>';
+      html += '<div class="tr' + (off ? ' off' : '') + '"><span class="tm">' + j.hm + '〜' + sdEnd(a.starts_at, a.minutes) + '</span><span class="sv">' + esc(a.service) + '</span><span class="wh">' + who + '</span>' +
+        '<span class="sr">' + (a.source === 'staff' ? '電話・店頭' : 'ネット') + '</span><span class="no">' + esc(a.no) + '</span><span class="op">' + op + '</span></div>';
     });
-    if (open) html += '</div>';
-    el.innerHTML = html;
+    el.innerHTML = html + '</div>';
   }).catch(function () { msg.textContent = errText(); });
 }
 var sdHours = [], sdSvcs = [];
@@ -3237,6 +3387,7 @@ function sdHm(m) { return Math.floor(m / 60) + ':' + ('0' + (m % 60)).slice(-2);
 function sdForm() {
   var d = document.getElementById('sa-date'), sv = document.getElementById('sa-svc');
   if (!d.value) d.value = todayStr();
+  var ms = document.getElementById('sa-mem'); if (ms.options.length <= 1) ms.innerHTML = '<option value="">選択してください</option>' + (members || []).filter(function (x) { return x.status !== 'left'; }).map(function (x) { return '<option value="' + x.id + '">' + esc(x.nickname) + 'さん（No.' + pad4(x.id) + '）</option>'; }).join('');
   if (!sv.options.length) sv.innerHTML = sdSvcs.map(function (x) { return '<option value="' + esc(x.key) + '">' + esc(x.name) + '（' + x.minutes + '分）</option>'; }).join('');
   sdTimes();
 }
@@ -3248,6 +3399,8 @@ function sdTimes() {
   else { var a = h ? h.start_min : 600, b = h ? h.end_min : 1080; for (var m = a; m + 30 <= b; m += 30) html += '<option value="' + sdHm(m) + '">' + sdHm(m) + '</option>'; }
   sel.innerHTML = html; if (keep) sel.value = keep; if (!sel.value && sel.options.length) sel.selectedIndex = 0;
 }
+var sdWhoNow = 'm';
+function sdWho(w) { sdWhoNow = w; document.getElementById('sa-who-m').classList.toggle('hidden', w !== 'm'); document.getElementById('sa-who-g').classList.toggle('hidden', w !== 'g'); var bs = document.querySelectorAll('#sa-seg button'); bs[0].classList.toggle('on', w === 'm'); bs[1].classList.toggle('on', w === 'g'); }
 function sdErr(e) {
   if (e === 'closed') return 'その日は定休日です';
   if (e === 'out_of_hours') return '営業時間に収まりません。開始時刻を早めてください';
@@ -3259,10 +3412,10 @@ function sdErr(e) {
 }
 function sdAdd() {
   var msg = document.getElementById('sa-msg'), d = document.getElementById('sa-date').value, t = document.getElementById('sa-time').value;
-  var mem = document.getElementById('sa-mem').value.trim(), label = document.getElementById('sa-label').value.trim();
+  var mem = sdWhoNow === 'm' ? document.getElementById('sa-mem').value.trim() : '', label = sdWhoNow === 'g' ? document.getElementById('sa-label').value.trim() : '';
   msg.className = 'msg';
   if (!d || !t) { msg.textContent = '日付と開始時刻を選んでください'; return; }
-  if (!mem && !label) { msg.textContent = '会員番号か呼び名のどちらかを入力してください'; return; }
+  if (!mem && !label) { msg.textContent = sdWhoNow === 'm' ? '会員を選択してください' : '呼び名を入力してください'; return; }
   var args = { p_pass: pass(), p_service: document.getElementById('sa-svc').value, p_start: d + 'T' + (t.length < 5 ? '0' + t : t) + ':00+09:00', p_member: mem ? parseInt(mem, 10) : null, p_label: mem ? '' : label };
   msg.textContent = '予約を登録しています…';
   sbRpc('staff_appt_add', args).then(function (r) {
@@ -3356,15 +3509,15 @@ function loadYotei() {
     loadShorts();
     var el = document.getElementById('yt-list');
     if (!r.sessions.length) { el.innerHTML = '<div style="padding:14px 4px; color:var(--sub);">開催予定がまだありません。下の入力欄から登録できます</div>'; return; }
-    var html = '';
+    var html = '<div class="head hg yt lh kyh"><span>開催日</span><span>時刻</span><span>講座</span><span class="c-cap">予約人数</span><span></span><span></span></div>';
     r.sessions.forEach(function (s) {
       var taken = takenOf(s);
       var wks = (s.walkins || []).filter(function (w) { return w.status !== 'absent'; });
-      html += '<div class="srow" style="cursor:pointer;" onclick="fillSession(\'' + s.held_on + '\', \'' + esc(s.slot) + '\', \'' + s.start_time + '\', ' + (s.course_id || 'null') + ', ' + s.capacity + ', \'' + s.status + '\')">' +
-        '<div class="head"><b>' + s.held_on.slice(5).replace('-', '/') + '</b><span>' + s.start_time + '</span><span>' + esc(s.slot) + '</span>' +
+      html += '<div class="srow">' +
+        '<div class="head hg yt"><b class="c-dt">' + mdw(s.held_on) + '</b><b class="c-tm">' + String(s.start_time).slice(0, 5).replace(/^0/, '') + '</b>' +
         '<span class="tt">' + esc(s.title || '（講座未定）') + '</span>' +
         (s.status === 'cancelled' ? '<span class="chip left">中止</span>' : '') +
-        '<span class="cap">予約' + taken + '/' + s.capacity + (wks.length ? '（うち体験・単発' + wks.length + '）' : '') + '</span></div>' +
+        '<span class="cap c-cap">予約 <b>' + taken + '</b>/' + s.capacity + '名' + (wks.length ? '（体験・単発 ' + wks.length + '）' : '') + '</span><button class="btn small ghost hbtn" onclick="tglAdd(this)">追加</button><button class="btn small ghost hbtn" onclick="fillSession(\'' + s.held_on + '\', \'' + esc(s.slot) + '\', \'' + s.start_time + '\', ' + (s.course_id || 'null') + ', ' + s.capacity + ', \'' + s.status + '\')">変更</button></div>' +
         wks.map(function (w) {
           return '<div class="rrow" onclick="event.stopPropagation()"><b>' + (w.label ? esc(w.label) + 'さん' : KIND_NAME[w.kind] + 'の方') + '</b>' +
             '<span class="chip wk">' + KIND_NAME[w.kind] + '</span>' +
@@ -3438,7 +3591,7 @@ function fillSession(d, slot, start, courseId, cap, status) {
   document.getElementById('yt-course').value = courseId || '';
   document.getElementById('yt-cap').value = cap;
   document.getElementById('yt-status').value = status === 'cancelled' ? 'cancelled' : 'open';
-  document.getElementById('yt-msg').textContent = 'この開催予定を読み込みました。修正して「この内容で保存」を押してください';
+  document.getElementById('yt-msg').textContent = (function () { var d = document.getElementById('yt-edit'); if (d) { d.open = true; d.scrollIntoView({ block: 'center' }); } return 'この開催予定を読み込みました。修正して「この内容で保存」を押してください'; })();
   document.getElementById('yt-msg').className = 'msg ok-msg';
 }
 function saveSession() {
@@ -3592,13 +3745,13 @@ function stpDetail() {
   var cc = tabiCard(n);
   el.textContent = '通算 ' + n + 'こ（' + cc.k + '枚目のカード ' + cc.got + '/10・たまったカード ' + cc.full + '枚）・' + (n === 0 ? 'まだ日本橋（スタート前）' : (a.done ? '京都に到着ずみ' : 'いまは ' + tabiLabel(a.i) + '（' + TABI[0].pts[a.i][2] + '）')) + (n > 0 && !a.done ? '・' + tabiNextText(n) : '');
   b.disabled = !!cur.stamped_today || cur.status !== 'active';
-  b.textContent = cur.stamped_today ? '今日のスタンプは押してあります' : '今日のスタンプを押す（読み取れないとき）';
+  b.textContent = cur.stamped_today ? '本日のスタンプは押してあります' : '本日のスタンプを押す（読み取れないとき）';
   bdSelect(cur.birth_md);
 }
 function doStamp() {
   setDMsg('押しています…', true);
   sbRpc('staff_stamp', { p_pass: pass(), p_member: cur.id, p_by: stpBy() }).then(function (r) {
-    if (r && r.ok) { var o = tabiPonText(r.total); setDMsg(r.new_today ? 'スタンプを押しました（' + o.n + '・' + o.t + '）' : '今日のスタンプは押してあります', true); refreshAndReopen(cur.id); }
+    if (r && r.ok) { var o = tabiPonText(r.total); setDMsg(r.new_today ? 'スタンプを押しました（' + o.n + '・' + o.t + '）' : '本日のスタンプは押してあります', true); refreshAndReopen(cur.id); }
     else setDMsg(errText(r && r.error), false);
   }).catch(function () { setDMsg(errText(), false); });
 }
@@ -3622,7 +3775,7 @@ function saveBirth(clear) {
     else setDMsg(r && r.error === 'bad_date' ? 'その日付は登録できません' : errText(r && r.error), false);
   }).catch(function () { setDMsg(errText(), false); });
 }
-/* 誕生日まであと何日（今日=0） */
+/* 誕生日まであと何日（本日=0） */
 function bdLeft(md) {
   if (!md) return null;
   var t = new Date(todayStr() + 'T00:00:00'), p = md.split('-');
@@ -3632,7 +3785,7 @@ function bdLeft(md) {
 }
 function bdChip(m) {
   var L = bdLeft(m.birth_md); if (L === null || L > 7 || m.status === 'left') return '';
-  return ' <span class="chip bd">' + (L === 0 ? '今日お誕生日' : '誕生日 ' + tabiMd('x-' + m.birth_md)) + '</span>';
+  return ' <span class="chip bd">' + (L === 0 ? '本日お誕生日' : '誕生日 ' + tabiMd('x-' + m.birth_md)) + '</span>';
 }
 function bdCardRender() {
   var card = document.getElementById('bd-card'); if (!card) return;
@@ -3642,7 +3795,7 @@ function bdCardRender() {
   card.classList.remove('hidden');
   document.getElementById('bd-list').innerHTML = up.map(function (m) {
     var L = bdLeft(m.birth_md), p = m.birth_md.split('-');
-    return '<div class="bd-row" onclick="openDetail(' + m.id + ')"><b>' + parseInt(p[0], 10) + '/' + parseInt(p[1], 10) + '</b><span>' + esc(m.nickname) + 'さん（No.' + pad4(m.id) + '）</span><em>' + (L === 0 ? '今日' : 'あと' + L + '日') + '</em></div>';
+    return '<div class="bd-row" onclick="openDetail(' + m.id + ')"><b>' + parseInt(p[0], 10) + '/' + parseInt(p[1], 10) + '</b><span>' + esc(m.nickname) + 'さん（No.' + pad4(m.id) + '）</span><em>' + (L === 0 ? '本日' : 'あと' + L + '日') + '</em></div>';
   }).join('');
 }
 (function () {
