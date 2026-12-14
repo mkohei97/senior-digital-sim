@@ -3025,7 +3025,8 @@ function refreshAndReopen(id) {
   }).catch(function () {});
 }
 function showQr() {
-  setDMsg('発行しています…', true);
+  if (!cur || cur.status !== 'active') { setDMsg('在籍の会員のみ表示できます（休会・退会の方は、先に下の「状態の変更」で在籍に戻してください）', false); return; }
+  setDMsg('表示しています…', true);
   sbRpc('member_register', { p_pass: pass(), p_id: cur.id, p_nickname: '' }).then(function (r) {
     if (r && r.ok) {
       setDMsg('ご本人のスマホで読み取ってください', true);
