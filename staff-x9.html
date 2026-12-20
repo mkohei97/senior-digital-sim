@@ -94,6 +94,37 @@
   /* 店舗メニュー v1.1（2026-12-15） */
   .tabs .tab.ext { text-decoration: none; display: block; } .tabs .tab .ext-i { font-size: 12px; margin-left: 4px; opacity: .7; }
   .td-count { font-size: 14px; color: var(--sub); margin-left: 10px; }
+  /* 予定（カレンダー→日付→時間帯・2026-12-20） */
+  .cal-wrap { display: grid; gap: 12px; } @media (min-width: 1000px) { .cal-wrap { grid-template-columns: 430px minmax(0, 1fr); align-items: start; } .cal-card { position: sticky; top: 12px; } }
+  .cal-hd b, .cd-hd b { font-size: 18px; } .cnav { min-width: 44px; font-size: 20px; line-height: 1; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 8px; }
+  .cal-grid .cw { text-align: center; font-size: 13px; font-weight: 700; color: var(--sub); padding: 2px 0; } .cal-grid .cw.sun { color: #B42318; } .cal-grid .cw.sat { color: #2F5E9E; }
+  .cal-grid .cc { min-height: 60px; border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 4px 3px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; font-family: inherit; color: var(--ink); }
+  .cal-grid .cc.blank { border: none; background: none; cursor: default; }
+  .cal-grid .cc b { font-size: 15px; font-variant-numeric: tabular-nums; } .cal-grid .cc i { font-style: normal; font-size: 12px; font-weight: 700; border-radius: 5px; padding: 0 4px; line-height: 17px; white-space: nowrap; }
+  .nk { background: var(--pale); color: var(--deep); } .ns { background: var(--blue-pale); color: var(--blue); } .nc { color: var(--sub); font-weight: 500 !important; }
+  .cal-grid .cc.closed { background: #EEF0EF; } .cal-grid .cc.past b { color: var(--sub); }
+  .cal-grid .cc.today { border: 2px solid var(--brand); } .cal-grid .cc.sel { background: var(--deep); border-color: var(--deep); } .cal-grid .cc.sel b, .cal-grid .cc.sel i.nc { color: #fff; }
+  .cal-legend { margin-top: 8px; font-size: 13px; color: var(--sub); } .cal-legend i { font-style: normal; font-size: 12px; font-weight: 700; border-radius: 5px; padding: 0 4px; margin-right: 4px; }
+  .cd-hd b { display: flex; align-items: center; gap: 8px; } .bd-past { font-size: 12.5px; font-weight: 700; background: #EEF0EF; color: var(--sub); border-radius: 6px; padding: 2px 8px; }
+  #cd-card .td-count { margin: 4px 0 6px; }
+  .cs { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 10px; border-top: 1px solid var(--line); padding: 8px 0; min-height: 52px; align-items: start; }
+  .cs .ct { font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; padding-top: 6px; color: var(--sub); } .cs.cont { background: #FAFBFA; }
+  .cs .cb { display: grid; gap: 6px; } .cbusy { font-size: 13px; color: var(--sub); padding-top: 6px; }
+  .ci { border-radius: 10px; padding: 8px 10px; border-left: 4px solid var(--brand); background: var(--pale); } .ci.s { border-left-color: var(--blue); background: var(--blue-pale); } .ci.off { opacity: .55; }
+  .ci .c1 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .ci .c1 b { font-size: 16px; } .ci .kd { font-size: 12.5px; font-weight: 700; border-radius: 6px; padding: 2px 8px; background: #fff; }
+  .ci .kd.k { color: var(--deep); } .ci .kd.s { color: var(--blue); }
+  .ci .c2 { font-size: 14px; color: var(--ink); margin-top: 2px; } .ci .c3 { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; font-size: 14px; }
+  .ci .pp em { font-style: normal; font-size: 12.5px; margin-left: 3px; color: var(--sub); } .ci .pp.attended em { color: var(--deep); font-weight: 700; } .ci .pp.absent em { color: var(--warn); font-weight: 700; }
+  .cst { font-size: 12.5px; font-weight: 700; border-radius: 6px; padding: 2px 8px; background: #fff; color: var(--sub); margin-left: auto; } .cst.done { color: var(--deep); } .cst.noshow, .cst.off { color: var(--warn); }
+  .ci .lnk { margin-top: 4px; }
+  .cadd { justify-self: start; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1.5px dashed var(--line); background: #fff; color: var(--deep); font-weight: 700; font-size: 14px; font-family: inherit; cursor: pointer; }
+  .cal-tool { padding: 2px 0 8px; } .cal-hol { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; background: #EEF0EF; border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; } .cal-hol b { color: var(--warn); } .cal-hol span { color: var(--sub); font-size: 14px; } .cal-hol .lnk { margin-left: auto; }
+  .lnk.ask { border-color: var(--warn); color: var(--warn); }
+  .cblk { display: inline-block; font-size: 13px; font-weight: 700; color: var(--sub); background: repeating-linear-gradient(45deg, #EEF0EF, #EEF0EF 6px, #F7F8F7 6px, #F7F8F7 12px); border-radius: 8px; padding: 6px 10px; }
+  .cal-empty, .cal-note { padding: 14px 4px; color: var(--sub); } .cal-note { padding: 4px 0 8px; font-size: 14px; }
+  @media (max-width: 480px) { .cal-grid { gap: 3px; } .cal-grid .cc { min-height: 54px; padding: 3px 1px; } .cal-grid .cc i { padding: 0 2px; letter-spacing: -.02em; } }
+
   .trow { display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-top: 1px solid var(--line); cursor: pointer; }
   .trow:first-child { border-top: none; } .trow .tm { font-weight: 700; font-size: 17px; min-width: 112px; font-variant-numeric: tabular-nums; }
   .trow .kd { font-size: 12.5px; font-weight: 700; border-radius: 6px; padding: 3px 8px; white-space: nowrap; }
@@ -253,10 +284,18 @@
       <div class="tab" id="tab-settings" onclick="switchTab('settings')">道具・設定</div>
     </div>
     <div id="pane-today">
-      <div class="card">
-        <div class="row"><b style="font-size:18px;" id="td-date"></b><span class="td-count" id="td-count"></span><button class="btn small" style="margin-left:auto;" onclick="loadToday()">更新</button></div>
+      <div class="cal-wrap">
+      <div class="card cal-card">
+        <div class="row cal-hd"><button class="btn small ghost cnav" onclick="calMove(-1)" aria-label="前の月">‹</button><b id="cal-ym"></b><button class="btn small ghost cnav" onclick="calMove(1)" aria-label="次の月">›</button><button class="btn small ghost" style="margin-left:auto;" onclick="calSetDay(todayStr(), true)">今日</button></div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-legend"><i class="nk">教室</i><i class="ns">相談</i>＝その日の件数（キャンセルを除く）・灰色＝定休日・臨時休業</div>
+      </div>
+      <div class="card cd-card" id="cd-card">
+        <div class="row cd-hd"><button class="btn small ghost cnav" onclick="calStep(-1)" aria-label="前の日">‹</button><b id="td-date"></b><button class="btn small ghost cnav" onclick="calStep(1)" aria-label="次の日">›</button><button class="btn small" style="margin-left:auto;" onclick="loadToday()">更新</button></div>
+        <div class="td-count" id="td-count"></div>
         <div id="td-list"></div>
         <div class="msg" id="td-msg"></div>
+      </div>
       </div>
       <div class="scene">
         <button class="scn" onclick="sceneTel()"><svg viewBox="0 0 24 24"><path d="M6.6 3h3l1.5 4.5-2 1.6a12 12 0 0 0 5.8 5.8l1.6-2L21 14.4v3A2.6 2.6 0 0 1 18.4 20 15.4 15.4 0 0 1 3 5.6 2.6 2.6 0 0 1 5.6 3z"/></svg><b>予約の登録</b><span>電話・店頭の分</span></button>
@@ -3258,23 +3297,146 @@ function switchTab(t) {
 function tglAdd(btn) { var r = btn.closest('.srow'); r.classList.toggle('adding'); btn.textContent = r.classList.contains('adding') ? '閉じる' : '追加'; }
 function mdw(d) { var x = new Date(d + 'T12:00:00'); return (x.getMonth() + 1) + '月' + x.getDate() + '日（' + ['日','月','火','水','木','金','土'][x.getDay()] + '）'; }
 function sceneTel() { switchTab('sodan'); var bx = document.getElementById('sa-box'); if (bx) bx.open = true; setTimeout(function () { var c = document.getElementById('sa-date'); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 300); }
+/* ---- 店舗メニュー：予定（月のカレンダー→日付→時間帯。過去の日も同じ操作で見る。2026-12-20） ---- */
+var CAL = { y: 0, m: 0, sel: '', ses: [], ap: [], bl: [], hours: [], range: '', ask: '' };
+var CAL_KMIN = 60; /* 教室の長さ（目安）。開催予定に長さの欄がないため */
+function calYmd(y, m, d) { return y + '-' + ('0' + (m + 1)).slice(-2) + '-' + ('0' + d).slice(-2); }
+function calHm(s) { s = String(s || '').slice(0, 5); var p = s.split(':'); return parseInt(p[0], 10) * 60 + parseInt(p[1] || '0', 10); }
+function calHours(ymd) { var dow = new Date(ymd + 'T12:00:00').getDay(), h = null; (CAL.hours.length ? CAL.hours : sdHours).forEach(function (x) { if (x.dow === dow) h = x; }); return h; }
+function calClosed(ymd) { var h = calHours(ymd); return !!(h && h.is_open === false); }
+function calDayT(ymd, min) { return new Date(ymd + 'T00:00:00+09:00').getTime() + min * 60000; }
+function calNext(ymd) { var d = new Date(ymd + 'T12:00:00'); d.setDate(d.getDate() + 1); return calYmd(d.getFullYear(), d.getMonth(), d.getDate()); }
+/* 受け付けない時間（rv2_blocks）のうち、教室のコマと結んでいないもの */
+function calBlocks(ymd) { var a = calDayT(ymd, 0), b = calDayT(ymd, 1440); return CAL.bl.filter(function (x) { return !x.session_id && new Date(x.starts_at).getTime() < b && new Date(x.ends_at).getTime() > a; }); }
+/* 臨時休業＝営業時間をまるごと覆う受け付けない時間がある日 */
+function calHoliday(ymd) { var h = calHours(ymd), s = calDayT(ymd, h && h.is_open !== false ? h.start_min : 600), e = calDayT(ymd, h && h.is_open !== false ? h.end_min : 1080), r = null;
+  calBlocks(ymd).forEach(function (x) { if (new Date(x.starts_at).getTime() <= s && new Date(x.ends_at).getTime() >= e) r = x; }); return r; }
+function calBlockAt(ymd, m) { var t = calDayT(ymd, m), r = null; calBlocks(ymd).forEach(function (x) { if (new Date(x.starts_at).getTime() < t + 1800000 && new Date(x.ends_at).getTime() > t) r = x; }); return r; }
+function calSpan(x) { var a = sdJst(x.starts_at), b = sdJst(new Date(new Date(x.ends_at).getTime() - 60000).toISOString()); return a.ymd === b.ymd ? a.md : a.md + '〜' + b.md; }
+function calNowMin() { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
 function loadToday() {
-  var t = todayStr(), d = new Date(), msg = document.getElementById('td-msg'), el = document.getElementById('td-list');
-  document.getElementById('td-date').textContent = (d.getMonth() + 1) + '月' + d.getDate() + '日（' + SD_WD[d.getDay()] + '）';
-  msg.textContent = '';
-  Promise.all([sbRpc('staff_sessions', { p_pass: pass(), p_from: t, p_to: t }), sbRpc('staff_appt_list', { p_pass: pass(), p_from: t, p_to: t })]).then(function (rs) {
+  if (!CAL.sel) calSetDay(todayStr(), true); else calLoad();
+}
+function calSetDay(ymd, force) {
+  var p = ymd.split('-'), y = +p[0], m = +p[1] - 1, need = force || y !== CAL.y || m !== CAL.m;
+  if (CAL.sel !== ymd) CAL.ask = '';
+  CAL.sel = ymd; CAL.y = y; CAL.m = m;
+  if (need) calLoad(); else { calRender(); dayRender(); }
+}
+function calPick(ymd) { calSetDay(ymd); var b = document.getElementById('cd-card'); if (b && window.innerWidth < 900) b.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+function calMove(n) { var d = new Date(CAL.y, CAL.m + n, 1), t = todayStr(), ym = calYmd(d.getFullYear(), d.getMonth(), 1).slice(0, 7); calSetDay(t.slice(0, 7) === ym ? t : ym + '-01', true); }
+function calStep(n) { var d = new Date(CAL.sel + 'T12:00:00'); d.setDate(d.getDate() + n); calSetDay(calYmd(d.getFullYear(), d.getMonth(), d.getDate())); }
+function calLoad(keep) {
+  var y = CAL.y, m = CAL.m, from = calYmd(y, m, 1), to = calYmd(y, m, new Date(y, m + 1, 0).getDate()), msg = document.getElementById('td-msg');
+  if (!keep) { msg.className = 'msg'; msg.textContent = ''; }
+  if (CAL.range !== from) { CAL.ses = []; CAL.ap = []; CAL.bl = []; }
+  calRender(); dayRender(true);
+  Promise.all([sbRpc('staff_sessions', { p_pass: pass(), p_from: from, p_to: to }), sbRpc('staff_appt_list', { p_pass: pass(), p_from: from, p_to: to })]).then(function (rs) {
     var a = rs[0], b = rs[1];
     if (!(a && a.ok)) { msg.textContent = errText(a && a.error); return; }
-    var rows = [];
-    (a.sessions || []).forEach(function (x) { if (x.status === 'cancelled') return; var st = String(x.start_time).slice(0, 5).replace(/^0/, ''); rows.push({ k: 'k', m: parseInt(st, 10) * 60 + parseInt(st.split(':')[1], 10), tm: st, wh: x.title || '（講座未定）', sb: '予約 ' + takenOf(x) + '/' + x.capacity + '名' }); });
-    ((b && b.appts) || []).forEach(function (x) { if (x.status === 'cancelled') return; var j = sdJst(x.starts_at); rows.push({ k: 's', m: parseInt(j.hm, 10) * 60 + parseInt(j.hm.split(':')[1], 10), tm: j.hm + '〜' + sdEnd(x.starts_at, x.minutes), wh: x.service, sb: x.member_id ? (x.nickname || '') + 'さん（No.' + pad4(x.member_id) + '）' : (x.label ? x.label + 'さん' : '一般のお客様') + '・予約番号 ' + x.no }); });
-    rows.sort(function (p, q) { return p.m - q.m; });
-    var nk = rows.filter(function (r) { return r.k === 'k'; }).length, ns = rows.length - nk;
-    document.getElementById('td-count').textContent = '教室 ' + nk + '件・スマホ相談 ' + ns + '件';
-    if (!rows.length) { el.innerHTML = '<div style="padding:14px 4px; color:var(--sub);">本日の予定はありません</div>'; return; }
-    el.innerHTML = '<div class="trow lh"><span>時刻</span><span>区分</span><span>内容</span><span>予約・お客様</span><span></span></div>' + rows.map(function (r) {
-      return '<div class="trow" onclick="switchTab(\'' + (r.k === 'k' ? 'kyoshitsu' : 'sodan') + '\')"><span class="tm">' + r.tm + '</span><span class="kd ' + r.k + '">' + (r.k === 'k' ? '教室' : 'スマホ相談') + '</span><span class="wh">' + esc(r.wh) + '</span><span class="sb">' + esc(r.sb) + '</span><span class="go">›</span></div>';
-    }).join('');
+    if (!(b && b.ok)) { msg.textContent = errText(b && b.error); return; }
+    if (CAL.y !== y || CAL.m !== m) return;
+    CAL.range = from; CAL.ses = a.sessions || []; CAL.ap = b.appts || []; CAL.bl = b.blocks || [];
+    if (b.hours && b.hours.length) { CAL.hours = b.hours; sdHours = b.hours; }
+    if (!sdSvcs.length && b.services) sdSvcs = b.services.filter(function (x) { return x.active !== false; });
+    if (a.courses && !courses.length) courses = a.courses;
+    calRender(); dayRender();
+  }).catch(function () { msg.textContent = errText(); });
+}
+function calDayItems(ymd) {
+  var it = [];
+  CAL.ses.forEach(function (s) { if (s.held_on !== ymd) return; var st = calHm(s.start_time); it.push({ k: 'k', m: st, e: st + CAL_KMIN, off: s.status === 'cancelled', s: s }); });
+  CAL.ap.forEach(function (a) { var j = sdJst(a.starts_at); if (j.ymd !== ymd) return; var st = calHm(j.hm); it.push({ k: 's', m: st, e: st + (a.minutes || 30), off: a.status === 'cancelled', a: a }); });
+  it.sort(function (p, q) { return p.m - q.m || (p.k === 'k' ? -1 : 1); });
+  return it;
+}
+function calRender() {
+  var el = document.getElementById('cal-grid'); if (!el) return;
+  document.getElementById('cal-ym').textContent = CAL.y + '年' + (CAL.m + 1) + '月';
+  var t = todayStr(), first = new Date(CAL.y, CAL.m, 1).getDay(), n = new Date(CAL.y, CAL.m + 1, 0).getDate(), cnt = {};
+  CAL.ses.forEach(function (s) { if (s.status === 'cancelled') return; (cnt[s.held_on] = cnt[s.held_on] || { k: 0, s: 0 }).k++; });
+  CAL.ap.forEach(function (a) { if (a.status === 'cancelled') return; var d = sdJst(a.starts_at).ymd; (cnt[d] = cnt[d] || { k: 0, s: 0 }).s++; });
+  var h = SD_WD.map(function (w, i) { return '<span class="cw' + (i === 0 ? ' sun' : i === 6 ? ' sat' : '') + '">' + w + '</span>'; }).join('');
+  for (var i = 0; i < first; i++) h += '<span class="cc blank"></span>';
+  for (var d = 1; d <= n; d++) {
+    var ymd = calYmd(CAL.y, CAL.m, d), c = cnt[ymd] || { k: 0, s: 0 }, cls = 'cc';
+    var hol = calHoliday(ymd); if (calClosed(ymd) || hol) cls += ' closed'; if (ymd < t) cls += ' past'; if (ymd === t) cls += ' today'; if (ymd === CAL.sel) cls += ' sel';
+    h += '<button type="button" class="' + cls + '" onclick="calPick(\'' + ymd + '\')"><b>' + d + '</b>' +
+      (c.k ? '<i class="nk">教室' + c.k + '</i>' : '') + (c.s ? '<i class="ns">相談' + c.s + '</i>' : '') +
+      (!c.k && !c.s && (calClosed(ymd) || hol) ? '<i class="nc">' + (hol && !calClosed(ymd) ? '休業' : '定休') + '</i>' : '') + '</button>';
+  }
+  el.innerHTML = h;
+}
+var CAL_ST = { reserved: '予約', attended: '出席', absent: '欠席', cancelled: 'キャンセル' };
+function calSesHtml(x, past) {
+  var s = x.s, ro = s.roster || [], wk = (s.walkins || []).filter(function (w) { return w.status !== 'cancelled'; });
+  var ppl = ro.map(function (r) { return { n: esc(r.nickname) + 'さん', st: r.status }; }).concat(wk.map(function (w) { return { n: (w.label ? esc(w.label) + 'さん' : KIND_NAME[w.kind] + 'の方') + '（' + KIND_NAME[w.kind] + '）', st: w.status }; }));
+  var at = ppl.filter(function (p) { return p.st === 'attended'; }).length, ab = ppl.filter(function (p) { return p.st === 'absent'; }).length;
+  var sum = '予約 ' + takenOf(s) + '/' + s.capacity + '名' + (past || at || ab ? '・出席 ' + at + '・欠席 ' + ab : '');
+  return '<div class="ci k' + (x.off ? ' off' : '') + '"><div class="c1"><span class="kd k">教室</span><b>' + esc(s.title || '（講座未定）') + '</b>' + (x.off ? '<span class="cst off">中止</span>' : '') + '</div>' +
+    '<div class="c2">' + sdHm(x.m) + '〜（目安' + CAL_KMIN + '分）・' + sum + '</div>' +
+    (ppl.length ? '<div class="c3">' + ppl.map(function (p) { return '<span class="pp ' + p.st + '">' + p.n + '<em>' + (CAL_ST[p.st] || '') + '</em></span>'; }).join('') + '</div>' : '') +
+    (s.held_on === todayStr() && !x.off ? '<button class="lnk" onclick="switchTab(\'kyoshitsu\')">本日の名簿で出欠をつける ›</button>' : '') + '</div>';
+}
+function calApHtml(x, past) {
+  var a = x.a, st = a.status, lb = st === 'cancelled' ? 'キャンセル' : st === 'done' ? '来店済み' : st === 'noshow' ? '来店なし' : past ? '予約（記録なし）' : '予約';
+  var who = a.member_id ? esc(a.nickname || '') + 'さん（No.' + pad4(a.member_id) + '）' : (a.label ? esc(a.label) + 'さん（一般）' : '一般のお客様');
+  return '<div class="ci s' + (x.off ? ' off' : '') + '"><div class="c1"><span class="kd s">スマホ相談</span><b>' + esc(a.service) + '</b><span class="cst ' + esc(st) + '">' + lb + '</span></div>' +
+    '<div class="c2">' + sdHm(x.m) + '〜' + sdHm(x.e) + '・' + who + '・' + (a.source === 'staff' ? '電話・店頭' : 'ネット') + '・予約番号 ' + esc(a.no) + '</div></div>';
+}
+function dayRender(loading) {
+  var el = document.getElementById('td-list'); if (!el || !CAL.sel) return;
+  var ymd = CAL.sel, t = todayStr(), past = ymd < t, isT = ymd === t;
+  document.getElementById('td-date').innerHTML = mdw(ymd) + (isT ? '<span class="bd-today">本日</span>' : past ? '<span class="bd-past">過去の日</span>' : '');
+  if (loading && CAL.range !== calYmd(CAL.y, CAL.m, 1)) { el.innerHTML = '<div class="cal-empty">読み込んでいます…</div>'; document.getElementById('td-count').textContent = ''; return; }
+  var it = calDayItems(ymd), live = it.filter(function (x) { return !x.off; }), nk = live.filter(function (x) { return x.k === 'k'; }).length;
+  document.getElementById('td-count').textContent = '教室 ' + nk + '件・スマホ相談 ' + (live.length - nk) + '件';
+  var hol = calHoliday(ymd), h = calHours(ymd), closed = calClosed(ymd) || !!hol, a = h && !calClosed(ymd) ? h.start_min : 600, b = h && !calClosed(ymd) ? h.end_min : 1080, slots = [];
+  for (var m = a; m < b; m += 30) slots.push(m);
+  it.forEach(function (x) { var s = Math.floor(x.m / 30) * 30; if (slots.indexOf(s) < 0) slots.push(s); });
+  slots.sort(function (p, q) { return p - q; });
+  var tool = '';
+  if (hol) tool = '<div class="cal-hol"><b>臨時休業</b>' + (hol.reason ? '（' + esc(hol.reason) + '）' : '') + '<span>' + calSpan(hol) + '</span>' + (!past ? '<button class="lnk' + (CAL.ask === 'del' + hol.id ? ' ask' : '') + '" onclick="calHolDel(' + hol.id + ')">' + (CAL.ask === 'del' + hol.id ? 'もう一度押すと外します' + (calSpan(hol).indexOf('〜') > 0 ? '（' + calSpan(hol) + 'の分をまとめて）' : '') : '臨時休業を外す') + '</button>' : '') + '</div>';
+  else if (!calClosed(ymd) && !past) tool = '<div class="cal-tool"><button class="lnk' + (CAL.ask === 'add' + ymd ? ' ask' : '') + '" onclick="calHolAdd(\'' + ymd + '\')">' + (CAL.ask === 'add' + ymd ? 'もう一度押すと、この日を臨時休業にします' : 'この日を臨時休業にする') + '</button></div>';
+  if (closed && !it.length) { el.innerHTML = tool + '<div class="cal-empty">' + (hol ? '臨時休業です' : '定休日です') + '（予約はありません）</div>'; return; }
+  var now = calNowMin(), html = tool + (closed ? '<div class="cal-note">' + (hol ? '臨時休業' : '定休日') + 'です。入っている予定だけを出しています</div>' : '');
+  html += slots.map(function (s) {
+    var here = it.filter(function (x) { return x.m >= s && x.m < s + 30; });
+    var busy = it.some(function (x) { return !x.off && x.m < s && x.e > s; }), blk = closed ? null : calBlockAt(ymd, s);
+    var body = here.map(function (x) { return x.k === 'k' ? calSesHtml(x, past) : calApHtml(x, past); }).join('');
+    if (blk) body = '<span class="cblk">受け付けない時間' + (blk.reason ? '（' + esc(blk.reason) + '）' : '') + '</span>' + body;
+    var free = !closed && !blk && !past && !(isT && s + 30 <= now) && !busy && !here.some(function (x) { return !x.off; });
+    if (free) body += '<button class="cadd" onclick="calBook(\'' + ymd + '\',\'' + sdHm(s) + '\')">＋ この時間に予約を登録</button>';
+    else if (!body && busy) body = '<span class="cbusy">（前の予定の続き）</span>';
+    if (past && !here.length && !blk) return '';
+    return '<div class="cs' + (busy && !here.length ? ' cont' : '') + '"><span class="ct">' + sdHm(s) + '</span><div class="cb">' + body + '</div></div>';
+  }).join('');
+  if (past && !it.length) html = '<div class="cal-empty">この日の予約はありませんでした</div>';
+  el.innerHTML = html;
+}
+function calBook(ymd, hm) {
+  switchTab('sodan');
+  var bx = document.getElementById('sa-box'); if (bx) bx.open = true;
+  var d = document.getElementById('sa-date'); d.value = ymd; sdTimes();
+  var sel = document.getElementById('sa-time'); sel.value = hm;
+  var msg = document.getElementById('sa-msg'); if (msg) { msg.className = 'msg'; msg.textContent = mdw(ymd) + ' ' + hm + 'からの予約を登録します。ご用件とお客様を選んでください'; }
+  setTimeout(function () { var c = document.getElementById('sa-date'); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 300);
+}
+function calHolAdd(ymd) {
+  if (CAL.ask !== 'add' + ymd) { CAL.ask = 'add' + ymd; dayRender(); return; }
+  CAL.ask = ''; var msg = document.getElementById('td-msg'); msg.className = 'msg'; msg.textContent = '臨時休業にしています…';
+  sbRpc('staff_block_add', { p_pass: pass(), p_start: ymd + 'T00:00:00+09:00', p_end: calNext(ymd) + 'T00:00:00+09:00', p_reason: '臨時休業' }).then(function (r) {
+    if (!(r && r.ok)) { msg.textContent = errText(r && r.error); return; }
+    msg.className = 'msg ok-msg'; msg.textContent = mdw(ymd) + 'を臨時休業にしました（ネットの予約も受け付けません）' + (r.overlap ? '。入っている予約' + r.overlap + '件はそのまま残っています＝お客様へご連絡ください' : '');
+    calLoad(true);
+  }).catch(function () { msg.textContent = errText(); });
+}
+function calHolDel(id) {
+  if (CAL.ask !== 'del' + id) { CAL.ask = 'del' + id; dayRender(); return; }
+  CAL.ask = ''; var msg = document.getElementById('td-msg'); msg.className = 'msg'; msg.textContent = '臨時休業を外しています…';
+  sbRpc('staff_block_del', { p_pass: pass(), p_id: id }).then(function (r) {
+    if (!(r && r.ok)) { msg.textContent = errText(r && r.error); return; }
+    msg.className = 'msg ok-msg'; msg.textContent = '臨時休業を外しました'; calLoad(true);
   }).catch(function () { msg.textContent = errText(); });
 }
 setInterval(function () { var p = document.getElementById('pane-today'), m = document.getElementById('main'); if (p && m && !m.classList.contains('hidden') && !p.classList.contains('hidden') && !document.querySelector('.ovl.on')) loadToday(); }, 60000);

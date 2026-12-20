@@ -104,7 +104,7 @@
   .cal-grid .cc b { font-size: 15px; font-variant-numeric: tabular-nums; } .cal-grid .cc i { font-style: normal; font-size: 12px; font-weight: 700; border-radius: 5px; padding: 0 4px; line-height: 17px; white-space: nowrap; }
   .nk { background: var(--pale); color: var(--deep); } .ns { background: var(--blue-pale); color: var(--blue); } .nc { color: var(--sub); font-weight: 500 !important; }
   .cal-grid .cc.closed { background: #EEF0EF; } .cal-grid .cc.past b { color: var(--sub); }
-  .cal-grid .cc.today { border: 2px solid var(--brand); } .cal-grid .cc.sel { background: var(--deep); border-color: var(--deep); } .cal-grid .cc.sel b { color: #fff; }
+  .cal-grid .cc.today { border: 2px solid var(--brand); } .cal-grid .cc.sel { background: var(--deep); border-color: var(--deep); } .cal-grid .cc.sel b, .cal-grid .cc.sel i.nc { color: #fff; }
   .cal-legend { margin-top: 8px; font-size: 13px; color: var(--sub); } .cal-legend i { font-style: normal; font-size: 12px; font-weight: 700; border-radius: 5px; padding: 0 4px; margin-right: 4px; }
   .cd-hd b { display: flex; align-items: center; gap: 8px; } .bd-past { font-size: 12.5px; font-weight: 700; background: #EEF0EF; color: var(--sub); border-radius: 6px; padding: 2px 8px; }
   #cd-card .td-count { margin: 4px 0 6px; }
@@ -119,6 +119,9 @@
   .cst { font-size: 12.5px; font-weight: 700; border-radius: 6px; padding: 2px 8px; background: #fff; color: var(--sub); margin-left: auto; } .cst.done { color: var(--deep); } .cst.noshow, .cst.off { color: var(--warn); }
   .ci .lnk { margin-top: 4px; }
   .cadd { justify-self: start; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1.5px dashed var(--line); background: #fff; color: var(--deep); font-weight: 700; font-size: 14px; font-family: inherit; cursor: pointer; }
+  .cal-tool { padding: 2px 0 8px; } .cal-hol { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; background: #EEF0EF; border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; } .cal-hol b { color: var(--warn); } .cal-hol span { color: var(--sub); font-size: 14px; } .cal-hol .lnk { margin-left: auto; }
+  .lnk.ask { border-color: var(--warn); color: var(--warn); }
+  .cblk { display: inline-block; font-size: 13px; font-weight: 700; color: var(--sub); background: repeating-linear-gradient(45deg, #EEF0EF, #EEF0EF 6px, #F7F8F7 6px, #F7F8F7 12px); border-radius: 8px; padding: 6px 10px; }
   .cal-empty, .cal-note { padding: 14px 4px; color: var(--sub); } .cal-note { padding: 4px 0 8px; font-size: 14px; }
   @media (max-width: 480px) { .cal-grid { gap: 3px; } .cal-grid .cc { min-height: 54px; padding: 3px 1px; } .cal-grid .cc i { padding: 0 2px; letter-spacing: -.02em; } }
 
@@ -285,7 +288,7 @@
       <div class="card cal-card">
         <div class="row cal-hd"><button class="btn small ghost cnav" onclick="calMove(-1)" aria-label="前の月">‹</button><b id="cal-ym"></b><button class="btn small ghost cnav" onclick="calMove(1)" aria-label="次の月">›</button><button class="btn small ghost" style="margin-left:auto;" onclick="calSetDay(todayStr(), true)">今日</button></div>
         <div class="cal-grid" id="cal-grid"></div>
-        <div class="cal-legend"><i class="nk">教室</i><i class="ns">相談</i>＝その日の件数（キャンセルを除く）・灰色＝定休日</div>
+        <div class="cal-legend"><i class="nk">教室</i><i class="ns">相談</i>＝その日の件数（キャンセルを除く）・灰色＝定休日・臨時休業</div>
       </div>
       <div class="card cd-card" id="cd-card">
         <div class="row cd-hd"><button class="btn small ghost cnav" onclick="calStep(-1)" aria-label="前の日">‹</button><b id="td-date"></b><button class="btn small ghost cnav" onclick="calStep(1)" aria-label="次の日">›</button><button class="btn small" style="margin-left:auto;" onclick="loadToday()">更新</button></div>
@@ -3295,35 +3298,45 @@ function tglAdd(btn) { var r = btn.closest('.srow'); r.classList.toggle('adding'
 function mdw(d) { var x = new Date(d + 'T12:00:00'); return (x.getMonth() + 1) + '月' + x.getDate() + '日（' + ['日','月','火','水','木','金','土'][x.getDay()] + '）'; }
 function sceneTel() { switchTab('sodan'); var bx = document.getElementById('sa-box'); if (bx) bx.open = true; setTimeout(function () { var c = document.getElementById('sa-date'); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 300); }
 /* ---- 店舗メニュー：予定（月のカレンダー→日付→時間帯。過去の日も同じ操作で見る。2026-12-20） ---- */
-var CAL = { y: 0, m: 0, sel: '', ses: [], ap: [], hours: [], range: '' };
+var CAL = { y: 0, m: 0, sel: '', ses: [], ap: [], bl: [], hours: [], range: '', ask: '' };
 var CAL_KMIN = 60; /* 教室の長さ（目安）。開催予定に長さの欄がないため */
 function calYmd(y, m, d) { return y + '-' + ('0' + (m + 1)).slice(-2) + '-' + ('0' + d).slice(-2); }
 function calHm(s) { s = String(s || '').slice(0, 5); var p = s.split(':'); return parseInt(p[0], 10) * 60 + parseInt(p[1] || '0', 10); }
 function calHours(ymd) { var dow = new Date(ymd + 'T12:00:00').getDay(), h = null; (CAL.hours.length ? CAL.hours : sdHours).forEach(function (x) { if (x.dow === dow) h = x; }); return h; }
 function calClosed(ymd) { var h = calHours(ymd); return !!(h && h.is_open === false); }
+function calDayT(ymd, min) { return new Date(ymd + 'T00:00:00+09:00').getTime() + min * 60000; }
+function calNext(ymd) { var d = new Date(ymd + 'T12:00:00'); d.setDate(d.getDate() + 1); return calYmd(d.getFullYear(), d.getMonth(), d.getDate()); }
+/* 受け付けない時間（rv2_blocks）のうち、教室のコマと結んでいないもの */
+function calBlocks(ymd) { var a = calDayT(ymd, 0), b = calDayT(ymd, 1440); return CAL.bl.filter(function (x) { return !x.session_id && new Date(x.starts_at).getTime() < b && new Date(x.ends_at).getTime() > a; }); }
+/* 臨時休業＝営業時間をまるごと覆う受け付けない時間がある日 */
+function calHoliday(ymd) { var h = calHours(ymd), s = calDayT(ymd, h && h.is_open !== false ? h.start_min : 600), e = calDayT(ymd, h && h.is_open !== false ? h.end_min : 1080), r = null;
+  calBlocks(ymd).forEach(function (x) { if (new Date(x.starts_at).getTime() <= s && new Date(x.ends_at).getTime() >= e) r = x; }); return r; }
+function calBlockAt(ymd, m) { var t = calDayT(ymd, m), r = null; calBlocks(ymd).forEach(function (x) { if (new Date(x.starts_at).getTime() < t + 1800000 && new Date(x.ends_at).getTime() > t) r = x; }); return r; }
+function calSpan(x) { var a = sdJst(x.starts_at), b = sdJst(new Date(new Date(x.ends_at).getTime() - 60000).toISOString()); return a.ymd === b.ymd ? a.md : a.md + '〜' + b.md; }
 function calNowMin() { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
 function loadToday() {
   if (!CAL.sel) calSetDay(todayStr(), true); else calLoad();
 }
 function calSetDay(ymd, force) {
   var p = ymd.split('-'), y = +p[0], m = +p[1] - 1, need = force || y !== CAL.y || m !== CAL.m;
+  if (CAL.sel !== ymd) CAL.ask = '';
   CAL.sel = ymd; CAL.y = y; CAL.m = m;
   if (need) calLoad(); else { calRender(); dayRender(); }
 }
 function calPick(ymd) { calSetDay(ymd); var b = document.getElementById('cd-card'); if (b && window.innerWidth < 900) b.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
 function calMove(n) { var d = new Date(CAL.y, CAL.m + n, 1), t = todayStr(), ym = calYmd(d.getFullYear(), d.getMonth(), 1).slice(0, 7); calSetDay(t.slice(0, 7) === ym ? t : ym + '-01', true); }
 function calStep(n) { var d = new Date(CAL.sel + 'T12:00:00'); d.setDate(d.getDate() + n); calSetDay(calYmd(d.getFullYear(), d.getMonth(), d.getDate())); }
-function calLoad() {
+function calLoad(keep) {
   var y = CAL.y, m = CAL.m, from = calYmd(y, m, 1), to = calYmd(y, m, new Date(y, m + 1, 0).getDate()), msg = document.getElementById('td-msg');
-  msg.textContent = '';
-  if (CAL.range !== from) { CAL.ses = []; CAL.ap = []; }
+  if (!keep) { msg.className = 'msg'; msg.textContent = ''; }
+  if (CAL.range !== from) { CAL.ses = []; CAL.ap = []; CAL.bl = []; }
   calRender(); dayRender(true);
   Promise.all([sbRpc('staff_sessions', { p_pass: pass(), p_from: from, p_to: to }), sbRpc('staff_appt_list', { p_pass: pass(), p_from: from, p_to: to })]).then(function (rs) {
     var a = rs[0], b = rs[1];
     if (!(a && a.ok)) { msg.textContent = errText(a && a.error); return; }
     if (!(b && b.ok)) { msg.textContent = errText(b && b.error); return; }
     if (CAL.y !== y || CAL.m !== m) return;
-    CAL.range = from; CAL.ses = a.sessions || []; CAL.ap = b.appts || [];
+    CAL.range = from; CAL.ses = a.sessions || []; CAL.ap = b.appts || []; CAL.bl = b.blocks || [];
     if (b.hours && b.hours.length) { CAL.hours = b.hours; sdHours = b.hours; }
     if (!sdSvcs.length && b.services) sdSvcs = b.services.filter(function (x) { return x.active !== false; });
     if (a.courses && !courses.length) courses = a.courses;
@@ -3347,10 +3360,10 @@ function calRender() {
   for (var i = 0; i < first; i++) h += '<span class="cc blank"></span>';
   for (var d = 1; d <= n; d++) {
     var ymd = calYmd(CAL.y, CAL.m, d), c = cnt[ymd] || { k: 0, s: 0 }, cls = 'cc';
-    if (calClosed(ymd)) cls += ' closed'; if (ymd < t) cls += ' past'; if (ymd === t) cls += ' today'; if (ymd === CAL.sel) cls += ' sel';
+    var hol = calHoliday(ymd); if (calClosed(ymd) || hol) cls += ' closed'; if (ymd < t) cls += ' past'; if (ymd === t) cls += ' today'; if (ymd === CAL.sel) cls += ' sel';
     h += '<button type="button" class="' + cls + '" onclick="calPick(\'' + ymd + '\')"><b>' + d + '</b>' +
       (c.k ? '<i class="nk">教室' + c.k + '</i>' : '') + (c.s ? '<i class="ns">相談' + c.s + '</i>' : '') +
-      (!c.k && !c.s && calClosed(ymd) ? '<i class="nc">定休</i>' : '') + '</button>';
+      (!c.k && !c.s && (calClosed(ymd) || hol) ? '<i class="nc">' + (hol && !calClosed(ymd) ? '休業' : '定休') + '</i>' : '') + '</button>';
   }
   el.innerHTML = h;
 }
@@ -3378,20 +3391,24 @@ function dayRender(loading) {
   if (loading && CAL.range !== calYmd(CAL.y, CAL.m, 1)) { el.innerHTML = '<div class="cal-empty">読み込んでいます…</div>'; document.getElementById('td-count').textContent = ''; return; }
   var it = calDayItems(ymd), live = it.filter(function (x) { return !x.off; }), nk = live.filter(function (x) { return x.k === 'k'; }).length;
   document.getElementById('td-count').textContent = '教室 ' + nk + '件・スマホ相談 ' + (live.length - nk) + '件';
-  var h = calHours(ymd), closed = calClosed(ymd), a = h && !closed ? h.start_min : 600, b = h && !closed ? h.end_min : 1080, slots = [];
+  var hol = calHoliday(ymd), h = calHours(ymd), closed = calClosed(ymd) || !!hol, a = h && !calClosed(ymd) ? h.start_min : 600, b = h && !calClosed(ymd) ? h.end_min : 1080, slots = [];
   for (var m = a; m < b; m += 30) slots.push(m);
   it.forEach(function (x) { var s = Math.floor(x.m / 30) * 30; if (slots.indexOf(s) < 0) slots.push(s); });
   slots.sort(function (p, q) { return p - q; });
-  if (closed && !it.length) { el.innerHTML = '<div class="cal-empty">定休日です（予約はありません）</div>'; return; }
-  var now = calNowMin(), html = closed ? '<div class="cal-note">定休日です。入っている予定だけを出しています</div>' : '';
+  var tool = '';
+  if (hol) tool = '<div class="cal-hol"><b>臨時休業</b>' + (hol.reason ? '（' + esc(hol.reason) + '）' : '') + '<span>' + calSpan(hol) + '</span>' + (!past ? '<button class="lnk' + (CAL.ask === 'del' + hol.id ? ' ask' : '') + '" onclick="calHolDel(' + hol.id + ')">' + (CAL.ask === 'del' + hol.id ? 'もう一度押すと外します' + (calSpan(hol).indexOf('〜') > 0 ? '（' + calSpan(hol) + 'の分をまとめて）' : '') : '臨時休業を外す') + '</button>' : '') + '</div>';
+  else if (!calClosed(ymd) && !past) tool = '<div class="cal-tool"><button class="lnk' + (CAL.ask === 'add' + ymd ? ' ask' : '') + '" onclick="calHolAdd(\'' + ymd + '\')">' + (CAL.ask === 'add' + ymd ? 'もう一度押すと、この日を臨時休業にします' : 'この日を臨時休業にする') + '</button></div>';
+  if (closed && !it.length) { el.innerHTML = tool + '<div class="cal-empty">' + (hol ? '臨時休業です' : '定休日です') + '（予約はありません）</div>'; return; }
+  var now = calNowMin(), html = tool + (closed ? '<div class="cal-note">' + (hol ? '臨時休業' : '定休日') + 'です。入っている予定だけを出しています</div>' : '');
   html += slots.map(function (s) {
     var here = it.filter(function (x) { return x.m >= s && x.m < s + 30; });
-    var busy = it.some(function (x) { return !x.off && x.m < s && x.e > s; });
+    var busy = it.some(function (x) { return !x.off && x.m < s && x.e > s; }), blk = closed ? null : calBlockAt(ymd, s);
     var body = here.map(function (x) { return x.k === 'k' ? calSesHtml(x, past) : calApHtml(x, past); }).join('');
-    var free = !closed && !past && !(isT && s + 30 <= now) && !busy && !here.some(function (x) { return !x.off; });
+    if (blk) body = '<span class="cblk">受け付けない時間' + (blk.reason ? '（' + esc(blk.reason) + '）' : '') + '</span>' + body;
+    var free = !closed && !blk && !past && !(isT && s + 30 <= now) && !busy && !here.some(function (x) { return !x.off; });
     if (free) body += '<button class="cadd" onclick="calBook(\'' + ymd + '\',\'' + sdHm(s) + '\')">＋ この時間に予約を登録</button>';
     else if (!body && busy) body = '<span class="cbusy">（前の予定の続き）</span>';
-    if (past && !here.length) return '';
+    if (past && !here.length && !blk) return '';
     return '<div class="cs' + (busy && !here.length ? ' cont' : '') + '"><span class="ct">' + sdHm(s) + '</span><div class="cb">' + body + '</div></div>';
   }).join('');
   if (past && !it.length) html = '<div class="cal-empty">この日の予約はありませんでした</div>';
@@ -3404,6 +3421,23 @@ function calBook(ymd, hm) {
   var sel = document.getElementById('sa-time'); sel.value = hm;
   var msg = document.getElementById('sa-msg'); if (msg) { msg.className = 'msg'; msg.textContent = mdw(ymd) + ' ' + hm + 'からの予約を登録します。ご用件とお客様を選んでください'; }
   setTimeout(function () { var c = document.getElementById('sa-date'); if (c) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 300);
+}
+function calHolAdd(ymd) {
+  if (CAL.ask !== 'add' + ymd) { CAL.ask = 'add' + ymd; dayRender(); return; }
+  CAL.ask = ''; var msg = document.getElementById('td-msg'); msg.className = 'msg'; msg.textContent = '臨時休業にしています…';
+  sbRpc('staff_block_add', { p_pass: pass(), p_start: ymd + 'T00:00:00+09:00', p_end: calNext(ymd) + 'T00:00:00+09:00', p_reason: '臨時休業' }).then(function (r) {
+    if (!(r && r.ok)) { msg.textContent = errText(r && r.error); return; }
+    msg.className = 'msg ok-msg'; msg.textContent = mdw(ymd) + 'を臨時休業にしました（ネットの予約も受け付けません）' + (r.overlap ? '。入っている予約' + r.overlap + '件はそのまま残っています＝お客様へご連絡ください' : '');
+    calLoad(true);
+  }).catch(function () { msg.textContent = errText(); });
+}
+function calHolDel(id) {
+  if (CAL.ask !== 'del' + id) { CAL.ask = 'del' + id; dayRender(); return; }
+  CAL.ask = ''; var msg = document.getElementById('td-msg'); msg.className = 'msg'; msg.textContent = '臨時休業を外しています…';
+  sbRpc('staff_block_del', { p_pass: pass(), p_id: id }).then(function (r) {
+    if (!(r && r.ok)) { msg.textContent = errText(r && r.error); return; }
+    msg.className = 'msg ok-msg'; msg.textContent = '臨時休業を外しました'; calLoad(true);
+  }).catch(function () { msg.textContent = errText(); });
 }
 setInterval(function () { var p = document.getElementById('pane-today'), m = document.getElementById('main'); if (p && m && !m.classList.contains('hidden') && !p.classList.contains('hidden') && !document.querySelector('.ovl.on')) loadToday(); }, 60000);
 /* ---- 画面の組み替え（開催予定とリンクを、教室と道具・設定へ） ---- */

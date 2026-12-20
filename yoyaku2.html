@@ -282,14 +282,14 @@ h1{margin:10px 0 18px;font-size:28px;font-weight:800;line-height:1.5}
   <div class="note" id="d-note"></div>
   <div class="gap"></div>
   <button type="button" class="btn sub" onclick="go('s-list')"><span class="nb">予約の確認・</span><span class="nb">キャンセル</span></button>
-  <div class="telnote"><span class="nb">お電話でも</span><span class="nb">キャンセルできます</span><br><a class="telb" href="tel:09050859749"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg><span class="sh">ここスマ</span><span class="no">090-5085-9749</span></a></div>
+  <div class="telnote"><span class="nb">お電話でも</span><span class="nb">キャンセルできます</span><br><a class="telb" href="tel:0729594615"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg><span class="sh">ここスマ</span><span class="no">072-959-4615</span></a></div>
   <button type="button" class="btn" onclick="go('s-entry')">予約トップへ戻る</button>
 </section>
 
 <section id="s-tel" class="screen">
   <div class="top"><button type="button" class="back" onclick="go('s-entry')">戻る</button><div class="title">お電話でのご予約</div></div>
   <p class="wp"><span class="nb">会員でない方のご予約は、</span><span class="nb">お電話で承ります</span></p>
-  <div class="telnote"><a class="telb" href="tel:09050859749"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg><span class="sh">ここスマ</span><span class="no">090-5085-9749</span></a></div>
+  <div class="telnote"><a class="telb" href="tel:0729594615"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg><span class="sh">ここスマ</span><span class="no">072-959-4615</span></a></div>
 </section>
 
 <section id="s-list" class="screen">
@@ -321,7 +321,7 @@ h1{margin:10px 0 18px;font-size:28px;font-weight:800;line-height:1.5}
 var SUPA_URL = 'https://kravngifhbxywmpoydur.supabase.co';
 var SUPA_KEY = 'sb_publishable_kxqrgfxUIyZk-pQmU8Jpbw_r9lmxb1E';
 var RECV_URL = 'https://script.google.com/macros/s/AKfycbzeXc5u016x5OJ-E3v-7dh9yU5mfJpkczc3NRSRib4jE1BCwRGzad5IKyDca4SM4pXaUg/exec';   /* 予約の受け口（69h）。空のあいだ、会員でない方のネットのご予約は受けない（お電話） */
-var TEL_LINK = '09050859749', TEL_SHOW = '090-5085-9749';   /* 12/17に光電話 072-959-4615 へ（04 12/3） */
+var TEL_LINK = '0729594615', TEL_SHOW = '072-959-4615';   /* 店の固定電話（光電話・12/20開通を確認） */
 var memStore={};
 function storeGet(k){ try{ var v=localStorage.getItem(k); return v!==null?v:(memStore[k]||null); }catch(e){ return memStore[k]||null; } }
 function storeSet(k,v){ memStore[k]=v; try{ if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){} }
@@ -654,7 +654,7 @@ function dayMsg(k){
   var last=addDays(TODAY,DAYS_AHEAD);
   if(k==='closed') return ['定休日です。','ほかの日をお選びください'];
   if(k==='full') return ['この日は満席です。','ほかの日をお選びください'];
-  if(k==='today') return ['当日のご予約は、お電話でどうぞ','<br><a class="telb" href="tel:09050859749"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg><span class="sh">ここスマ</span><span class="no">090-5085-9749</span></a>'];
+  if(k==='today') return ['当日のご予約は、お電話でどうぞ','<br><a class="telb" href="tel:0729594615"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg><span class="sh">ここスマ</span><span class="no">072-959-4615</span></a>'];
   if(k==='past') return ['この日は過ぎています。','ほかの日をお選びください'];
   return ['この日の予約は、まだ受け付けていません。','予約できるのは、'+(last.getMonth()+1)+'月'+last.getDate()+'日までです'];
 }
